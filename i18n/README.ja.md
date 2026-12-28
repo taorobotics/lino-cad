@@ -269,17 +269,17 @@ uv pip install --python .venv\Scripts\python.exe pytest playwright
 
 ## WeChat でつながる
 
-<table width="100%">
+<table>
   <tr>
-    <td align="center" valign="top" width="50%">
+    <td align="center" valign="top" width="320">
       <img src="../.github/readme/wechat-personal.png" width="192" alt="友だちに追加"><br>
       <strong>友だちに追加</strong><br>
-      <sub>Lino CAD で描いた間取りをぜひ見せてください。</sub>
+      <sub>間取り図をシェア</sub>
     </td>
-    <td align="center" valign="top" width="50%">
-      <img src="../.github/readme/wechat-official.png" width="192" alt="公式アカウントをフォロー"><br>
-      <strong>公式アカウントをフォロー</strong><br>
-      <sub>作図のコツや最新情報をお届けします。</sub>
+    <td align="center" valign="top" width="320">
+      <img src="../.github/readme/wechat-official.png" width="192" alt="公式アカウント"><br>
+      <strong>公式アカウント</strong><br>
+      <sub>作図のコツや最新情報</sub>
     </td>
   </tr>
 </table>
@@ -290,13 +290,13 @@ uv pip install --python .venv\Scripts\python.exe pytest playwright
 
 Lino CAD が作図の時間短縮に役立ったら、コーヒー一杯分のご支援をいただけるとうれしいです。ご支援は任意です。
 
-<table width="100%">
+<table>
   <tr>
-    <td align="center" valign="top" width="50%">
+    <td align="center" valign="top" width="320">
       <img src="../.github/readme/wechat-pay.png" width="192" alt="WeChat Pay"><br>
       <strong>WeChat Pay</strong>
     </td>
-    <td align="center" valign="top" width="50%">
+    <td align="center" valign="top" width="320">
       <img src="../.github/readme/alipay.png" width="192" alt="Alipay（支付宝）"><br>
       <strong>Alipay（支付宝）</strong>
     </td>

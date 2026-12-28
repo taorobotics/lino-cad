@@ -273,14 +273,14 @@ The packaging script builds a source archive, a complete distribution with the c
 
 ## Connect on WeChat
 
-<table width="100%">
+<table>
   <tr>
-    <td align="center" valign="top" width="50%">
+    <td align="center" valign="top" width="320">
       <img src="../.github/readme/wechat-personal.png" width="192" alt="Add me on WeChat"><br>
       <strong>Add me on WeChat</strong><br>
       <sub>Show me a floor plan you drew with Lino CAD.</sub>
     </td>
-    <td align="center" valign="top" width="50%">
+    <td align="center" valign="top" width="320">
       <img src="../.github/readme/wechat-official.png" width="192" alt="Follow the official account"><br>
       <strong>Follow the official account</strong><br>
       <sub>Get drawing tutorials and project updates.</sub>
@@ -294,13 +294,13 @@ The packaging script builds a source archive, a complete distribution with the c
 
 If Lino CAD saved you time, you can buy me a coffee. Tips are entirely optional.
 
-<table width="100%">
+<table>
   <tr>
-    <td align="center" valign="top" width="50%">
+    <td align="center" valign="top" width="320">
       <img src="../.github/readme/wechat-pay.png" width="192" alt="WeChat Pay"><br>
       <strong>WeChat Pay</strong>
     </td>
-    <td align="center" valign="top" width="50%">
+    <td align="center" valign="top" width="320">
       <img src="../.github/readme/alipay.png" width="192" alt="Alipay"><br>
       <strong>Alipay</strong>
     </td>

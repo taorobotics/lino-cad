@@ -269,14 +269,14 @@ uv pip install --python .venv\Scripts\python.exe pytest playwright
 
 ## 聯絡與追蹤
 
-<table width="100%">
+<table>
   <tr>
-    <td align="center" valign="top" width="50%">
+    <td align="center" valign="top" width="320">
       <img src="../.github/readme/wechat-personal.png" width="192" alt="加我微信"><br>
       <strong>加我微信</strong><br>
-      <sub>聊聊你用 Lino CAD 畫的格局圖</sub>
+      <sub>聊聊你畫的格局圖</sub>
     </td>
-    <td align="center" valign="top" width="50%">
+    <td align="center" valign="top" width="320">
       <img src="../.github/readme/wechat-official.png" width="192" alt="關注微信公眾號"><br>
       <strong>關注微信公眾號</strong><br>
       <sub>取得繪圖教學與專案近況</sub>
@@ -290,13 +290,13 @@ uv pip install --python .venv\Scripts\python.exe pytest playwright
 
 如果 Lino CAD 幫你省下了畫圖時間，歡迎請我喝杯咖啡。打賞完全自願。
 
-<table width="100%">
+<table>
   <tr>
-    <td align="center" valign="top" width="50%">
+    <td align="center" valign="top" width="320">
       <img src="../.github/readme/wechat-pay.png" width="192" alt="微信打賞"><br>
       <strong>微信打賞</strong>
     </td>
-    <td align="center" valign="top" width="50%">
+    <td align="center" valign="top" width="320">
       <img src="../.github/readme/alipay.png" width="192" alt="支付寶打賞"><br>
       <strong>支付寶打賞</strong>
     </td>
