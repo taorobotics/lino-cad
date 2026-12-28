@@ -92,6 +92,11 @@
   color: var(--muted);
   font-size: 14px;
 }
+.sponsor-heading p,
+.offer p,
+.offer small {
+  text-wrap: balance;
+}
 .offers {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -17,13 +17,15 @@
     <td align="center" valign="top" width="50%">
       <a href="https://linoroute.com/"><img src="public/linoroute/linoroute-gateway.svg" width="520" alt="LinoRoute · API 中转站"></a>
       <h3><a href="https://linoroute.com/">API 中转站</a></h3>
-      用一个 API 密钥调用 DeepSeek、GPT、Claude 等模型。<br>
-      <sub>按调用量计费，可直接接入 Lino CAD，无需购买会员。</sub>
+      一个密钥接入多种模型<br>
+      支持 DeepSeek、GPT、Claude 等<br>
+      <sub>可直接用于 Lino CAD，按调用量计费，无需购买会员。</sub>
     </td>
     <td align="center" valign="top" width="50%">
       <a href="https://shop.linoroute.com/"><img src="public/linoroute/linoroute-membership.svg" width="520" alt="LinoRoute · AI 会员代充"></a>
       <h3><a href="https://shop.linoroute.com/">AI 会员代充</a></h3>
-      开通或续费 ChatGPT、Claude、Gemini 会员，在官网或 App 使用。<br>
+      开通或续费 ChatGPT、Claude、Gemini 会员<br>
+      在官网或 App 使用<br>
       <sub>会员不含 API 额度。暂不支持在中国大陆购买或使用。</sub>
     </td>
   </tr>
