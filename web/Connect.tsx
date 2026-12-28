@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight, ShieldCheck, KeyRound, Eye, EyeOff, Trash2 } from 'lucide-react'
+import { ArrowRight, ShieldCheck, KeyRound, Eye, EyeOff, Trash2 } from 'lucide-react'
 import { api, errorText, type Credential, type Provider } from './core'
 import { Dialog } from './shared'
 import { localMessage, t } from './i18n'
@@ -145,7 +145,7 @@ export default function Connect({
               `Visit ${config.name()}`,
               `${config.name()} を開く`,
             )}
-            <ArrowUpRight />
+            <ArrowRight />
           </a>
         </div>
         <div className="key-input">

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
-import { FileUp, FolderOpen, Plus, ArrowUpRight } from 'lucide-react'
+import { FileUp, FolderOpen, Plus, ChevronRight } from 'lucide-react'
 import {
   api,
   readProjects,
@@ -190,7 +190,7 @@ function App() {
                     {new Date(p.modified).toLocaleDateString(languages[locale()].tag)}
                   </small>
                 </div>
-                <ArrowUpRight size={17} />
+                <ChevronRight size={17} />
               </button>
             ))}
             {!readProjects().length && <p>{t('还没有保存的图纸，可新建或导入工程。','尚無圖面，請新增或匯入專案。','No saved plans yet. Create a plan or import a project.','保存した図面はありません。新規作成または読み込みができます。')}</p>}

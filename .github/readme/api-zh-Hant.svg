@@ -3,6 +3,6 @@
   <rect x=".5" y=".5" width="131" height="35" rx="10" fill="#2058da" stroke="#4179ed"/>
   <text x="55" y="23" font-family="Segoe UI, Arial, PingFang TC, Hiragino Sans, Microsoft YaHei, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff">查看串接方式</text>
   <g transform="translate(101 9) scale(0.9)" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M5 15 15 5M5 5h10v10"/>
+    <path d="M7 4l6 6-6 6"/>
   </g>
 </svg>

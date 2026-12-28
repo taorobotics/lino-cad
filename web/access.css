@@ -138,7 +138,7 @@
     transition: transform .2s var(--motion);
   }
   .offer:hover svg, .service-links a:hover svg {
-    transform: translate(2px, -2px);
+    transform: translateX(2px);
   }
 }
 .drawing-buttons {

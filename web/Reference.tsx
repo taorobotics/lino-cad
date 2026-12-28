@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight, FileUp, FileCheck2, ArrowRight } from 'lucide-react'
+import { Download, FileText, FileUp, FileCheck2, ArrowRight } from 'lucide-react'
 import { api, errorText, type Layout } from './core'
 import { Dialog } from './shared'
 import Trace from './Trace'
@@ -231,7 +231,7 @@ export default function Reference({
                 'Download the Jiuyue Plaza PDF. Upload it and select page 11 or 12.',
                 '九樾広場の PDF をダウンロードし、アップロード後に 11 または 12 ページを選択',
               )}{' '}
-              <ArrowUpRight />
+              <Download />
             </a>
             <h4>
               {t('按尺寸重新布局', '依尺寸重新配置', 'Create a new layout', '寸法から再配置')}{' '}
@@ -311,7 +311,7 @@ export default function Reference({
                     `Shenzhen Housing Bureau · Sales brochure, p. ${base.sample.page}`,
                     `深圳市住宅建設局 · 販売資料 ${base.sample.page} ページ`,
                   )}{' '}
-                  <ArrowUpRight />
+                  <FileText />
                 </a>
                 <p>
                   {t(

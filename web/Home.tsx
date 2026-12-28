@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, useContext } from 'react'
 import {
-  ArrowUpRight,
+  ArrowRight,
+  ChevronRight,
+  Github,
   ArrowUp,
   FileCheck2,
   FolderOpen,
@@ -61,7 +63,7 @@ function Sponsors() {
             <h3>{title}</h3>
             <p>{description}</p>
             <small>{note}</small>
-            <span>{action} <ArrowUpRight aria-hidden="true" /></span>
+            <span>{action} <ArrowRight aria-hidden="true" /></span>
           </a>
         ))}
       </div>
@@ -145,7 +147,7 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
                 <FolderOpen /><span>{files}</span>
               </button>
               <button className="primary" onClick={() => start()}>
-                {t('进入工作台','進入工作區','Open studio','作業画面へ')} <ArrowUpRight />
+                {t('进入工作台','進入工作區','Open studio','作業画面へ')} <ArrowRight />
               </button>
               <button className="home-menu" aria-expanded={menu} aria-controls="site-nav"
                 aria-label={t('网站导航','網站導覽','Navigation','ナビゲーション')} onClick={() => setMenu(!menu)}>
@@ -222,7 +224,7 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
                       title={'LinoRoute · ' + note}
                     >
                       {index === 0 && <span>LinoRoute</span>}
-                      {title} <ArrowUpRight aria-hidden="true" />
+                      {title} <ChevronRight aria-hidden="true" />
                     </a>
                   ))}
                 </div>
@@ -253,7 +255,7 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
               </svg>
               <button className="pin-label" onClick={openHouse}>
                 {label('书房门')} D03 <b>+300 mm</b>
-                <ArrowUpRight size={15} />
+                <ChevronRight size={15} />
               </button>
               {flat && <button className="preview-flat" onClick={openHouse} aria-label={t('打开平面图','開啟平面圖','Open floor plan','平面図を開く')}>
                 <PlanPreview layout={sample} />
@@ -284,7 +286,7 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
               </button>
             </div>}
             <button onClick={openHouse}>
-              {t('打开示例图纸','開啟範例圖面','Open sample','例を開く')} <ArrowUpRight size={16} />
+              {t('打开示例图纸','開啟範例圖面','Open sample','例を開く')} <ArrowRight size={16} />
             </button>
           </div>
         </div>
@@ -331,7 +333,7 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
                       {layoutName(t.layout)}　·　{((t.layout.width * t.layout.depth) / 1e6).toFixed(1)} m²
                     </p>
                   </div>
-                  <ArrowUpRight />
+                  <ChevronRight />
                 </div>
               </button>
             ))}
@@ -356,7 +358,7 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
       <footer className="wrap">
         <Brand onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
         <div className="footer-links">
-          <a href={repository} target="_blank" rel="noreferrer">GitHub <ArrowUpRight /></a>
+          <a href={repository} target="_blank" rel="noreferrer"><Github aria-hidden="true" /> GitHub</a>
           <a href={repository + (locale() === 'zh' ? '#readme' : '/blob/main/i18n/README.' + locale() + '.md')}
             target="_blank" rel="noreferrer">{t('项目文档','專案文件','Documentation','ドキュメント')}</a>
           <a href={sourcePath} download>{download}</a>
