@@ -199,7 +199,7 @@ async def chat(data: Chat, request: Request):
     else:
         client = customer_model(request)
         try:
-            proposal = await client.propose(*args)
+            proposal = await client.propose(*args, locale=data.locale)
         except RuntimeError as e:
             raise HTTPException(503, str(e)) from None
         raw, adjusted = reconcile(proposal, *args)

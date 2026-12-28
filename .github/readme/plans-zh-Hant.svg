@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="36" viewBox="0 0 132 36" role="img" aria-labelledby="title" lang="zh-Hant">
+  <title id="title">查看會員方案</title>
+  <rect x=".5" y=".5" width="131" height="35" rx="10" fill="#ffcf28" stroke="#e7b723"/>
+  <text x="55" y="23" font-family="Segoe UI, Arial, PingFang TC, Hiragino Sans, Microsoft YaHei, Yu Gothic, Meiryo, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#1d1b14">查看會員方案</text>
+  <g transform="translate(101 9) scale(0.9)" fill="none" stroke="#1d1b14" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M5 15 15 5M5 5h10v10"/>
+  </g>
+</svg>

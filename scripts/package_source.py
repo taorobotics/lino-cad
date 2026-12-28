@@ -6,8 +6,13 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parent.parent
+LOCALES = ("zh", "zh-Hant", "en", "ja")
 CODE = (
-    ".github/readme/api-zh.svg", ".github/readme/plans-zh.svg",
+    *(f"i18n/README.{lang}.md" for lang in LOCALES if lang != "zh"),
+    *(f".github/readme/{part}-{lang}.svg" for lang in LOCALES for part in ("open", "studio", "api", "plans")),
+    *(f".github/readme/home-{lang}.png" for lang in LOCALES),
+    "web/i18n.ts", "web/LanguagePicker.tsx", "web/language.css", "web/homeText.ts", "web/home.css",
+    "web/studioLabels.ts", "web/dialog-locales.css", "web/traceLabels.ts", "tests/browser_languages.py",
     "public/linoroute/linoroute-gateway.svg", "public/linoroute/linoroute-membership.svg",
     ".gitattributes", ".github/workflows/pages.yml", "scripts/pages_runtime.py", "scripts/pages_build.py",
     "scripts/pages_dxf.py", "backend/pages.py", "backend/commands.py",

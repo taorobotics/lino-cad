@@ -1,0 +1,54 @@
+/* Allow full model IDs and longer translated actions inside narrow dialogs. */
+.connection .field-head,
+.reference h4,
+.connection .buttons,
+.reference .buttons {
+  flex-wrap: wrap;
+}
+.connection .buttons button,
+.reference .buttons button,
+.connection .providers button,
+.reference .ref-link,
+.reference .upload {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.reference .upload {
+  text-align: center;
+}
+.reference .pair label,
+.connection .providers button {
+  min-width: 0;
+}
+.reference h4 {
+  align-items: baseline;
+  row-gap: 0;
+}
+.reference .study-list small {
+  text-wrap: pretty;
+}
+.connection .buttons button,
+.reference .buttons button {
+  padding-block: 7px;
+}
+@media (max-width: 450px) {
+  .reference .pair input {
+    padding-inline: 7px;
+  }
+  .connection input.name-field,
+  .reference .pair input {
+    font-size: 16px;
+  }
+  .reference .buttons button {
+    flex: 1 1 auto;
+  }
+  .connection .buttons .forget {
+    min-height: 36px;
+  }
+  .connection .buttons:has(.forget):lang(en) .forget,
+  .connection .buttons:has(.forget):lang(ja) .forget {
+    width: 100%;
+    justify-content: start;
+  }
+}

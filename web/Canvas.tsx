@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Scan, Layers, Minus, Plus, MousePointer2, Ruler, LocateFixed, Check, X } from 'lucide-react'
 import { type Drawing, type Plan, type ViewMode, type FitDrag, type FitMove, layers } from './core'
+import { doorLabel, label, localSvg, locale, t } from './i18n'
 
 export function diff(a: Drawing, b: Drawing) {
   const parse = (d: Drawing) => {
@@ -134,9 +135,10 @@ export default function Canvas({
       previousView.current = null
     }
   }, [comparison, selected])
+  const language = locale()
   const content = useMemo(
-    () => ({ __html: view === 'overlay' && comparison ? comparison.svg : doc.svg }),
-    [view, comparison, doc],
+    () => ({ __html: localSvg(view === 'overlay' && comparison ? comparison.svg : doc.svg) }),
+    [view, comparison, doc, language],
   )
   useLayoutEffect(() => {
     if (!move || !ref.current) return
@@ -208,7 +210,7 @@ export default function Canvas({
         className={'paper ' + (dragging ? 'grabbing' : '') + (ruler ? ' ruler' : '')}
         viewBox={vb}
         ref={ref}
-        aria-label="户型图，可拖动家具、平移画布、滚轮缩放，点选门或房间"
+        aria-label={t('户型图，可拖动家具、平移画布、滚轮缩放，点选门或房间', '平面圖，可拖曳家具、平移畫布、滾輪縮放，點選門或房間', 'Floor plan. Drag furniture or pan the canvas, scroll to zoom, and select doors or rooms.', '平面図。ドラッグで家具や画面を移動、ホイールで拡大縮小、クリックでドアや部屋を選択できます。')}
         onPointerDown={(e) => {
           if (!e.isPrimary || e.button !== 0) return
           setMenu(false)
@@ -292,7 +294,7 @@ export default function Canvas({
         {visible && canEdit && !ruler && items.map(item => item.id && item.kind !== 'rug' && (
           <rect key={item.id} className="fit-hit" data-target={item.id} data-kind={item.kind}
             x={item.x + (move?.id === item.id ? mx : 0)} y={item.z + (move?.id === item.id ? mz : 0)}
-            width={item.w} height={item.d} fill="transparent" aria-label={item.name + ' ' + item.id} />
+            width={item.w} height={item.d} fill="transparent" aria-label={label(item.name || '家具') + ' ' + item.id} />
         ))}
         {prior && <rect className="fit-before" pointerEvents="none" x={prior.x} y={prior.z}
           width={prior.w} height={prior.d} fill="none" rx="40" stroke="#c3693c"
@@ -330,19 +332,19 @@ export default function Canvas({
               setRuler(false)
               mark([])
             }}
-            aria-label="选择对象"
-            title="选择对象"
+            aria-label={t('选择对象', '選取物件', 'Select object', 'オブジェクトを選択')}
+            title={t('选择对象', '選取物件', 'Select object', 'オブジェクトを選択')}
           >
             <MousePointer2 />
           </button>
-          <button className={ruler ? 'chosen' : ''} onClick={toggleRuler} aria-label="量距" title="量距">
+          <button className={ruler ? 'chosen' : ''} onClick={toggleRuler} aria-label={t('量距', '測距', 'Measure distance', '距離を測定')} title={t('量距', '測距', 'Measure distance', '距離を測定')}>
             <Ruler />
           </button>
           <button
             onClick={() => setMenu(!menu)}
             className={menu ? 'chosen' : ''}
-            title="图层"
-            aria-label="图层"
+            title={t('图层', '圖層', 'Layers', 'レイヤー')}
+            aria-label={t('图层', '圖層', 'Layers', 'レイヤー')}
           >
             <Layers />
           </button>
@@ -350,32 +352,36 @@ export default function Canvas({
             <div className="floating-menu layerlist">
               {Object.entries(plan.kind === 'trace'
                 ? {
-                    wall: '墙体', window: '窗线', door: '门与开启线', detail: '细部线条',
-                    ...(doc.scene.furniture.length ? { furniture: '家具示意' } : {}),
-                    dim: '门洞宽度', text: '门编号',
+                    wall: layers.wall,
+                    window: t('窗线', '窗線', 'Window lines', '窓の線'),
+                    door: layers.door,
+                    detail: t('细部线条', '細部線條', 'Details', '詳細線'),
+                    ...(doc.scene.furniture.length ? { furniture: t('家具示意', '家具示意', 'Suggested furniture', '家具の配置例') } : {}),
+                    dim: t('门洞宽度', '門洞寬度', 'Opening widths', '開口幅'),
+                    text: t('门编号', '門編號', 'Door IDs', 'ドア番号'),
                   }
-                : layers).map(([k, label]) => (
+                : layers).map(([k, name]) => (
                 <button key={k} onClick={() => toggleLayer(k)}>
                   <span className={'check ' + (!hidden.includes(k) ? 'on' : '')}>
                     {!hidden.includes(k) && <Check size={13} />}
                   </span>
-                  {label}
+                  {label(name)}
                 </button>
               ))}
             </div>
           )}
         </div>
         <div className="toolgroup zoom-tools">
-          <button onClick={() => scale(Math.max(0.5, zoom / 1.25))} aria-label="缩小">
+          <button onClick={() => scale(Math.max(0.5, zoom / 1.25))} aria-label={t('缩小', '縮小', 'Zoom out', '縮小')}>
             <Minus />
           </button>
-          <button className="percent" onClick={reset} title="适合窗口">
+          <button className="percent" onClick={reset} title={t('适合窗口', '符合視窗大小', 'Fit to view', '全体を表示')}>
             {Math.round(zoom * 100)}%
           </button>
-          <button onClick={() => scale(Math.min(12, zoom * 1.25))} aria-label="放大">
+          <button onClick={() => scale(Math.min(12, zoom * 1.25))} aria-label={t('放大', '放大', 'Zoom in', '拡大')}>
             <Plus />
           </button>
-          <button title="适合窗口" onClick={reset}>
+          <button title={t('适合窗口', '符合視窗大小', 'Fit to view', '全体を表示')} onClick={reset}>
             <Scan />
           </button>
         </div>
@@ -385,21 +391,21 @@ export default function Canvas({
           <button onClick={toggleRuler}>
             <Ruler />
             {points.length === 2
-              ? '约 ' + dist(points[0], points[1]).toFixed(1) + ' mm'
+              ? t('约 ', '約 ', 'Approx. ', '約 ') + dist(points[0], points[1]).toFixed(1) + ' mm'
               : points.length
-                ? '点击终点'
-                : '点击起点'}
+                ? t('点击终点', '點選終點', 'Select end point', '終点を指定')
+                : t('点击起点', '點選起點', 'Select start point', '始点を指定')}
             <X />
           </button>
         ) : active ? (
           <button onClick={focusOn}>
             <LocateFixed />
-            {active.name} · {active.id}　定位
+            {active.id?.startsWith('D') ? doorLabel(active.name || '') : label(active.name || '')} · {active.id}　{t('定位', '定位', 'Locate', '中央に表示')}
           </button>
         ) : (
-          <span>{comparison ? '虚线为原位，绿色为改动' : visible && items.length ? '拖动家具 · 空白处平移' : plan.kind === 'trace' ? '点选门或编号 · 拖动画布平移' : '点选门或房间 · 拖动画布平移'}</span>
+          <span>{comparison ? t('虚线为原位，绿色为改动', '虛線為原位，綠色為變更', 'Dashed · original　Green · revised', '破線は元の位置、緑は変更後') : visible && items.length ? t('拖动家具 · 空白处平移', '拖曳家具 · 空白處平移', 'Drag furniture · Drag empty space to pan', '家具をドラッグ · 余白で画面移動') : plan.kind === 'trace' ? t('点选门或编号 · 拖动画布平移', '點選門或編號 · 拖曳畫布平移', 'Select door or ID · Drag to pan', 'ドアか番号を選択 · ドラッグで移動') : t('点选门或房间 · 拖动画布平移', '點選門或房間 · 拖曳畫布平移', 'Select door or room · Drag to pan', 'ドアか部屋を選択 · ドラッグで移動')}</span>
         )}
-        <span>{doc.count} 图元　/　mm</span>
+        <span>{doc.count}{t(' 图元', ' 圖元', ' entities', ' 要素')}　/　mm</span>
       </div>
     </section>
   )

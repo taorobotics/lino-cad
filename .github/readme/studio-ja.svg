@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="42" viewBox="0 0 164 42" role="img" aria-labelledby="title" lang="ja">
+  <title id="title">作業画面へ</title>
+  <rect x=".5" y=".5" width="163" height="41" rx="11" fill="#103943" stroke="#103943"/>
+  <text x="72" y="26" font-family="Segoe UI, Arial, PingFang TC, Hiragino Sans, Microsoft YaHei, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">作業画面へ</text>
+  <g transform="translate(126 11) scale(1)" fill="none" stroke="#94f2db" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M3 8V3h14v14H3v-4M3 9h7V3m0 14v-4h3"/>
+  </g>
+</svg>

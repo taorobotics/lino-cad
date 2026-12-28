@@ -10,7 +10,9 @@ import sys
 
 from .local_intent import TRACE_HELP, parse_local
 
-SYSTEM = """你是 Lino CAD 的中文户型设计助手。只输出单个 JSON 对象。用户问题用简短中文回复。你只能提议操作，由软件绘图和校验。
+REPLY_LANGUAGES = {"zh": "简体中文", "zh-Hant": "繁体中文", "en": "英语", "ja": "日语"}
+
+SYSTEM = """你是 Lino CAD 的户型设计助手。只输出单个 JSON 对象。你只能提议操作，由软件绘图和校验。
 可以返回以下格式之一，数值均为整数毫米。1米=1000毫米，1厘米=10毫米。
 1 新建单层户型 {"op":"create","width":12000,"depth":8000,"bedrooms":2,"bathrooms":1,"study":false}。width 为总开间，depth 为总进深，含厨房和一个客餐厅。卧室1至3间，不含书房，卫生间1至2间。没有开间进深或总面积先询问尺寸。面积可以按约1.4宽深比估算。
 2 移门 {"op":"move_door","target":"D03","delta":300}。向右为正，左为负。只可沿水平墙移动。必须有距离单位、方向、唯一门号，缺失就追问。可以使用选中对象。
@@ -29,7 +31,7 @@ TRACE_SYSTEM = """你是 Lino CAD 还原图助手。图纸已经标定，坐标�
 3 打开标注 {"op":"annotate"}。
 4 移动家具 {"op":"move_furniture","target":"F01","dx":300,"dz":0}。右正左负，下正上负，未指定的轴填 0。家具 x,z 为左上角坐标，w,d 为当前宽深。按编号、当前选中、唯一品类或明确位置定位。第几张床按清单中的床依次计数。左上角指中心靠左且靠上的物件。地毯不可编辑。
 5 旋转家具 {"op":"rotate_furniture","target":"F01","turns":1}。turns 是相对转动量，顺时针90度为1，逆时针90度为-1，调头为2。“换个方向”或只说转90度默认顺时针。
-6 问答或追问 {"op":"reply","text":"简短中文回答"}。不明确的对象、错误方向、缺少距离单位、多个动作或不支持的要求必须追问或拒绝。疑问句只回答，不能修改。不得声称已经完成编辑。
+6 问答或追问 {"op":"reply","text":"简短回答"}。不明确的对象、错误方向、缺少距离单位、多个动作或不支持的要求必须追问或拒绝。疑问句只回答，不能修改。不得声称已经完成编辑。
 1 厘米等于 10 毫米，1 米等于 1000 毫米。只返回整数毫米。"""
 
 
@@ -165,11 +167,13 @@ class Model:
     def status(self):
         return {"enabled": self.ready, "name": self.name, "device": self.device, "loading": False}
 
-    async def propose(self, message, plan, selected, history):
+    async def propose(self, message, plan, selected, history, locale="zh"):
         if not self.status()["enabled"]:
             raise RuntimeError("模型未就绪，请检查模型配置或切换到本地指令。")
         task = model_input(message, plan, selected, history)
         system = TRACE_SYSTEM if plan and plan.get("kind") == "trace" else SYSTEM
+        system += (f"\n语言设置仅适用于 reply.text，请用{REPLY_LANGUAGES[locale]}简短回答。"
+                   "保持 JSON 字段名、操作名、对象编号和用户指定的名称原样。")
         body = {"model": self.name, "messages": [{"role": "system", "content": system},
                 {"role": "user", "content": task}], "temperature": 0, "max_tokens": 380,
                 "response_format": {"type": "json_object"}}

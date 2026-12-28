@@ -1,3 +1,4 @@
+import { t } from './i18n'
 import { useEffect, useRef } from 'react'
 import './house.css'
 import { houseMeasures } from './houseMeasures'
@@ -120,6 +121,6 @@ export default function House({ paused, replay, onOpen }: HouseProps) {
   }, [paused, replay])
 
   return (
-    <button ref={host} type="button" className="house-view" aria-label="打开示例户型" onClick={onOpen} />
+    <button ref={host} type="button" className="house-view" aria-label={t('打开示例户型','開啟範例格局','Open sample layout','サンプルの間取りを開く')} onClick={onOpen} />
   )
 }

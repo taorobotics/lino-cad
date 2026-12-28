@@ -1,3 +1,4 @@
+import { t } from './i18n'
 import {
   DirectionalLight,
   HemisphereLight,
@@ -47,7 +48,13 @@ export function planScene(
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = VSMShadowMap
   renderer.shadowMap.autoUpdate = false
-  canvas.setAttribute('aria-label', '三维户型，空白处拖动旋转，滚轮缩放，点选家具、房间或门')
+  function describeCanvas() {
+    canvas.setAttribute('aria-label', t('三维户型，空白处拖动旋转，滚轮缩放，点选家具、房间或门',
+      '3D 格局，拖曳旋轉，滾輪縮放，可點選家具、房間或門',
+      '3D plan. Drag to orbit, scroll to zoom, select furniture, rooms or doors.',
+      '3D 間取り。ドラッグで回転、スクロールでズーム。家具や部屋、ドアを選択できます。'))
+  }
+  describeCanvas()
   const scene = new Scene()
   const camera = new OrthographicCamera(-1, 1, 1, -1, 50, 115000)
   const sun = new DirectionalLight(0xfff8ef, 1.37)
@@ -218,6 +225,7 @@ export function planScene(
     status()
   }
   function update(next: ModelView) {
+    describeCanvas()
     const last = current
     const movingId = drag?.id
     if (

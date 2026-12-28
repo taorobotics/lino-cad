@@ -66,7 +66,8 @@ async def route(path, body, upload, access):
         raw, adjusted, source = parse_local(*args), False, "本地指令"
     else:
         client = customer(access)
-        raw, adjusted = reconcile(await client.propose(*args), *args)
+        proposal = await client.propose(*args, locale=data.locale)
+        raw, adjusted = reconcile(proposal, *args)
         source = ("LinoRouteAPI · " if client.provider == "linoroute" else "") + client.name
     result = execute(parse_op.validate_python(raw), plan, restored)
     return {**result, "source": source, "adjusted": adjusted}

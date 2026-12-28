@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="42" viewBox="0 0 164 42" role="img" aria-labelledby="title" lang="en">
+  <title id="title">Open website</title>
+  <rect x=".5" y=".5" width="163" height="41" rx="11" fill="#ebf6f2" stroke="#b9d9ce"/>
+  <text x="72" y="26" font-family="Segoe UI, Arial, PingFang TC, Hiragino Sans, Microsoft YaHei, Yu Gothic, Meiryo, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#104e49">Open website</text>
+  <g transform="translate(126 11) scale(1)" fill="none" stroke="#104e49" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M5 15 15 5M5 5h10v10"/>
+  </g>
+</svg>

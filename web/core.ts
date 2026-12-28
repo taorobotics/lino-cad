@@ -1,3 +1,4 @@
+import { t, localMessage, layoutTitle } from './i18n'
 export interface Layout {
   width: number
   depth: number
@@ -195,13 +196,13 @@ export function saveFile(name: string, content: Blob) {
 }
 export function errorText(error: unknown) {
   if (import.meta.env.MODE === 'pages' && error instanceof TypeError)
-    return '无法加载浏览器绘图组件，请检查网络后刷新重试。'
-  if (error instanceof TypeError) return '无法连接绘图服务，请检查本地服务后重试。'
-  return error instanceof Error ? error.message : '暂时无法处理，请稍后再试。'
+    return t('无法加载浏览器绘图组件，请检查网络后刷新重试。','無法載入繪圖元件，請檢查網路並重試。','Check your connection and reload the drawing tools.','ネットワークを確認し、再読み込みしてください。')
+  if (error instanceof TypeError) return t('无法连接绘图服务，请检查本地服务后重试。','無法連線至繪圖服務。','Could not connect to the drawing server.','描画サーバーに接続できません。')
+  return error instanceof Error ? localMessage(error.message) : t('暂时无法处理，请稍后再试。','請稍後再試。','Please try again later.','後でもう一度お試しください。')
 }
 export function layoutName(p: Layout) {
-  if ('kind' in p && p.kind === 'trace') return '原图还原'
-  return p.bedrooms + ' 室 1 厅 ' + p.bathrooms + ' 卫' + (p.study ? ' + 书房' : '')
+  if ('kind' in p && p.kind === 'trace') return t('原图还原','原圖重建','Traced plan','図面トレース')
+  return layoutTitle(p.bedrooms, p.bathrooms, p.study)
 }
 export type ViewMode = 'original' | 'overlay' | 'current'
 export const layers: Record<string, string> = {

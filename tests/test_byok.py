@@ -12,7 +12,7 @@ import pytest
 from fastapi.testclient import TestClient
 from httpx import AsyncClient
 
-from backend import ai
+from backend import ai, pages
 
 
 KEY_A = "sk-fake-a-only-for-tests"
@@ -101,6 +101,56 @@ def test_local_rules_never_contact_a_provider(api, credentials):
     answer = result(api.post("/api/chat", headers=credentials, json=data))
     assert answer["source"] == "本地指令"
     assert answer["command"]["op"] == "create" and answer["plan"]["bedrooms"] == 2
+
+
+@pytest.mark.parametrize("locale,language,text", [
+    (None, "简体中文", "请点选房间。"),
+    ("zh", "简体中文", "请点选房间。"),
+    ("zh-Hant", "繁体中文", "請點選房間。"),
+    ("en", "英语", "Select a room."),
+    ("ja", "日语", "部屋を選んでください。"),
+])
+def test_reply_language_for_http_and_pages(api, provider, locale, language, text):
+    payload = CHAT if locale is None else {**CHAT, "locale": locale}
+    calls = provider(completion(text), completion(text))
+    response = result(api.post("/api/chat", headers=headers(), json=payload))
+    access = {"provider": "deepseek", "model": "deepseek-a", "key": KEY_A}
+    worker = asyncio.run(pages.route("chat", payload, None, access))
+    assert response == worker
+    assert response["message"] == text and response["command"] == {"op": "reply", "text": text}
+    assert len(calls) == 2
+    for request in calls:
+        system, user = json.loads(request.content)["messages"]
+        assert "reply.text" in system["content"] and language in system["content"]
+        assert user["content"] == ai.model_input(CHAT["message"], None, None, [])
+
+
+@pytest.mark.parametrize("locale", ["fr", "en-US", None, 1])
+def test_invalid_locale_rejected_before_provider(api, provider, locale):
+    calls = provider()
+    payload = {**CHAT, "locale": locale}
+    result(api.post("/api/chat", headers=headers(), json=payload), 422)
+    access = {"provider": "deepseek", "model": "deepseek-a", "key": KEY_A}
+    error = asyncio.run(pages.dispatch("chat", json.dumps(payload), None, json.dumps(access)))
+    assert "error" in json.loads(error)
+    assert not calls
+
+
+def test_trace_reply_language_keeps_command_format(provider):
+    plan = {"kind": "trace", "width": 11000, "depth": 7800, "doors": []}
+    calls = provider(completion("Select a door."))
+    model = ai.Model(key=KEY_A)
+    reply = asyncio.run(model.propose("How do I move a door?", plan, None, [], locale="en"))
+    assert reply == {"op": "reply", "text": "Select a door."}
+    system = json.loads(calls[0].content)["messages"][0]["content"]
+    assert "reply.text" in system and "英语" in system and "简短中文回答" not in system
+    assert '"op":"move_door"' in system and '"op":"rotate_furniture"' in system
+
+
+def test_locale_is_not_an_operation_field(api, provider):
+    invalid = json.dumps({"op": "reply", "text": "Select a door.", "locale": "en"})
+    provider(httpx.Response(200, json={"choices": [{"message": {"content": invalid}}]}))
+    result(api.post("/api/chat", json={**CHAT, "locale": "en"}, headers=headers()), 422)
 
 
 @pytest.mark.parametrize("service,base,model,listed", [

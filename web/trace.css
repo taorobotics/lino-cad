@@ -109,6 +109,22 @@ dialog.trace {
   font-size: 13px;
   color: var(--muted);
 }
+.tr-toolbar,
+.tr-links {
+  flex-wrap: wrap;
+}
+.tr-foot > span,
+.tr-status,
+.tr-options h3 {
+  overflow-wrap: anywhere;
+}
+.tr-foot > .tr-group,
+.tr-head > h2 {
+  flex: none;
+}
+.tr-status {
+  text-align: center;
+}
 .tr-group,
 .tr-opacity {
   gap: 3px;
@@ -121,7 +137,7 @@ dialog.trace {
 }
 .tr-group button {
   min-width: 34px;
-  height: 32px;
+  min-height: 32px;
   border-radius: 7px;
   padding: 0 8px;
   gap: 6px;
@@ -302,6 +318,8 @@ dialog.trace {
   color: var(--muted);
   font-size: 12px;
   overflow-wrap: anywhere;
+  max-width: 55%;
+  text-align: right;
 }
 .tr-options p {
   font-size: 13px;
@@ -381,6 +399,7 @@ dialog.trace {
 }
 .tr-layers span {
   margin-left: auto;
+  flex-shrink: 0;
 }
 .tr-layers i {
   width: 9px;
@@ -423,9 +442,11 @@ dialog.trace {
 .tr-width { display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:13px }
 .tr-width input { flex:1; min-width:0; border:1px solid var(--fine); padding:6px 8px; border-radius:8px }
 .trace .tr-actions button {
-  flex: 1;
-  padding: 0 10px;
+  flex: 1 1 auto;
+  padding: 6px 10px;
   font-size: 13px;
+  white-space: normal;
+  gap: 4px;
 }
 .tr-status {
   position: absolute;
@@ -542,6 +563,13 @@ dialog.trace {
   .tr-group {
     gap: 1px;
   }
+  .tr-toolbar:has(.tr-opacity) .tr-opacity {
+    flex: 1 1 auto;
+  }
+  .tr-opacity input {
+    flex: 1;
+    min-width: 48px;
+  }
   .tr-group button {
     min-width: 28px;
     padding: 0 5px;
@@ -573,6 +601,12 @@ dialog.trace {
   }
   .tr-foot > span {
     font-size: 11px;
+  }
+}
+@media (max-width: 400px) {
+  .tr-toolbar:has(.tr-pager) .tr-group:not(.tr-pager) button:not(:nth-child(2)) > .lucide,
+  .tr-toolbar:has(.tr-opacity) .tr-group button > .lucide {
+    display: none;
   }
 }
 @media (max-width: 350px) {

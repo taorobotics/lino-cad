@@ -1,3 +1,4 @@
+import { t } from './i18n'
 import { useEffect, useRef, useState, useContext, createContext, type ReactNode } from 'react'
 import { ChevronDown, Cpu, Sparkles, X, Check, KeyRound } from 'lucide-react'
 import type { Mode, Model, Credential, Result } from './core'
@@ -11,7 +12,7 @@ export const Access = createContext<{
 
 export function Brand({ onClick }: { onClick: () => void }) {
   return (
-    <button className="brand" onClick={onClick} title="回到首页">
+    <button className="brand" onClick={onClick} title={t('回到首页','回到首頁','Back to home','ホームに戻る')}>
       <img src={import.meta.env.BASE_URL + 'logo.svg'} alt="" />
       Lino CAD
     </button>
@@ -34,7 +35,7 @@ export function ModeChoice({
       ? 'LinoRouteAPI'
       : model.name === 'deepseek-flash'
         ? 'DeepSeek Flash'
-        : model.name || '接入自己的 API'
+        : model.name || t('接入自己的 API','接入自己的 API','Connect API','API 接続')
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const close = (e: PointerEvent) => {
@@ -53,7 +54,7 @@ export function ModeChoice({
     >
       <button className="choose" onClick={() => toggle(!open)} aria-expanded={open}>
         {mode === 'ai' ? <Sparkles /> : <Cpu />}
-        <span>{mode === 'ai' ? title : '规则模式'}</span>
+        <span>{mode === 'ai' ? title : t('规则模式','規則模式','Rules','ルール')}</span>
         <ChevronDown size={14} />
       </button>
       {open && (
@@ -66,7 +67,7 @@ export function ModeChoice({
               }}
             >
               <div>
-                API 设置<small>切换服务商、模型或清除密钥</small>
+                {t('API 设置','API 設定','API settings','API 設定')}<small>{t('切换服务商、模型或清除密钥','切換服務商、模型或清除金鑰','Change provider, model or key','サービスやモデルの変更、キーの削除')}</small>
               </div>
               <KeyRound />
             </button>
@@ -81,15 +82,15 @@ export function ModeChoice({
               }}
             >
               <div>
-                {m === 'ai' ? (model.enabled ? title : '接入自己的 API') : '规则模式'}
+                {m === 'ai' ? (model.enabled ? title : t('接入自己的 API','接入自己的 API','Connect API','API 接続')) : t('规则模式','規則模式','Rules','ルール')}
                 <small>
                   {m === 'ai'
                     ? !model.enabled
-                      ? '支持 LinoRouteAPI 与 DeepSeek 官方。'
+                      ? t('支持 LinoRouteAPI 与 DeepSeek 官方。','支援 LinoRouteAPI 與 DeepSeek 官方。','Use LinoRouteAPI or DeepSeek.','LinoRouteAPI と DeepSeek に対応。')
                       : access?.provider === 'linoroute'
                         ? access.model
-                        : '由 DeepSeek 官方处理对话和必要参数。'
-                    : '按规则识别常见中文指令，不调用 AI。'}
+                        : t('由 DeepSeek 官方处理对话和必要参数。','由 DeepSeek 官方處理對話和必要參數。','Chat and plan details go to DeepSeek.','会話と必要な数値を DeepSeek に送信します。')
+                    : t('按规则识别常见中文指令，不调用 AI。','依規則辨識常用中文指令，無需 AI。','Use presets or Chinese commands without AI.','例文と中国語の定型指示に対応。AI は使用しません。')}
                 </small>
               </div>
               {mode === m && <Check size={16} />}
@@ -125,7 +126,7 @@ export function Dialog({
       <div className="dialog-body">
         <div className="dialog-title">
           <h3>{title}</h3>
-          <button onClick={close} aria-label="关闭">
+          <button onClick={close} aria-label={t('关闭','關閉','Close','閉じる')}>
             <X />
           </button>
         </div>

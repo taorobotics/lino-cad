@@ -23,7 +23,7 @@ import {
   FileUp,
   KeyRound,
 } from 'lucide-react'
-import { api, storeProject, saveFile, layoutName, sample, example, errorText } from './core'
+import { api, storeProject, saveFile, layoutName, sample, errorText } from './core'
 import type {
   Plan,
   Project,
@@ -42,12 +42,16 @@ import Canvas, { diff } from './Canvas'
 import ModelPanel from './ModelPanel'
 import { Access, Brand, ModeChoice, Dialog } from './shared'
 import { Params, Inspector, Review, FurnitureInspector } from './Controls'
+import { t, label, layoutTitle, localPrompt, locale, localMessage } from './i18n'
+import LanguagePicker from './LanguagePicker'
+import { studioSuggestions, studioMessage } from './studioLabels'
 import './studio.css'
 
 type Props = {
   initialDrawing?: Drawing
   project: Project
   prompt?: string
+  promptIntent?: string
   layout?: Layout
   model: Model
   mode: Mode
@@ -63,6 +67,7 @@ export default function Studio({
   project,
   layout,
   prompt,
+  promptIntent,
   model,
   mode,
   setMode,
@@ -82,8 +87,9 @@ export default function Studio({
   const [menu, show] = useState('')
   const [status, setStatus] = useState('')
   const [error, notify] = useState('')
-  const [text, type] = useState('')
-  const [name, rename] = useState(p.name)
+  const [typed, type] = useState('')
+  const [intent, setIntent] = useState<string>()
+  const [name, rename] = useState(label(p.name))
   const [exporting, download] = useState(false)
   const [storageError, warn] = useState(false)
   const request = useRef<AbortController | null>(null)
@@ -109,6 +115,9 @@ export default function Studio({
   const door = plan?.doors.find((d) => d.id === selected)
   const room = plan?.rooms.find((r) => r.id === selected)
   const piece = selected && plan?.furniture?.find((f) => f.id === selected)
+  const suggestions = studioSuggestions(plan, door)
+  const choice = suggestions.find((s) => s.intent === intent)
+  const text = choice?.text ?? typed
   const busy = !!status
   const toggleLayer = (k: string) => {
     if (k === 'furniture' && piece && !draft) select(undefined)
@@ -138,7 +147,7 @@ export default function Studio({
       versions.push({ plan: change.plan, title: change.message, time: Date.now() })
       return {
         ...old,
-        name: old.name === '未命名户型' ? layoutName(change.plan) + ' 方案' : old.name,
+        name: old.name === '未命名户型' ? layoutTitle(change.plan.bedrooms, change.plan.bathrooms, change.plan.study, true) : old.name,
         versions,
         at: versions.length - 1,
         messages: first
@@ -163,7 +172,7 @@ export default function Studio({
     switchView('current')
     append({ role: 'assistant', content: '已放弃这次修改，保留原图。' })
   }
-  async function run(action: Command | string) {
+  async function run(action: Command | string, suggestion?: string) {
     if (request.current || draft) return
     const isChat = typeof action === 'string'
     const ask = isChat ? action.trim() : ''
@@ -173,20 +182,20 @@ export default function Studio({
     notify('')
     if (isChat) {
       type('')
+      setIntent(undefined)
       append({ role: 'user', content: ask })
     }
-    setStatus(
-      isChat && mode === 'ai'
-        ? (access?.provider === 'linoroute' ? 'LinoRouteAPI' : 'DeepSeek') + ' 正在理解需求…'
-        : '正在计算图纸…',
-    )
+    setStatus(isChat && mode === 'ai'
+      ? access?.provider === 'linoroute' ? 'LinoRouteAPI' : 'DeepSeek'
+      : 'drawing')
     try {
       const result: Result = await api(
         isChat ? 'chat' : 'plan',
         isChat
           ? {
               plan,
-              message: ask,
+              message: suggestion ?? localPrompt(ask),
+              locale: mode === 'ai' && locale() !== 'zh' ? locale() : undefined,
               mode,
               selected,
               history: p.messages.slice(-8).map(({ role, content }) => ({ role, content })),
@@ -227,7 +236,10 @@ export default function Studio({
       }
       const msg = errorText(e)
       append({ role: 'assistant', content: msg })
-      if (isChat) type((t) => t || ask)
+      if (isChat) {
+        type((value) => value || ask)
+        if (suggestion && !input.current?.value) setIntent(suggestion)
+      }
     } finally {
       setStatus('')
       request.current = null
@@ -238,7 +250,7 @@ export default function Studio({
     const controller = new AbortController()
     request.current = controller
     show('')
-    setStatus('正在打开图纸…')
+    setStatus('opening')
     notify('')
     try {
       const res = await api('render', { plan: p.versions[index].plan }, controller.signal)
@@ -257,7 +269,7 @@ export default function Studio({
     }
   }
   useEffect(() => {
-    if (prompt) run(prompt)
+    if (prompt) run(prompt, promptIntent)
     else if (layout) run({ op: 'create', ...layout })
     else if (project.at >= 0 && !initialDrawing) gotoVersion(project.at)
     return () => request.current?.abort()
@@ -301,7 +313,7 @@ export default function Studio({
     notify('')
     download(true)
     const filename =
-      'LinoCAD-' + p.name.replace(/[^a-z0-9\u4e00-\u9fff _-]/gi, '_') + '-R' + p.at + '.' + kind
+      'LinoCAD-' + label(p.name).replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff _-]/gi, '_') + '-R' + p.at + '.' + kind
     try {
       const file =
         kind === 'dxf'
@@ -329,33 +341,9 @@ export default function Studio({
     }
   }
   const traced = plan?.kind === 'trace'
-  const editableDoor = door || plan?.doors.find(d => Math.max(d.left,d.right) >= 250) || plan?.doors[0]
-  const exampleMove = editableDoor && (() => {
-    const d = editableDoor, dist = Math.min(300,Math.max(d.left,d.right))
-    const dir = d.axis === 'y' ? ['上','下'] : ['左','右']
-    return dist >= 50 ? d.id + ' 向' + dir[Number(d.left < d.right)] + '移 ' + Math.floor(dist/50)*50 + ' 毫米'
-      : d.id + ' 门洞宽度是多少？'
-  })()
-  const exampleWidth = editableDoor && Math.min(editableDoor.maxWidth, editableDoor.width > 760 ? 750 : 800)
-  const suggestions = traced
-    ? [
-        ...(exampleMove ? [exampleMove] : []),
-        ...(plan?.furniture?.some(f => f.kind === 'sofa') ? ['沙发旋转 180 度']
-          : editableDoor && exampleWidth && exampleWidth !== editableDoor.width
-          ? [editableDoor.id + ' 门宽改为 ' + exampleWidth + ' 毫米']
-          : []),
-        '显示全部标注',
-      ]
-    : plan
-    ? [
-        (door?.name || plan.doors.find((d) => d.name === '书房门')?.name || plan.doors[1].name) +
-          '向右移 200 毫米',
-        '各房间的面积是多少？',
-        '显示全部标注',
-      ]
-    : [example, '画一套 110 平米的三室一厅两卫']
-  function quick(s: string) {
-    type(s)
+  function quick(s: { text: string; intent: string }) {
+    setIntent(s.intent)
+    type(s.text)
     input.current?.focus()
   }
   const pick = (id?: string) => {
@@ -363,23 +351,39 @@ export default function Studio({
   }
   const controls = busy || !!draft
   const close = () => show('')
+  const placeholder = mode === 'local' && locale() !== 'zh'
+    ? piece || door || room
+      ? t('', '用上方工具調整，或輸入簡體中文指令…', 'Use the controls above or type in Chinese…', '上のツールで編集するか、中国語で入力…')
+      : t('', '選用上方建議，或輸入簡體中文指令…', 'Pick a suggestion or type in Chinese…', '上の候補を選ぶか、中国語で入力…')
+    : piece
+      ? t('例如，把它向右移 200 毫米', '例如，向右移動 200 毫米', 'Move it 200 mm to the right', '例：右へ 200 mm 移動')
+    : traced
+      ? t('例如，沙发换个方向，或点选家具再说要求…', '例如，幫沙發轉向，或點選家具再說明需求…', 'Turn the sofa, or select furniture to edit…', '例：ソファの向きを変える。家具を選択して指示もできます…')
+    : plan
+      ? t('例如，把书房门向右移 300 毫米…', '例如，將書房門向右移 300 毫米…', 'Move the study door 300 mm right…', '例：書斎のドアを右に 300 mm 移動…')
+    : t('描述想画的户型…', '描述想畫的格局…', 'Describe your floor plan…', '作りたい間取りを入力…')
+  const displayNames = [
+    t('2D 平面', '2D 平面', '2D plan', '2D 平面'),
+    t('3D 模型', '3D 模型', '3D model', '3D モデル'),
+    t('双视图', '雙視圖', 'Split', '分割'),
+  ]
   return (
     <div className="studio">
       <header className="studio-header">
         <div className="left">
           <Brand onClick={home} />
-          <button className="tool file-list" title="我的图纸" onClick={openFiles}>
+          <button className="tool file-list" title={t('我的图纸', '我的圖紙', 'My drawings', 'マイ図面')} onClick={openFiles}>
             <FolderOpen />
           </button>
           <button
             className="project-name"
             onClick={() => {
-              rename(p.name)
+              rename(label(p.name))
               show('rename')
             }}
-            title="重命名图纸"
+            title={t('重命名图纸', '重新命名圖紙', 'Rename drawing', '図面名を変更')}
           >
-            <span>{p.name}</span>
+            <span>{label(p.name)}</span>
             <PencilLine />
           </button>
           {plan && (
@@ -389,20 +393,21 @@ export default function Studio({
           )}
         </div>
         <div className="right">
-          <button className="tool api-tool" title="API 设置" aria-label="API 设置" onClick={configure}>
+          <LanguagePicker compact />
+          <button className="tool api-tool" title={t('API 设置', 'API 設定', 'API settings', 'API 設定')} aria-label={t('API 设置', 'API 設定', 'API settings', 'API 設定')} onClick={configure}>
             <KeyRound />
             <span>API</span>
           </button>
           <button
-            className="tool"
-            title="新建图纸"
+            className="tool new-drawing"
+            title={t('新建图纸', '新增圖紙', 'New drawing', '図面を新規作成')}
             onClick={() => start(undefined, undefined, '未命名户型')}
           >
             <PlusSquare />
           </button>
           <button
             className="tool"
-            title="撤销"
+            title={t('撤销', '復原', 'Undo', '元に戻す')}
             disabled={controls || p.at < 1}
             onClick={() => gotoVersion(p.at - 1)}
           >
@@ -410,7 +415,7 @@ export default function Studio({
           </button>
           <button
             className="tool"
-            title="重做"
+            title={t('重做', '重做', 'Redo', 'やり直す')}
             disabled={controls || p.at >= p.versions.length - 1}
             onClick={() => gotoVersion(p.at + 1)}
           >
@@ -418,7 +423,7 @@ export default function Studio({
           </button>
           <button
             className="tool history"
-            title="版本历史"
+            title={t('版本历史', '版本記錄', 'Revision history', 'バージョン履歴')}
             disabled={!plan || controls}
             onClick={() => show('history')}
           >
@@ -430,22 +435,23 @@ export default function Studio({
               disabled={!plan || !drawing || busy || exporting || !!draft}
               onClick={() => show(menu === 'export' ? '' : 'export')}
               aria-expanded={menu === 'export'}
+              aria-label={t('导出', '匯出', 'Export', '書き出し')}
             >
               <Download />
-              <span>{exporting ? '正在导出' : '导出'}</span>
+              <span>{exporting ? t('正在导出', '正在匯出', 'Exporting', '書き出し中') : t('导出', '匯出', 'Export', '書き出し')}</span>
               <ChevronDown />
             </button>
             {menu === 'export' && (
               <div className="floating-menu export-menu">
                 <button onClick={() => exportFile('dxf')}>
                   <FileDown />
-                  导出 CAD 图纸 · DXF
+                  {t('导出 CAD 图纸 · DXF', '匯出 CAD 圖紙 · DXF', 'Export CAD · DXF', 'CAD 図面を書き出す · DXF')}
                 </button>
                 <button onClick={() => exportFile('json')}>
                   <FileJson />
-                  下载工程 · JSON
+                  {t('下载工程 · JSON', '下載專案 · JSON', 'Download project · JSON', 'プロジェクトを保存 · JSON')}
                 </button>
-                <small>{traced ? '工程 JSON 保存家具位置和朝向。DXF 仅含原图线稿与门洞标注。' : '导出包含全部图层与尺寸标注。'}</small>
+                <small>{traced ? t('工程 JSON 保存家具位置和朝向。DXF 仅含原图线稿与门洞标注。', '專案 JSON 會儲存家具位置和朝向。DXF 僅含原圖線稿與門洞標註。', 'JSON saves furniture positions and angles. DXF includes only traced lines and door dimensions.', 'JSONには家具の位置と向きを保存します。DXFにはトレースした線と開口寸法のみを含みます。') : t('导出包含全部图层与尺寸标注。', '匯出包含所有圖層與尺寸標註。', 'Includes all layers and dimensions.', 'すべてのレイヤーと寸法を含みます。')}</small>
               </div>
             )}
           </div>
@@ -455,16 +461,17 @@ export default function Studio({
         {drawing && sheet && scene && plan && active ? (
           <div className={'scene-space display-' + display}>
             <div className="space-bar">
-              <div className="view-picker" role="group" aria-label="显示模式">
+              <div className="view-picker" role="group" aria-label={t('显示模式', '顯示模式', 'Display mode', '表示モード')}>
                 {(['plan', 'model', 'both'] as const).map((mode, i) => (
-                  <button key={mode} aria-pressed={display === mode} onClick={() => setDisplay(mode)}>
+                  <button key={mode} aria-label={displayNames[i]} aria-pressed={display === mode} onClick={() => setDisplay(mode)}>
                     {[<DraftingCompass />, <Box />, <Columns2 />][i]}
-                    {['2D 平面', '3D 模型', '双视图'][i]}
+                    <span>{displayNames[i]}</span>
+                    <span className="short-mode">{['2D', '3D', displayNames[2]][i]}</span>
                   </button>
                 ))}
               </div>
               {draft ? (
-                <div className="views" role="group" aria-label="核对修改">
+                <div className="views" role="group" aria-label={t('核对修改', '檢查修改', 'Compare changes', '変更を比較')}>
                   {(['original', 'overlay', 'current'] as const).map((k, i) => (
                     <button
                       key={k}
@@ -473,14 +480,18 @@ export default function Studio({
                       aria-pressed={view === k}
                       onClick={() => switchView(k)}
                     >
-                      {['原图', '叠图', '改后'][i]}
+                      {[
+                        t('原图', '原圖', 'Before', '元図'),
+                        t('叠图', '疊圖', 'Overlay', '重ねる'),
+                        t('改后', '修改後', 'After', '変更後'),
+                      ][i]}
                     </button>
                   ))}
                 </div>
               ) : (
                 <span className="view-status">
                   <Link2 />
-                  {display === 'both' ? '二维与三维同步' : '2D / 3D 联动'}
+                  {display === 'both' ? t('二维与三维同步', '平面與立體同步', '2D and 3D in sync', '2D・3D 同期中') : t('2D / 3D 联动', '2D / 3D 連動', '2D / 3D linked', '2D / 3D 連動')}
                 </span>
               )}
             </div>
@@ -523,17 +534,17 @@ export default function Studio({
                   />
                 </svg>
               </div>
-              <h2>{busy ? '正在绘制你的户型…' : '从一张新图开始'}</h2>
-              <p>{busy ? '正在准备平面标注和三维模型。' : '描述你想要的房间和尺寸，或从示例开始。'}</p>
+              <h2>{busy ? t('正在绘制你的户型…', '正在繪製你的格局…', 'Drawing your floor plan…', '間取り図を作成中…') : t('从一张新图开始', '從新圖開始', 'Start a new drawing', '新しい図面を作成')}</h2>
+              <p>{busy ? t('正在准备平面标注和三维模型。', '正在準備平面標註和立體模型。', 'Preparing dimensions and the 3D model.', '寸法と3Dモデルを準備しています。') : t('描述你想要的房间和尺寸，或从示例开始。', '描述需要的房間和尺寸，或從範例開始。', 'Describe the rooms and dimensions, or try a sample.', '部屋数と寸法を指定するか、サンプルをお試しください。')}</p>
               {!busy && (
                 <div className="buttons">
                   <button className="primary" onClick={() => show('params')}>
                     <Settings2 />
-                    按尺寸绘制
+                    {t('按尺寸绘制', '依尺寸繪製', 'Draw to size', '寸法を指定')}
                   </button>
                   <button className="outline" onClick={() => run({ op: 'create', ...sample })}>
                     <LayoutGrid />
-                    使用示例
+                    {t('使用示例', '使用範例', 'Use sample', 'サンプル')}
                   </button>
                 </div>
               )}
@@ -544,23 +555,23 @@ export default function Studio({
           <div className="chat-head">
             <h3>
               <Sparkles />
-              制图助手
+              {t('制图助手', '製圖助手', 'Assistant', '作図支援')}
             </h3>
             <div className="drawing-buttons">
-              <button title="参考图起稿" onClick={reference} disabled={controls}>
+              <button title={t('参考图起稿', '從參考圖起稿', 'Start from a reference', '参考図から作成')} onClick={reference} disabled={controls}>
                 <FileUp />
-                参考图
+                {t('参考图', '參考圖', 'Reference', '参考図')}
               </button>
-              {!traced && <button title="按尺寸绘制" disabled={controls} onClick={() => show('params')}>
+              {!traced && <button title={t('按尺寸绘制', '依尺寸繪製', 'Draw to size', '寸法を指定')} disabled={controls} onClick={() => show('params')}>
                 <Settings2 />
-                参数绘图
+                {t('参数绘图', '參數繪圖', 'Dimensions', '寸法指定')}
               </button>}
             </div>
           </div>
           <div className="conversation" ref={messages}>
             {!p.messages.length && (
               <div className="bubble assistant">
-                <p>告诉我户型总宽、进深和房间需求。也可以提供面积，我会估算宽深，供你确认。</p>
+                <p>{t('告诉我户型总宽、进深和房间需求。也可以提供面积，我会估算宽深，供你确认。', '告訴我總面寬、進深和房間需求。也可以提供面積，我會估算寬深供你確認。', 'Give me the width, depth and rooms you need. If you only know the area, I can estimate the dimensions for you to review.', '間口、奥行き、必要な部屋を教えてください。面積だけでも、確認用の寸法を提案できます。')}</p>
               </div>
             )}
             {p.messages.map((m, i) => (
@@ -568,20 +579,25 @@ export default function Studio({
                 {m.source && (
                   <small>
                     <Sparkles />
-                    {m.source}
+                    {label(m.source.replace(/ · 参数复核$/, ''))}
+                    {m.source.endsWith(' · 参数复核') && t(' · 参数复核', ' · 參數複核', ' · Parameters checked', ' · パラメーター確認済み')}
                   </small>
                 )}
-                <p>{m.content}</p>
+                <p>{m.role === 'user' ? m.content : studioMessage(m.content)}</p>
               </div>
             ))}
             {busy && (
               <div className="thinking">
                 <i />
-                {status}
+                {status === 'opening'
+                  ? t('正在打开图纸…', '正在開啟圖紙…', 'Opening drawing…', '図面を開いています…')
+                  : status === 'drawing'
+                    ? t('正在计算图纸…', '正在計算圖紙…', 'Calculating layout…', '図面を計算しています…')
+                    : status + t(' 正在理解需求…', ' 正在理解需求…', ' is reading your request…', ' がリクエストを確認中…')}
               </div>
             )}
           </div>
-          {error && <p className="error">{error}</p>}
+          {error && <p className="error">{localMessage(error)}</p>}
           {draft && plan ? (
             <Review
               before={plan}
@@ -608,40 +624,43 @@ export default function Studio({
               ) : (
                 <div className="suggestions">
                   {suggestions.map((s) => (
-                    <button key={s} disabled={busy} onClick={() => quick(s)}>
-                      {s}
+                    <button key={s.intent} disabled={busy} onClick={() => quick(s)}>
+                      {s.text}
                     </button>
                   ))}
                 </div>
               )}
               <div className="composer">
                 <textarea
-                  aria-label="输入改图要求"
+                  aria-label={t('输入改图要求', '輸入修改需求', 'Describe your changes', '図面の変更内容')}
                   value={text}
                   ref={input}
-                  onChange={(e) => type(e.target.value)}
+                  onChange={(e) => {
+                    setIntent(undefined)
+                    type(e.target.value)
+                  }}
                   maxLength={600}
                   rows={3}
-                  placeholder={piece ? '例如，把它向右移 200 毫米' : traced ? '例如，沙发换个方向，或点选家具再说要求…' : plan ? '例如，把书房门向右移 300 毫米…' : '描述想画的户型…'}
+                  placeholder={placeholder}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
                       e.preventDefault()
-                      run(text)
+                      run(text, choice?.intent)
                     }
                   }}
                 />
                 <div className="prompt-foot">
                   <ModeChoice {...{ model, mode, setMode }} />
                   {busy ? (
-                    <button className="send" onClick={() => request.current?.abort()} title="停止">
+                    <button className="send" onClick={() => request.current?.abort()} title={t('停止', '停止', 'Stop', '停止')}>
                       <Square />
                     </button>
                   ) : (
                     <button
                       className="send"
-                      aria-label="发送"
+                      aria-label={t('发送', '傳送', 'Send', '送信')}
                       disabled={!text.trim()}
-                      onClick={() => run(text)}
+                      onClick={() => run(text, choice?.intent)}
                     >
                       <ArrowUp />
                     </button>
@@ -650,42 +669,44 @@ export default function Studio({
               </div>
             </>
           )}
-          <div className="chat-note">方案参考 · 施工前请由专业人员复核</div>
+          <div className="chat-note">{t('方案参考 · 施工前请由专业人员复核', '方案僅供參考 · 施工前請由專業人員複核', 'Draft only · Get professional review before building', '参考用 · 施工前に専門家の確認が必要です')}</div>
         </aside>
       </main>
       <footer className="studio-foot">
         <span>
           {active?.kind === 'trace'
-            ? '原图还原　·　选区 ' + active.width + ' × ' + active.depth + ' mm　·　' + active.doors.length + ' 扇平开门'
+            ? t('原图还原　·　选区 ', '原圖重建　·　選區 ', 'Traced plan　·　Selection ', '図面トレース　·　範囲 ') +
+              active.width + ' × ' + active.depth + ' mm　·　' + active.doors.length +
+              t(' 扇平开门', ' 扇平開門', active.doors.length === 1 ? ' hinged door' : ' hinged doors', ' 枚の開き戸')
             : active
             ? layoutName(active) +
               '　·　' +
               active.width +
               ' × ' +
               active.depth +
-              ' mm　·　外轮廓 ' +
+              t(' mm　·　外轮廓 ', ' mm　·　外輪廓 ', ' mm　·　Footprint ', ' mm　·　外形面積 ') +
               ((active.width * active.depth) / 1e6).toFixed(2) +
               ' m²'
-            : '绘图单位　mm'}
+            : t('绘图单位　mm', '繪圖單位　mm', 'Drawing units　mm', '作図単位　mm')}
         </span>
         <span>
           {storageError
-            ? '浏览器存储不足，请下载工程'
+            ? t('浏览器存储不足，请下载工程', '瀏覽器空間不足，請下載專案', 'Storage full. Download the project.', '空き容量不足です。プロジェクトを保存してください')
             : draft
-              ? '修改待确认'
+              ? t('修改待确认', '修改待確認', 'Changes pending', '変更の確認待ち')
               : plan
-                ? '已保存到本机浏览器'
-                : '新建图纸'}
+                ? t('已保存到本机浏览器', '已儲存至此瀏覽器', 'Saved in this browser', 'ブラウザーに保存済み')
+                : t('新建图纸', '新增圖紙', 'New drawing', '新規図面')}
         </span>
       </footer>
       {menu === 'params' && <Params close={close} submit={run} />}
       {menu === 'rename' && (
-        <Dialog title="重命名图纸" close={close}>
+        <Dialog title={t('重命名图纸', '重新命名圖紙', 'Rename drawing', '図面名を変更')} close={close}>
           <form
             onSubmit={(e) => {
               e.preventDefault()
               if (name.trim()) {
-                update({ ...p, name: name.trim() })
+                update({ ...p, name: name.trim() === label(p.name) ? p.name : name.trim() })
                 close()
               }
             }}
@@ -695,27 +716,27 @@ export default function Studio({
               maxLength={32}
               required
               autoFocus
-              aria-label="图纸名称"
+              aria-label={t('图纸名称', '圖紙名稱', 'Drawing name', '図面名')}
               value={name}
               onChange={(e) => rename(e.target.value)}
             />
             <div className="buttons">
-              <button className="primary">保存名称</button>
+              <button className="primary">{t('保存名称', '儲存名稱', 'Save name', '名前を保存')}</button>
             </div>
           </form>
         </Dialog>
       )}
       {menu === 'history' && (
-        <Dialog title="版本历史" close={close}>
-          <p className="muted">选择版本回看。在旧版本应用新修改会替换后续版本。</p>
+        <Dialog title={t('版本历史', '版本記錄', 'Revision history', 'バージョン履歴')} close={close}>
+          <p className="muted">{t('选择版本回看。在旧版本应用新修改会替换后续版本。', '選擇版本查看。若在舊版本套用新修改，將取代之後的版本。', 'Select a revision to view it. Applying changes to an earlier revision replaces later ones.', '履歴から図面を選択できます。古い版に変更を適用すると、それ以降の版は置き換わります。')}</p>
           <div className="project-list">
             {p.versions
               .map((v, i) => (
                 <button key={i} disabled={controls} onClick={() => gotoVersion(i)}>
                   <b>R{i}</b>
                   <div>
-                    {v.title}
-                    <small>{new Date(v.time).toLocaleString()}</small>
+                    {studioMessage(v.title)}
+                    <small>{new Date(v.time).toLocaleString(locale())}</small>
                   </div>
                   {i === p.at && <Check />}
                 </button>

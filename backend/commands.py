@@ -86,6 +86,7 @@ class Chat(Strict):
     selected: str | None = None
     history: list[Turn] = Field(default_factory=list, max_length=8)
     mode: Literal["ai", "local"]
+    locale: Literal["zh", "zh-Hant", "en", "ja"] = "zh"
 
 
 def present(plan):

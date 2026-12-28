@@ -12,6 +12,7 @@ import {
   Box,
 } from 'lucide-react'
 import type { ModelView, Playback, planScene } from './planScene'
+import { t, doorLabel, label } from './i18n'
 import './model.css'
 
 type Controller = ReturnType<typeof planScene>
@@ -68,16 +69,16 @@ export default function ModelPanel(props: Props) {
   const caption = door
     ? delta
       ? (delta > 0 ? '+' : '') + delta + ' mm'
-      : '宽 ' + Math.round(door.width) + ' mm'
+      : t('宽 ', '寬 ', 'Width ', '幅 ') + Math.round(door.width) + ' mm'
     : ''
-  const action = play === 'playing' ? '暂停建造' : play === 'paused' ? '继续建造' : '重播建造'
+  const action = play === 'playing' ? t('暂停建造', '暫停建造', 'Pause build', '組み立てを一時停止') : play === 'paused' ? t('继续建造', '繼續建造', 'Resume build', '組み立てを再開') : t('重播建造', '重播建造', 'Replay build', '組み立てを再生')
   return (
-    <section className="model-panel" aria-label="三维模型" data-playback={play}>
+    <section className="model-panel" aria-label={t('三维模型', '立體模型', '3D model', '3Dモデル')} data-playback={play}>
       {failed ? (
         <div className="fallback">
           <Box />
-          <b>此浏览器暂时无法显示 3D</b>
-          <span>请开启 WebGL 2 和硬件加速，或在平面图中继续编辑。</span>
+          <b>{t('此浏览器暂时无法显示 3D', '此瀏覽器暫時無法顯示 3D', '3D is unavailable in this browser', 'このブラウザーでは3Dを表示できません')}</b>
+          <span>{t('请开启 WebGL 2 和硬件加速，或在平面图中继续编辑。', '請開啟 WebGL 2 和硬體加速，或在平面圖中繼續編輯。', 'Enable WebGL 2 and hardware acceleration, or keep editing in 2D.', 'WebGL 2とハードウェアアクセラレーションを有効にするか、平面図で編集を続けてください。')}</span>
           <div className="buttons">
             <button
               className="outline"
@@ -86,10 +87,10 @@ export default function ModelPanel(props: Props) {
                 retry((n) => n + 1)
               }}
             >
-              重试
+              {t('重试', '重試', 'Retry', '再試行')}
             </button>
             <button className="primary" onClick={props.toPlan}>
-              切到 2D
+              {t('切到 2D', '切換到 2D', 'Switch to 2D', '2Dに切り替え')}
             </button>
           </div>
         </div>
@@ -104,7 +105,7 @@ export default function ModelPanel(props: Props) {
                 data-furniture-id={object.id}
                 data-furniture-kind={object.kind}
                 disabled={!editable}
-                aria-label={'选中' + (object.name || '家具') + ' ' + object.id}
+                aria-label={t('选中', '選取', 'Select ', '') + label(object.name || '家具') + ' ' + object.id + t('', '', '', 'を選択')}
                 aria-pressed={selected === object.id}
                 style={{
                   position: 'absolute',
@@ -120,7 +121,7 @@ export default function ModelPanel(props: Props) {
             ))}
             {item && (
               <div className="room-tag hot" data-tag={item.id}>
-                {item.name || '家具'} {item.id}
+                {label(item.name || '家具')} {item.id}
                 <small>
                   {Math.round(item.w!)} × {Math.round(item.d!)} mm
                 </small>
@@ -137,8 +138,8 @@ export default function ModelPanel(props: Props) {
                     key={r.id}
                     data-tag={r.id}
                   >
-                    {old && old.name !== r.name ? <s>{old.name}</s> : null}
-                    {r.name}
+                    {old && old.name !== r.name ? <s>{label(old.name)}</s> : null}
+                    {label(r.name)}
                     {r.id === selected && <small>{r.area.toFixed(2)} m²</small>}
                   </button>
                 )
@@ -160,7 +161,7 @@ export default function ModelPanel(props: Props) {
               ))}
             {door && !hidden.includes('door') && (
               <div className="room-tag hot" data-tag={door.id}>
-                {door.name} {door.id} <small>{caption}</small>
+                {doorLabel(door.name)} {door.id} <small>{caption}</small>
               </div>
             )}
           </div>
@@ -170,15 +171,15 @@ export default function ModelPanel(props: Props) {
                 <button
                   type="button"
                   className="fit-toggle"
-                  aria-label="家具示意"
+                  aria-label={t('家具示意', '家具示意', 'Furniture', '家具の表示')}
                   aria-pressed={furnished}
                   title={
-                    furnished ? '隐藏自动布置的示意家具，查看原始线稿' : '在二维和三维中显示示意家具'
+                    furnished ? t('隐藏自动布置的示意家具，查看原始线稿', '隱藏自動配置的示意家具，查看原始線稿', 'Hide suggested furniture to see the original drawing', '配置例の家具を隠して元の図面を表示') : t('在二维和三维中显示示意家具', '在平面圖與立體圖中顯示示意家具', 'Show suggested furniture in 2D and 3D', '2Dと3Dで家具の配置例を表示')
                   }
                   onClick={() => props.toggleLayer('furniture')}
                 >
                   <Armchair />
-                  <span>家具示意</span>
+                  <span>{t('家具示意', '家具示意', 'Furniture', '家具の表示')}</span>
                 </button>
               )}
               <button
@@ -187,20 +188,20 @@ export default function ModelPanel(props: Props) {
                 disabled={
                   traced ? hidden.includes('door') || !plan.doors.length : hidden.includes('text')
                 }
-                title={traced ? '门编号' : '房间名称'}
+                title={traced ? t('门编号', '門編號', 'Door IDs', 'ドア番号') : t('房间名称', '房間名稱', 'Room names', '部屋名')}
                 aria-pressed={labels}
               >
                 <Tags />
               </button>
             </div>
             <div className="toolgroup">
-              <button title="缩小模型" onClick={() => engine.current?.scale(0.8)}>
+              <button title={t('缩小模型', '縮小模型', 'Zoom out of model', 'モデルを縮小')} onClick={() => engine.current?.scale(0.8)}>
                 <Minus />
               </button>
-              <button title="放大模型" onClick={() => engine.current?.scale(1.25)}>
+              <button title={t('放大模型', '放大模型', 'Zoom in on model', 'モデルを拡大')} onClick={() => engine.current?.scale(1.25)}>
                 <Plus />
               </button>
-              <button title="重置视角" onClick={() => engine.current?.reset()}>
+              <button title={t('重置视角', '重設視角', 'Reset view', '視点をリセット')} onClick={() => engine.current?.reset()}>
                 <Scan />
               </button>
             </div>
@@ -212,7 +213,7 @@ export default function ModelPanel(props: Props) {
                 <span>{action}</span>
               </button>
               {play !== 'done' && (
-                <button title="跳至完成" aria-label="跳至完成" onClick={() => engine.current?.skip()}>
+                <button title={t('跳至完成', '跳至完成', 'Skip to end', '完成形を表示')} aria-label={t('跳至完成', '跳至完成', 'Skip to end', '完成形を表示')} onClick={() => engine.current?.skip()}>
                   <SkipForward />
                 </button>
               )}
@@ -222,8 +223,8 @@ export default function ModelPanel(props: Props) {
             </div>
             <span className="gesture">
               {objects.length && props.onFurnitureDrag && editable
-                ? '拖动家具 · 空白处旋转 · 滚轮缩放'
-                : '拖动旋转 · 滚轮缩放 · Shift 拖动平移'}
+                ? t('拖动家具 · 空白处旋转 · 滚轮缩放', '拖曳家具 · 空白處旋轉 · 滾輪縮放', 'Drag furniture · Drag elsewhere to orbit · Scroll to zoom', '家具をドラッグ · 余白で回転 · ホイールでズーム')
+                : t('拖动旋转 · 滚轮缩放 · Shift 拖动平移', '拖曳旋轉 · 滾輪縮放 · Shift 拖曳平移', 'Drag to orbit · Scroll to zoom · Shift-drag to pan', 'ドラッグで回転 · ホイールでズーム · Shift＋ドラッグで移動')}
             </span>
           </div>
         </>

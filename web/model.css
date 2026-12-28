@@ -44,6 +44,14 @@
 .view-picker button {
   padding: 0 15px;
 }
+.view-picker .short-mode {
+  display: none;
+}
+.space-bar .views button {
+  width: auto;
+  min-width: 50px;
+  padding: 0 9px;
+}
 .view-picker button svg,
 .view-status svg {
   width: 16px;
@@ -215,6 +223,8 @@ button.room-tag:active:not(:disabled) {
 }
 .player {
   overflow: hidden;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .build-progress {
   position: absolute;
@@ -293,7 +303,7 @@ button.room-tag:active:not(:disabled) {
     bottom: 6px;
   }
 }
-@container (max-width: 560px) {
+@container (max-width: 625px) {
   .space-bar {
     padding: 6px 10px;
     gap: 3px;
@@ -311,14 +321,15 @@ button.room-tag:active:not(:disabled) {
     width: 14px;
     height: 14px;
   }
-  .views button {
-    width: 42px;
+  .space-bar .views button {
+    min-width: 39px;
+    padding: 0 6px;
   }
   .view-status {
     font-size: 11px;
   }
 }
-@container (max-width: 420px) {
+@container (max-width: 480px) {
   .space-bar .view-picker button svg {
     display: none;
   }
@@ -326,10 +337,19 @@ button.room-tag:active:not(:disabled) {
     padding-inline: 7px;
   }
   .space-bar .views button {
-    width: 38px;
+    min-width: 34px;
+    padding: 0 5px;
   }
 }
-@container (max-width: 338px) {
+@container (max-width: 406px) {
+  .space-bar:has(.views) .view-picker span:not(.short-mode) {
+    display: none;
+  }
+  .space-bar:has(.views) .view-picker .short-mode {
+    display: inline;
+  }
+}
+@container (max-width: 365px) {
   .space-bar {
     padding-inline: 4px;
   }
@@ -337,7 +357,12 @@ button.room-tag:active:not(:disabled) {
     padding-inline: 4px;
   }
   .space-bar .views button {
-    width: 33px;
+    min-width: 33px;
+    padding-inline: 4px;
+    font-size: 11px;
+  }
+  .view-status svg {
+    display: none;
   }
 }
 @container (max-height: 290px) {
@@ -397,11 +422,13 @@ button.room-tag:active:not(:disabled) {
     font-size: 12px;
   }
   .studio .workspace:has(.display-both) {
-    grid-template-rows: minmax(278px, 58%) minmax(0, 1fr);
+    /* Reserve room for the inspector before a pointer lands, so selecting
+       or dragging furniture never shifts the canvas under the pointer. */
+    grid-template-rows: minmax(210px, min(58%, calc(100% - 278px))) minmax(0, 1fr);
   }
 }
-@media (max-height: 600px) and (max-width: 760px) {
-  .studio .workspace:has(.display-both) {
-    grid-template-rows: minmax(200px, 53%) minmax(0, 1fr);
+@container (max-height: 130px) {
+  .room-tag.hot small {
+    display: none;
   }
 }

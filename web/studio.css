@@ -55,6 +55,12 @@
   min-width: 0;
   margin-right: 12px;
 }
+.studio-header .right,
+.studio-header .brand,
+.studio-header .rev {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
 .studio-header .tool,
 .ins-head button,
 .chat-head button {
@@ -116,7 +122,8 @@
 .export-menu {
   right: 0;
   top: 46px;
-  min-width: 231px;
+  width: min(282px, calc(100vw - 24px));
+  white-space: normal;
 }
 .export-menu small {
   padding: 7px;
@@ -274,7 +281,9 @@
 .layerlist {
   top: 47px;
   left: 0;
-  min-width: 156px;
+  width: 206px;
+  max-height: calc(100cqh - 76px);
+  overflow-y: auto;
 }
 .layerlist button {
   width: 100%;
@@ -283,6 +292,7 @@
 }
 .check {
   display: grid;
+  flex-shrink: 0;
   place-items: center;
   border: 1px solid #c7d6d8;
   width: 16px;
@@ -499,6 +509,74 @@
 }
 .ins-head b {
   font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ins-head,
+.line-segments {
+  gap: 6px;
+}
+.fit-inspector .ins-head span {
+  text-align: right;
+}
+.inspector,
+.review,
+.welcome {
+  min-width: 0;
+}
+.workspace .board {
+  container-type: size;
+}
+.workspace .blank {
+  overflow-y: auto;
+  align-items: safe center;
+}
+.welcome .buttons {
+  flex-wrap: wrap;
+}
+.chat-head {
+  white-space: nowrap;
+}
+.chat-head .drawing-buttons {
+  gap: 0;
+}
+.studio :is(.chat-head, .suggestions, .fit-actions) button {
+  min-width: 0;
+}
+.studio:lang(en) .chat-head h3 {
+  font-size: 15px;
+  gap: 5px;
+}
+.studio:lang(en) .chat-head button {
+  padding-inline: 5px;
+  gap: 4px;
+}
+.studio:lang(en) .chat-head .drawing-buttons svg {
+  display: none;
+}
+.studio .suggestions button {
+  flex-shrink: 0;
+}
+@media (min-width: 761px) {
+  .studio .suggestions button {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+.studio .suggestions button:lang(en) {
+  line-height: 1.35;
+}
+@container (max-width: 455px) {
+  .board-bottom > span:last-child {
+    display: none;
+  }
+  .board-bottom {
+    font-size: 12px;
+  }
+}
+@container (max-height: 240px) {
+  .blank .mini-print {
+    width: 70px;
+  }
 }
 .ins-head small,
 .line-segments,
@@ -725,10 +803,10 @@
   .workspace {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(210px, 48%) minmax(0, 1fr);
+    grid-template-rows: minmax(210px, min(48%, calc(100% - 278px))) minmax(0, 1fr);
   }
   .workspace.reviewing {
-    grid-template-rows: minmax(210px, 56%) minmax(0, 1fr);
+    grid-template-rows: minmax(210px, min(56%, calc(100% - 250px))) minmax(0, 1fr);
   }
   .paper {
     top: 50px;
@@ -875,5 +953,100 @@
   }
   .chat-note {
     padding-block: 7px;
+  }
+}
+@media (max-width: 450px) {
+  .studio-header .export .primary span {
+    display: none;
+  }
+  .studio-header .export .primary {
+    padding-inline: 9px;
+  }
+  .studio-header .tool {
+    padding-inline: 5px;
+  }
+  .studio-header .project-name {
+    max-width: none;
+  }
+  .welcome .buttons {
+    gap: 6px;
+  }
+  .welcome .buttons button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 360px) {
+  .studio-header .new-drawing,
+  .welcome .buttons svg {
+    display: none;
+  }
+  .chat-head h3 svg {
+    display: none;
+  }
+  .fit-actions button {
+    gap: 2px;
+    font-size: 11px;
+  }
+  .review .buttons button {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .chat {
+    container-type: size;
+  }
+  @container (max-height: 375px) {
+    .chat:has(.inspector) .composer {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 4px 5px 4px 9px;
+    }
+    .chat:has(.inspector) .composer textarea {
+      height: 34px;
+      min-width: 0;
+      flex: 1;
+      padding-block: 0;
+      line-height: 17px;
+      font-size: 13px;
+      scrollbar-width: none;
+    }
+    .chat:has(.inspector) .choose {
+      width: auto;
+      padding-inline: 5px;
+      gap: 4px;
+    }
+    .chat:has(.inspector) .choose span {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+    }
+    .chat:has(.inspector) .modes {
+      left: auto;
+      right: -38px;
+    }
+  }
+  @container (max-height: 330px) {
+    .chat-head {
+      height: 36px;
+    }
+    .conversation {
+      padding-block: 5px;
+      min-height: 42px;
+    }
+    .chat-note {
+      padding: 3px 0;
+    }
+    .inspector {
+      padding: 6px 10px;
+    }
+    .line-segments {
+      margin: 1px 0;
+    }
+    .mini-tabs button {
+      padding-bottom: 2px;
+    }
   }
 }

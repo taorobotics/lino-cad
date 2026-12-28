@@ -1,14 +1,54 @@
-# Lino CAD
+<h1 align="center"><img src="public/logo.svg" width="36" alt=""> &nbsp;Lino CAD</h1>
 
-[在线打开 Lino CAD](https://taorobotics.github.io/lino-cad/) · [进入工作台](https://taorobotics.github.io/lino-cad/#studio) · [下载源码](https://github.com/taorobotics/lino-cad/archive/refs/heads/main.zip) · [赞助商](#赞助商)
+<p align="center"><strong>简体中文</strong> &ensp;·&ensp; <a href="i18n/README.zh-Hant.md" lang="zh-Hant">繁體中文</a> &ensp;·&ensp; <a href="i18n/README.en.md" lang="en">English</a> &ensp;·&ensp; <a href="i18n/README.ja.md" lang="ja">日本語</a></p>
 
-免费的中文户型制图工具，采用 [MIT 许可证](LICENSE)。从图片或 PDF 提取原图线稿，或通过对话起草参数户型，在平面图与三维模型中同步预览改动。
+<p align="center">
+  <strong>用一句话起草户型，或从图片和 PDF 提取墙线、门窗。</strong><br>
+  在平面图和 3D 模型中同步改图，导出带尺寸标注的 DXF。无需注册，AI 接入可选。
+</p>
 
-![Lino CAD 首页](docs/v3/home.png)
+<p align="center">
+  <a href="https://taorobotics.github.io/lino-cad/?lang=zh"><img src=".github/readme/open-zh.svg" width="164" alt="打开在线版"></a> &nbsp;
+  <a href="https://taorobotics.github.io/lino-cad/?lang=zh#studio"><img src=".github/readme/studio-zh.svg" width="164" alt="进入工作台"></a>
+</p>
 
-**无需账号或密钥就能绘图。** 规则模式、参数绘图、参考图分析、三维预览、局部编辑和导出不收取软件费用。使用 AI 时请接入自己的 API，模型费用由所选服务商收取。自托管者承担基础设施费用。
+<p align="center">
+  <a href="https://github.com/taorobotics/lino-cad/archive/refs/heads/main.zip">下载源码</a>
+  &ensp;·&ensp; <a href="docs/v3/CASES.md">三组 DXF 实例</a>
+  &ensp;·&ensp; <a href="LICENSE">MIT</a>
+</p>
 
-[三组图纸实测与下载](docs/v3/CASES.md) · [Docker 部署说明](docs/v3/DEPLOY.md) · [第三方前端组件许可](public/THIRD_PARTY_NOTICES.txt)
+<p align="center">
+  <a href="https://taorobotics.github.io/lino-cad/?lang=zh"><img src=".github/readme/home-zh.png" width="1200" alt="Lino CAD 简体中文首页与户型建造动画预览"></a>
+</p>
+
+<p align="center"><a href="#start">快速上手</a> &emsp; <a href="#trace">原图还原</a> &emsp; <a href="#furniture">家具调整</a> &emsp; <a href="#export">导出</a> &emsp; <a href="#api">接入 API</a> &emsp; <a href="#deploy">部署</a> &emsp; <a href="#sponsor">赞助商</a></p>
+
+<a name="start"></a>
+
+## 先试一次移门
+
+[打开工作台](https://taorobotics.github.io/lino-cad/?lang=zh#studio)，选择「规则模式」，新建一张空白图纸。复制第一句生成带书房的两居室。
+
+```text
+画一套开间 12 米、进深 8 米的两室一厅，带书房。
+```
+
+等平面图和 3D 模型出现后，再发送第二句。
+
+```text
+书房门向右移 200 毫米
+```
+
+按 <kbd>1</kbd>、<kbd>2</kbd>、<kbd>3</kbd> 切换原图、叠图和改后视图。核对门洞两侧的尺寸，再点「应用修改」。下载 DXF 可在 CAD 软件中继续绘制，下载工程 JSON 可在 Lino CAD 中重新打开。
+
+**绘图免费，无需账号或密钥。** 参数绘图、规则指令、免费识别、三维预览、局部编辑和导出均可直接使用。选择 AI 模式时需接入自己的 API，模型服务商按用量计费。自行部署时需承担服务器与网络费用。
+
+**语言与图纸。** 界面和内置示例支持简体中文、繁體中文、English 和日本語。规则模式的自由输入主要识别简体中文。切换界面语言会更新内置标签，工程保留原始名称，CAD 文件保留中文标注。
+
+[GitHub Pages 在线版](https://taorobotics.github.io/lino-cad/?lang=zh)通过 Pyodide 在浏览器后台运行 Python 绘图引擎，使用 PDF.js 读取选定页面。首次绘图、识图和导出时会分批下载组件。规则绘图和免费识别在本机运行。工程保存在当前浏览器，换设备前请导出 JSON。
+
+<a name="sponsor"></a>
 
 ## 赞助商
 
@@ -17,15 +57,13 @@
     <td align="center" valign="top" width="50%">
       <a href="https://linoroute.com/"><img src="public/linoroute/linoroute-gateway.svg" width="520" alt="LinoRoute · API 中转站"></a>
       <h3><a href="https://linoroute.com/">API 中转站</a></h3>
-      一个密钥接入多种模型<br>
-      支持 DeepSeek、GPT、Claude 等<br>
-      <sub>可直接用于 Lino CAD，按调用量计费，无需购买会员。</sub>
+      一个密钥接入 DeepSeek、GPT、Claude 等模型。<br>
+      <sub>按调用量计费，可直接接入 Lino CAD，无需订阅会员。</sub>
     </td>
     <td align="center" valign="top" width="50%">
       <a href="https://shop.linoroute.com/"><img src="public/linoroute/linoroute-membership.svg" width="520" alt="LinoRoute · AI 会员代充"></a>
       <h3><a href="https://shop.linoroute.com/">AI 会员代充</a></h3>
-      开通或续费 ChatGPT、Claude、Gemini 会员<br>
-      在官网或 App 使用<br>
+      开通或续费 ChatGPT、Claude、Gemini 会员，在官网或 App 使用。<br>
       <sub>会员不含 API 额度。暂不支持在中国大陆购买或使用。</sub>
     </td>
   </tr>
@@ -37,26 +75,22 @@
 
 <p align="center"><sub>两项 LinoRoute 服务均由 Lino CAD 作者运营。免费绘图无需购买。</sub></p>
 
-## 使用 GitHub Pages 在线版
-
-打开[在线版](https://taorobotics.github.io/lino-cad/)，直接点击「开始绘图」，再试试「书房门向右移 200 毫米」。核对两侧视图，点击「应用修改」后可导出 DXF。也可以通过「参考图」打开自己的图纸。
-
-在线版用 Pyodide 在浏览器后台运行 Python 绘图引擎，用 PDF.js 读取选定的页面。首次绘图、识图和导出会分批下载组件，请等待加载完成。规则绘图和免费识别在本机运行。工程保存在当前浏览器，换设备前请导出 JSON。
-
-使用 AI 时，浏览器直接请求所选服务商。若服务商限制浏览器跨域请求，请用下方的本机或 Docker 版。请勿将密钥放入仓库、构建变量或静态网站。
+<a name="trace"></a>
 
 ## 从图片或 PDF 进入三维工作台
 
 1. 点击「参考图」，上传 PDF、PNG、JPEG 或 WebP，最大 24 MiB。可试用 [深圳住建局售房说明书](https://zjj.sz.gov.cn/attachment/1/1212/1212601/10226254.pdf#page=11) 第 11 页 B 户型和第 12 页 C 户型。
 2. 核对自动推荐的选框，保留房屋轮廓，排除说明和尺寸线。点击「在图上选两点」，点选底部总宽线的两个端点，B 输入 9400、C 输入 9200 毫米。直接填写框宽会把外挑和留白也计入比例。
-3. 「免费识别」由本站定位墙线、平行线、门扇和直角开门弧，按原位置矢量化。使用「AI 还原」需先接入支持图像输入的 API。该模式把带候选编号的选区 JPEG 和线组特征发给所选模型进行分层。无候选线组时不调用模型。上游可能计费。
+3. 「免费识别」定位墙线、平行线、门扇和直角开门弧，按原位置矢量化。使用「AI 还原」需先接入支持图像输入的 API。该模式把带候选编号的选区 JPEG 和线组特征发给所选模型进行分层。无候选线组时不调用模型。上游可能计费。
 4. 并排放大或切换叠图。遇到误分可点「修正分层」，选目标图层，点击矢量图的轮廓，必要时撤销。开门弧不参与重分层。导出 SVG 保留显示的图层，DXF 和几何 JSON 保留全部图层。未标定时 DXF 每单位代表一像素，标定后为毫米。
-5. 点击「进入 3D 工作台」。三维视图按轮廓生成底板，依次建造墙体、窗框和门扇，并在合适的空间摆放家具。点选门或输入「D01 向左移动 300 毫米」，用「原图」「叠图」「改后」核对两个视图，确认后点击「应用修改」。修改会同步到门宽标注、DXF 和工程 JSON。
+5. 完成比例标定后，点击「进入 3D 工作台」。三维视图按轮廓生成底板，依次建造墙体、窗框和门扇，并在合适的空间摆放家具。点选一扇门，沿墙移动。比如 D01 位于水平墙段且左侧有足够空间时，可输入「D01 向左移动 300 毫米」。用「原图」「叠图」「改后」核对两个视图，确认后点击「应用修改」。修改会同步到门宽标注、DXF 和工程 JSON。
 6. 已有标定过的原图几何 JSON 时，可通过「我的图纸」直接导入。要保留修改后的门位，请导出工作台的工程 JSON。
 
 建议使用清晰的单套正交户型。选区长边归一化到 1400 像素，细线、压缩噪声和低清晰度会影响精度。门按 90° 圆弧和门扇直线拟合，推拉门、斜开门等可能只保留轮廓。请复核空调百叶、栏杆和隔墙。图层统计按轮廓组和匹配门扇计数，不推断结构属性和实际窗户数量。三维采用剖切示意高度。可沿识别出的水平或竖直连续墙段移动平开门、修改门宽。几何限位不能判断墙体能否拆改。
 
-### 调整还原户型的家具
+<a name="furniture"></a>
+
+## 调整还原户型的家具
 
 「家具示意」按墙窗、门洞和可用空间自动布置，在平面图与三维模型中使用相同的位置和尺寸。点击三维工具栏中的「家具示意」或在二维「图层」菜单中切换，两个视图同时更新。也可以重播建造过程，查看家具入场。布置在本站计算，无需额外的 AI 请求。已保存的原图工程重新打开后也会生成示意。
 
@@ -67,7 +101,9 @@
 - 橙色虚线代表原来的位置。点击「应用修改」提交，或「放弃」恢复。支持撤销、重做和版本回看。拖动和按钮操作无需调用模型。
 - 每次调整一件家具，位置限于原房间。碰到墙窗、其他家具或开门区时，移动会被拒绝。旋转后如不能原地放下，会尝试就近避让并在预览中列出位移。地毯仅作装饰，餐桌椅作为一组。厨卫设备调整只作布局预览，未校验管线条件。
 
-## 按尺寸新建参数户型
+## 用参考尺寸新建参数户型
+
+要快速比较不同分间方案，可以只取原图尺寸和房间数量，重新生成矩形布局。想保留实际轮廓时，请使用上面的[原图还原](#trace)。
 
 1. 点击「参考图」，选择九樾广场 C 户型。核对 9200 × 8600 毫米、三卧一卫。点击「免费生成」进入双视图。
 2. 三维视图会依次生成墙体、窗框、家具和门扇。拖动旋转、滚轮缩放，按住 Shift 拖动平移。左下角可暂停、跳至完成或重播。浏览器需要 WebGL 2，无法使用时可切到 2D。
@@ -76,29 +112,17 @@
 
 ![三室户型重排与三维模型](docs/v3/jiuyue.png)
 
-## 本机启动
+<a name="export"></a>
 
-Windows 需要 uv 或带 py 启动器的 Python 3.12。完整发行包附带 dist，解压后双击 **start.cmd**，保留窗口，打开 [本机首页](http://127.0.0.1:8765/)。首次运行会联网安装 Python 依赖。使用纯源码包时还需要 Node.js 22.12 或更高版本与 npm。
+## 导出格式和支持范围
 
-也可在项目根目录用 PowerShell 运行以下命令。已有 dist 时可附加 -SkipBuild，端口占用时可附加 -Port 8766。用 Ctrl+C 停止服务。
+- 参数绘图支持单层矩形户型，开间 6.5–24 米，进深 5.6–18 米，1–3 间卧室、1–2 个卫生间、厨房、客餐厅和一间可选书房。部分组合需要更大的开间。面积为示意几何估算。
+- 上传最大 4 MiB 的文本 DXF，绘图引擎尝试读取模型空间中的墙体、尺寸链与房名，确认后按参数重排。DXF 原件不会发给模型。请只处理有权使用的文件。公开售房图的参考参数经过人工录入。暂不接受 DWG。
+- 参数户型支持沿水平墙移门、调整门宽和修改房间名。三维模型按当前图纸生成，墙高和家具用于空间示意。工作台暂不导出三维文件和视频。
+- 浏览器本地存储保存工程、对话和已应用的版本。更换设备或清理浏览器前请下载 JSON。导入时将当前几何作为新工程 R0 打开，不恢复此前完整聊天与撤销记录。
+- 导出二维 R2010 DXF，模型空间单位毫米，参数户型保留六个业务图层与原生 DIMENSION，还原工程保留分层轮廓、开门弧和原生门宽标注。中文样式引用微软雅黑，在其他环境可能需要替换字体。交付施工或报审前须核实现场条件并由专业人员复核。
 
-~~~powershell
-.\scripts\start.ps1
-~~~
-
-macOS / Linux 使用 Python 3.12 与 Node.js 22.12 以上版本。Windows 上的完整包已有前端构建结果，可跳过前端步骤。
-
-~~~sh
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python scripts/package_source.py --source
-npm ci
-npm run build
-python -m uvicorn backend.main:app --host 127.0.0.1 --port 8765
-~~~
-
-前端采用 React、TypeScript、Vite 和 Three.js，后端使用 FastAPI、Pydantic 和 ezdxf。开发时保留 8765 后端，另开终端运行 npm run dev。正式部署请使用 HTTPS，参考 [自托管说明](docs/v3/DEPLOY.md)。
+<a name="api"></a>
 
 ## 接入自己的 API
 
@@ -112,42 +136,82 @@ python -m uvicorn backend.main:app --host 127.0.0.1 --port 8765
 ![API 设置示例](docs/v3/settings.png)
 
 - 两个服务商使用各自的密钥。切换时需要重新输入。密钥只保留在当前页面的运行内存中，可在设置里清除，刷新后需要重新输入。应用不会把密钥写进工程、浏览器存储或数据库。
-- GitHub Pages 版直接连接服务商，本机和 Docker 版由自己的后端临时转发。只在信任的站点输入密钥。模型请求包含本次要求、至多四条近期消息、选中对象和必要的户型参数。还原工程的对话只发送本次要求、选中对象、图幅宽深、门洞与可编辑家具的必要参数，不附带原图或历史消息。规则模式不调用外部模型。
-- 默认 LINO_PUBLIC=1。应用不使用站长的模型密钥。仅在自己控制的个人电脑上可显式配置 LINO_PUBLIC=0，使后端按顺序读取 DEEPSEEK_API_KEY、.env 的同名配置或用户主目录 .deepseek/secrets/secrets.json 中的 entries.deepseek。这个个人模式只能配合回环监听使用，切勿对外开放。
-- 使用 Docker 时容器启用公开模式。请勿将密钥写入 VITE_* 变量、前端、源码、访问日志或录屏。
+- GitHub Pages 版直接连接服务商，本机和 Docker 版由自己的后端临时转发。如果服务商限制浏览器跨域请求，请改用本机或 Docker 版。只在信任的站点输入密钥。模型请求包含本次要求、至多四条近期消息、选中对象和必要的户型参数。还原工程的对话只发送本次要求、选中对象、图幅宽深、门洞与可编辑家具的必要参数，不附带原图或历史消息。规则模式不调用外部模型。
+- 默认 `LINO_PUBLIC=1`。应用不使用站长的模型密钥。仅在自己控制的个人电脑上可显式配置 `LINO_PUBLIC=0`，使后端按顺序读取 `DEEPSEEK_API_KEY`、`.env` 的同名配置或用户主目录 `.deepseek/secrets/secrets.json` 中的 `entries.deepseek`。这个个人模式只能配合回环监听使用，切勿对外开放。
+- 使用 Docker 时容器启用公开模式。请勿将密钥写入 `VITE_*` 变量、前端、源码、访问日志或录屏。
 
-## 支持范围
+<a name="deploy"></a>
 
-- 参数绘图支持单层矩形户型，开间 6.5–24 米，进深 5.6–18 米，1–3 间卧室、1–2 个卫生间、厨房、客餐厅和一间可选书房。部分组合需要更大的开间。面积为示意几何估算。
-- 上传最大 4 MiB 的文本 DXF，后端尝试读取模型空间中的墙体、尺寸链与房名，确认后按参数重排。DXF 原件不会发给模型。请只处理有权使用的文件。公开售房图的参考参数经过人工录入。暂不接受 DWG。
-- 参数户型支持沿水平墙移门、调整门宽和修改房间名。三维模型按当前图纸生成，墙高和家具用于空间示意。工作台暂不导出三维文件和视频。
-- 浏览器本地存储保存工程、对话和已应用的版本。更换设备或清理浏览器前请下载 JSON。导入时将当前几何作为新工程 R0 打开，不恢复此前完整聊天与撤销记录。
-- 导出二维 R2010 DXF，模型空间单位毫米，参数户型保留六个业务图层与原生 DIMENSION，还原工程保留分层轮廓、开门弧和原生门宽标注。中文样式引用微软雅黑，在其他环境可能需要替换字体。交付施工或报审前须核实现场条件并由专业人员复核。
+## 部署与本机启动
 
-## 构建静态网站
+### Docker
+
+使用带 BuildKit 和 Compose v2 的 Docker，在项目根目录运行以下命令。
+
+```sh
+docker compose up -d --build
+```
+
+打开 [本机首页](http://127.0.0.1:8765/?lang=zh)，用 `docker compose down` 停止。默认端口只绑定本机。通过反向代理发布时，配置 HTTPS 和 `LINO_ALLOWED_HOSTS`。本机版和 Docker 版将图片或 PDF 原件送至自己的后端处理，预览、换页和识别时均会上传。详见 [Docker 与反向代理配置](docs/v3/DEPLOY.md)。
+
+### Windows
+
+Windows 需要 uv 或带 py 启动器的 Python 3.12。完整发行包附带 dist，解压后双击 **start.cmd**，保留窗口，打开 [本机首页](http://127.0.0.1:8765/)。首次运行会联网安装 Python 依赖。使用纯源码包时还需要 Node.js 22.12 或更高版本与 npm。
+
+也可在项目根目录用 PowerShell 运行以下命令。已有 `dist` 时可附加 `-SkipBuild`，端口占用时可附加 `-Port 8766`。用 `Ctrl+C` 停止服务。
+
+```powershell
+.\scripts\start.ps1
+```
+
+### macOS 与 Linux
+
+使用 Python 3.12、Node.js 22.12 以上版本和 npm。
+
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/package_source.py --source
+npm ci
+npm run build
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8765
+```
+
+前端采用 React、TypeScript、Vite 和 Three.js，后端使用 FastAPI、Pydantic 和 ezdxf。开发时保留 8765 后端，另开终端运行 `npm run dev`。
+
+### 构建静态网站
 
 使用 Python 3.12 和 Node.js 24，确保命令行中的 `python` 指向该解释器。首次构建需要联网下载并校验运行时依赖，无需安装 FastAPI 或配置密钥。
 
-~~~sh
+```sh
 npm ci
 npm run build:pages
 python -m http.server 8080 --bind 127.0.0.1 --directory dist-pages
-~~~
+```
 
 访问 [本地预览](http://127.0.0.1:8080/)。将整个 `dist-pages` 目录发布到支持 WebAssembly 的静态服务即可。使用 GitHub Pages 时，在仓库设置的 Pages 页面选择 GitHub Actions 作为发布源。推送到 `main` 后，[发布工作流](.github/workflows/pages.yml) 会自动构建并部署。
 
 ## 测试和打包
 
-在已启动服务的 Windows 开发机上运行以下命令。测试使用本地绘图或模拟上游响应，不需要付费模型。浏览器测试需要 Chrome。
+在已启动服务的 Windows 开发机上运行以下命令。测试使用本地绘图或模拟上游响应，不需要付费模型。示例使用 uv 和 Chrome。运行 `browser_trace.py` 前，把已获授权的九樾广场售房说明书放在项目根目录并命名为 `jiuyue.pdf`，或替换命令中的路径。
 
-~~~powershell
+```powershell
 uv pip install --python .venv\Scripts\python.exe pytest playwright
 .\.venv\Scripts\python.exe -m pytest -q tests
 .\.venv\Scripts\python.exe tests\browser_smoke.py --channel chrome
 .\.venv\Scripts\python.exe tests\browser_scene.py --channel chrome
 .\.venv\Scripts\python.exe tests\browser_access.py --channel chrome
-.\.venv\Scripts\python.exe tests\browser_trace.py --channel chrome --pdf 路径\jiuyue.pdf --output .runtime\trace
+.\.venv\Scripts\python.exe tests\browser_trace.py --channel chrome --pdf .\jiuyue.pdf --output .runtime\trace
 .\.venv\Scripts\python.exe scripts\package_source.py
-~~~
+```
 
-打包脚本按照文件清单生成开源下载、带构建产物的完整包和测试图纸包。新增代码文件后，请同步检查打包清单。公开下载不包含 .env、虚拟环境、模型权重、用户工程或第三方原始图纸。
+打包脚本按照文件清单生成开源下载、带构建产物的完整包和测试图纸包。新增代码文件后，请同步检查打包清单。公开下载不包含 `.env`、虚拟环境、模型权重、用户工程或第三方原始图纸。
+
+---
+
+<p align="center">
+  <a href="https://taorobotics.github.io/lino-cad/?lang=zh#studio"><strong>进入工作台</strong></a> &ensp;·&ensp;
+  <a href="LICENSE">MIT</a> &ensp;·&ensp;
+  <a href="public/THIRD_PARTY_NOTICES.txt">第三方前端组件许可</a>
+</p>

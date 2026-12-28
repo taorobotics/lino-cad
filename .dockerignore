@@ -31,6 +31,8 @@ public/house/**
 !.gitignore
 !.gitattributes
 !README.md
+!i18n/
+!i18n/README.*.md
 !start.cmd
 !scripts/
 scripts/**
@@ -40,6 +42,7 @@ scripts/**
 !.github/
 !.github/readme/
 !.github/readme/*.svg
+!.github/readme/*.png
 !.github/workflows/
 !.github/workflows/pages.yml
 !tests/

@@ -1,0 +1,224 @@
+<h1 align="center"><img src="../public/logo.svg" width="36" alt=""> &nbsp;Lino CAD</h1>
+
+<p align="center"><a href="../README.md" lang="zh">简体中文</a> &ensp;·&ensp; <a href="README.zh-Hant.md" lang="zh-Hant">繁體中文</a> &ensp;·&ensp; <strong>English</strong> &ensp;·&ensp; <a href="README.ja.md" lang="ja">日本語</a></p>
+
+<p align="center">
+  <strong>Draft a floor plan from a short brief or trace walls, doors and windows from an image or PDF.</strong><br>
+  Edit in 2D and 3D together, then export a dimensioned DXF. No sign-up required. AI is optional.
+</p>
+
+<p align="center">
+  <a href="https://taorobotics.github.io/lino-cad/?lang=en"><img src="../.github/readme/open-en.svg" width="164" alt="Open website"></a> &nbsp;
+  <a href="https://taorobotics.github.io/lino-cad/?lang=en#studio"><img src="../.github/readme/studio-en.svg" width="164" alt="Open studio"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/taorobotics/lino-cad/archive/refs/heads/main.zip">Download source</a>
+  &ensp;·&ensp; <a href="../docs/v3/CASES.md">Three DXF examples</a>
+  &ensp;·&ensp; <a href="../LICENSE">MIT</a>
+</p>
+
+<p align="center">
+  <a href="https://taorobotics.github.io/lino-cad/?lang=en"><img src="../.github/readme/home-en.png" width="1200" alt="Lino CAD home page in English with a preview of the animated 3D floor plan"></a>
+</p>
+
+<p align="center"><a href="#start">Quick start</a> &emsp; <a href="#trace">Trace a plan</a> &emsp; <a href="#furniture">Furniture</a> &emsp; <a href="#export">Export</a> &emsp; <a href="#api">API setup</a> &emsp; <a href="#deploy">Deploy</a> &emsp; <a href="#sponsor">Sponsor</a></p>
+
+<a name="start"></a>
+
+## Move your first door
+
+[Open the studio](https://taorobotics.github.io/lino-cad/?lang=en#studio), start a blank plan and select **Rules**. Paste the first line to draw a 12 × 8 m apartment with two bedrooms, a living room and a separate study.
+
+```text
+画一套开间 12 米、进深 8 米的两室一厅，带书房。
+```
+
+Once the floor plan and 3D model appear, send this second line to move the study door 200 mm to the right.
+
+```text
+书房门向右移 200 毫米
+```
+
+Press <kbd>1</kbd>, <kbd>2</kbd> and <kbd>3</kbd> for **Before**, **Overlay** and **After**. Check the wall lengths on both sides of the opening, then select **Apply changes**. Save a DXF for your CAD editor or a project JSON file to reopen in Lino CAD.
+
+**Drawing is free.** No account or key is required for rules, parametric layouts, free tracing, 3D previews, local edits or exports. If you enable AI, your provider bills your own API account. Self-hosting costs depend on your infrastructure.
+
+**Languages.** The interface and built-in examples support Simplified Chinese, Traditional Chinese, English and Japanese. Free-form input in Rules mode works best in Simplified Chinese, so the examples above are ready to paste. Switching languages translates built-in labels on screen. Saved projects keep their original names, and CAD annotations remain in Chinese.
+
+The [GitHub Pages app](https://taorobotics.github.io/lino-cad/?lang=en) runs the Python drawing engine in a browser worker using Pyodide. PDF.js reads the page you select. Components download on first use, so the first drawing, trace or export can take a moment. Rules and free tracing run on your device. Export project JSON before switching browsers or devices.
+
+<a name="sponsor"></a>
+
+## Sponsor
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <a href="https://linoroute.com/"><img src="../public/linoroute/linoroute-gateway.svg" width="520" alt="LinoRoute · API gateway"></a>
+      <h3><a href="https://linoroute.com/">API gateway</a></h3>
+      Use one key for DeepSeek, GPT, Claude and other models.<br>
+      <sub>Connect directly to Lino CAD and pay per use. No subscription required.</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="https://shop.linoroute.com/"><img src="../public/linoroute/linoroute-membership.svg" width="520" alt="LinoRoute · AI subscriptions"></a>
+      <h3><a href="https://shop.linoroute.com/">AI subscriptions</a></h3>
+      Get or renew a ChatGPT, Claude or Gemini subscription for the official website or app.<br>
+      <sub>API credits are separate. Purchase and use are currently unavailable in mainland China.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://linoroute.com/"><img src="../.github/readme/api-en.svg" width="132" alt="API setup"></a></td>
+    <td align="center"><a href="https://shop.linoroute.com/"><img src="../.github/readme/plans-en.svg" width="132" alt="View plans"></a></td>
+  </tr>
+</table>
+
+<p align="center"><sub>The creator of Lino CAD runs both LinoRoute services. You can draw for free without buying either one.</sub></p>
+
+<a name="trace"></a>
+
+## Trace an image or PDF in 3D
+
+1. Open **Reference** in the studio. Select a PDF, PNG, JPEG or WebP file up to 24 MiB. To follow along, use plan B on page 11 or plan C on page 12 of the [Jiuyue Plaza brochure published by Shenzhen’s housing authority](https://zjj.sz.gov.cn/attachment/1/1212/1212601/10226254.pdf#page=11).
+2. Check the suggested crop. Keep the building outline and exclude notes and dimension lines. Choose **Pick two points** and mark the ends of the overall horizontal dimension along the bottom. Enter **9400 mm for B** or **9200 mm for C**. Using the crop width as the measurement can introduce a scale error from projections and margins.
+3. **Free trace** finds wall outlines, parallel lines, door leaves and quarter-circle swings, then converts them into vectors in place. **AI trace** requires a vision-capable model. It sends a numbered JPEG of the selected area and geometric features of candidate lines to your provider for layer classification. The provider may charge for this request. No model call is made if there are no candidates.
+4. Zoom in side by side or switch to **Overlay**. Under **Edit layers**, select the intended layer and click the outline in the vector view. Undo a change if needed. Door swings cannot be reassigned. An SVG includes visible layers. DXF and geometry JSON include all layers. In a raw trace DXF, one unit equals one pixel before calibration and one millimetre afterwards.
+5. After calibration, choose **Open 3D studio**. The animation builds the floor, walls, window frames and doors, then adds suggested furniture where it fits. Select a door by ID and move it along its wall. For example, `D01 向左移动 300 毫米` moves D01 left by 300 mm if the horizontal wall has room. Review both views and apply the change. Door dimensions, DXF and project JSON update together.
+6. To resume from a calibrated trace, import its geometry JSON in **My plans**. To retain door and furniture edits, save **project JSON** from the studio.
+
+**What to verify.** Use a clear plan of one unit with walls aligned to the drawing axes. The longer side of the crop is resampled to 1,400 pixels. Compression, faint lines and low resolution can affect the result. Door detection fits a straight leaf and a 90° arc. Sliding or partially open doors may appear only as outlines. Check louvers, railings and partitions manually. Counts refer to contour groups and matched door leaves. They do not establish the number of windows or the structural role of a wall.
+
+The model uses illustrative cutaway heights. You can move hinged doors along continuous horizontal or vertical walls and adjust opening widths. The geometric checks cannot establish whether a wall may be altered safely.
+
+<a name="furniture"></a>
+
+## Arrange furniture in a traced plan
+
+The studio uses walls, windows, openings and free floor space to suggest a layout. **Furniture** in the 3D toolbar and **Layers → Suggested furniture** in 2D control both views. Replay the build to see the furniture appear. Placement needs no additional AI call. Older projects get a furniture list when you first reopen them.
+
+- Drag an item in either view. Both previews move together. Dragging snaps to 10 mm, and the placement is checked on release. Press <kbd>Esc</kbd> to cancel. Drag empty space in 3D to orbit or hold <kbd>Shift</kbd> and drag to pan.
+- Select a piece to turn left, right or around. Try `把沙发顺时针旋转 90 度` to rotate the sofa clockwise, or `把选中的床向下移动 300 毫米` to move the selected bed down. For multiple beds, select one first or use its F number. Right and down are positive on the plan regardless of the camera angle. `换个方向` defaults to 90° clockwise.
+- The dashed orange outline marks the previous position. Choose **Apply changes** or **Discard**. You can undo, redo and review revisions. Dragging and the rotation controls use no model calls.
+- Edit one piece at a time within its original room. A move into a wall, window, another piece or a door swing is blocked. If a rotation needs clearance, the preview shows any nearby offset the studio finds. Rugs are decorative. A dining set moves as a group.
+
+Furniture, cabinets and fixtures are suggestions. Some spaces may be left empty or assigned the wrong use. Check clearances, circulation, plumbing and electrical locations against site measurements. Project JSON preserves positions and angles. The traced DXF retains original equipment linework and omits suggested furniture.
+
+## Generate a new plan from dimensions
+
+For a quick variation, use reference dimensions and room counts to generate a rectangular layout. To preserve the source outline, [trace the plan](#trace).
+
+1. In **Reference**, choose Jiuyue Plaza C. Verify 9200 × 8600 mm, three bedrooms and one bathroom. Click **Generate for free** to open both views.
+2. Watch the walls, windows, furniture and doors appear. Drag to orbit, scroll to zoom or hold <kbd>Shift</kbd> and drag to pan. Pause, finish or replay the animation from the lower left. The 3D view requires WebGL 2. You can also work in 2D.
+3. Select the main bedroom door D02 or send `主卧门向右移动 300 毫米`. The overlay shows the old door in dashed orange and the proposed change in green. Apply the edit to save revision R1. Use <kbd>Ctrl+Z</kbd> to undo and <kbd>Ctrl+Shift+Z</kbd> to redo.
+4. Use **Export** to download DXF or project JSON. Import a saved project through **My plans**.
+
+![Parametric three-bedroom plan with its 3D model, shown in Chinese](../docs/v3/jiuyue.png)
+
+<a name="export"></a>
+
+## Export and scope
+
+| Workflow | What to expect |
+| --- | --- |
+| Parametric plans | Single-storey rectangles, 6.5–24 m wide and 5.6–18 m deep. Choose 1–3 bedrooms, 1–2 bathrooms, a kitchen, a combined living and dining area and an optional study. Some combinations need more width. Areas are geometric estimates. |
+| DXF reference | Import a text DXF up to 4 MiB. Review the walls, dimension chains and room names detected in model space before generating a new layout. The original DXF stays out of model requests. The brochure examples use manually entered dimensions. DWG is unsupported. Only use files you have permission to process. |
+| Edits | Parametric plans allow sliding a door along a horizontal wall, changing its width and renaming a room. The 3D model follows the drawing. Wall heights and furnishings are illustrative. 3D files and video cannot be exported. |
+| Project JSON | The browser stores projects, conversations and applied revisions. Back up before clearing site data. Import creates a new R0 from the saved geometry. Past chat and undo history are not restored. |
+| CAD delivery | 2D DXF R2010, in millimetres in studio model space. Parametric plans use six layers and native `DIMENSION` entities. Traced plans keep layered contours, swing arcs and native opening-width dimensions. Chinese text uses Microsoft YaHei. Substitute a suitable font if necessary. |
+
+Verify site conditions and have a qualified professional review drawings before construction or submission for approval.
+
+<a name="api"></a>
+
+## Connect your own API
+
+Choose **Connect API** on the home page or **API** in the studio. Create a dedicated key with the selected provider and enter a chat model ID available to your account. **Test connection** checks the model list. A successful list request still requires model access and sufficient credit for actual calls.
+
+| Provider | Get a key | Default model |
+| --- | --- | --- |
+| LinoRouteAPI | [LinoRoute](https://linoroute.com/) | `deepseek-v4.1-flash` |
+| DeepSeek | [DeepSeek console](https://platform.deepseek.com/api_keys) | `deepseek-flash` |
+
+![API settings, shown in Chinese](../docs/v3/settings.png)
+
+- Use a separate key for each provider. Re-enter it after switching providers or refreshing the page. You can clear it in settings. Lino CAD holds the key in page memory and keeps it out of project files, browser storage and databases.
+- GitHub Pages contacts the provider directly. If browser requests fail due to CORS restrictions, use the local or Docker version, which forwards the current request via your backend. Only enter keys on a site you trust.
+- Parametric requests include the current instruction, up to four recent messages, the current selection and necessary plan data. Chat about a traced plan sends only the current instruction, selection, plan width and depth, and essential door and editable furniture data. It omits the original image and message history. Rules mode makes no external model calls.
+- The default `LINO_PUBLIC=1` uses each visitor’s key. On a private computer bound only to loopback, `LINO_PUBLIC=0` enables a personal DeepSeek configuration. Lookup order is `DEEPSEEK_API_KEY`, the same variable in `.env`, then `entries.deepseek` in `~/.deepseek/secrets/secrets.json`. Never expose this mode to the network.
+- Docker runs in public mode. Keep credentials out of `VITE_*` variables, builds, source control, logs and screen recordings.
+
+<a name="deploy"></a>
+
+## Deployment and local setup
+
+### Docker
+
+Use Docker with BuildKit and Compose v2. From the project root, run the following command.
+
+```sh
+docker compose up -d --build
+```
+
+Open the [local app](http://127.0.0.1:8765/?lang=en). Stop it with `docker compose down`. The default port binds to loopback. For a public deployment, use HTTPS and configure `LINO_ALLOWED_HOSTS`. In local and Docker deployments, each preview, page change and trace sends the complete image or PDF to your server. See the [reverse proxy guide in Chinese](../docs/v3/DEPLOY.md).
+
+### Windows
+
+Install uv or Python 3.12 with the Windows `py` launcher. If your full distribution includes `dist`, double-click **start.cmd**, keep its window open and visit the [local app](http://127.0.0.1:8765/?lang=en). The first run downloads Python dependencies. A source checkout also needs Node.js 22.12+ and npm.
+
+From PowerShell at the project root, use the command below. Add `-SkipBuild` to reuse an existing `dist` or `-Port 8766` to change ports. Stop with <kbd>Ctrl+C</kbd>.
+
+```powershell
+.\scripts\start.ps1
+```
+
+### macOS and Linux
+
+Use Python 3.12, Node.js 22.12+ and npm.
+
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/package_source.py --source
+npm ci
+npm run build
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8765
+```
+
+The frontend uses React, TypeScript, Vite and Three.js. The backend uses FastAPI, Pydantic and ezdxf. For development, leave the backend on port 8765 and run `npm run dev` in another terminal.
+
+### Static hosting
+
+Point `python` to Python 3.12 and use Node.js 24. The first build downloads and verifies browser dependencies. No FastAPI installation or API key is needed.
+
+```sh
+npm ci
+npm run build:pages
+python -m http.server 8080 --bind 127.0.0.1 --directory dist-pages
+```
+
+[Preview locally](http://127.0.0.1:8080/?lang=en). Deploy the entire `dist-pages` directory to a static host that serves WebAssembly. For GitHub Pages, choose GitHub Actions as the source in **Settings → Pages**. A push to `main` triggers the [deployment workflow](../.github/workflows/pages.yml).
+
+## Tests and packaging
+
+Start the local server on Windows and use uv and Chrome. Tests use local geometry or simulated provider responses. For the trace test, supply an authorized copy of the Jiuyue brochure as `jiuyue.pdf` at the project root or change the path below.
+
+```powershell
+uv pip install --python .venv\Scripts\python.exe pytest playwright
+.\.venv\Scripts\python.exe -m pytest -q tests
+.\.venv\Scripts\python.exe tests\browser_smoke.py --channel chrome
+.\.venv\Scripts\python.exe tests\browser_scene.py --channel chrome
+.\.venv\Scripts\python.exe tests\browser_access.py --channel chrome
+.\.venv\Scripts\python.exe tests\browser_trace.py --channel chrome --pdf .\jiuyue.pdf --output .runtime\trace
+.\.venv\Scripts\python.exe scripts\package_source.py
+```
+
+The packaging script builds a source archive, a complete distribution with the compiled frontend and a set of test drawings. Update its file list when adding code. Public packages exclude `.env`, virtual environments, model weights, user projects and original third-party plans.
+
+---
+
+<p align="center">
+  <a href="https://taorobotics.github.io/lino-cad/?lang=en#studio"><strong>Open studio</strong></a> &ensp;·&ensp;
+  <a href="../LICENSE">MIT</a> &ensp;·&ensp;
+  <a href="../public/THIRD_PARTY_NOTICES.txt">Third-party frontend licenses</a>
+</p>
