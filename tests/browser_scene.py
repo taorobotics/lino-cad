@@ -1,0 +1,126 @@
+"""Live 2D/3D editor checks with local drawing operations and no external model."""
+import argparse
+from playwright.sync_api import expect, sync_playwright
+
+
+def check(port: int, channel: str | None):
+    url = f"http://127.0.0.1:{port}/"
+    errors = []
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(channel=channel, args=["--enable-unsafe-swiftshader"])
+        page = browser.new_page(viewport={"width": 1440, "height": 860})
+        page.set_default_timeout(15000)
+        page.on("pageerror", lambda e: errors.append(str(e)))
+
+        def local_only(route):
+            if route.request.post_data_json["mode"] == "local":
+                route.continue_()
+            else:
+                errors.append("Unexpected external model request")
+                route.abort()
+
+        def button(name):
+            return page.get_by_role("button", name=name, exact=True)
+
+        page.route("**/api/chat", local_only)
+        page.goto(url)
+        page.locator(".choose").click()
+        page.locator(".modes button").last.click()
+        page.locator(".home-input textarea").fill("画一套 12.8 米 × 8.4 米的两室一厅，另带一间书房。")
+        page.locator(".home-input .send").click()
+        canvas = page.locator(".stage canvas")
+        canvas.wait_for()
+        button("暂停建造").click()
+        button("继续建造").click()
+        button("跳至完成").click()
+        button("重播建造").click()
+        button("跳至完成").click()
+        button("重播建造").wait_for()
+        page.get_by_title("房间名称").click()
+        expect(page.locator(".room-tag")).to_have_count(6)
+        page.locator("[data-tag=R04]").click()
+        expect(page.get_by_label("房间名", exact=True)).to_have_value("书房")
+        page.get_by_label("房间名", exact=True).fill("阅读室")
+        button("改名").click()
+        button("应用修改").wait_for()
+        expect(page.locator(".room-tag.hot")).to_contain_text("阅读室")
+        expect(page.locator(".paper")).to_contain_text("阅读室")
+        button("原图").click()
+        expect(page.locator(".room-tag.hot")).not_to_contain_text("阅读室")
+        expect(page.locator(".paper")).not_to_contain_text("阅读室")
+        button("放弃").click()
+        button("调整对应门洞").click()
+        button("改门宽").click()
+        page.get_by_label("门洞宽").fill("1000")
+        button("预览").click()
+        expect(page.locator(".room-tag.hot")).to_contain_text("宽 1000 mm")
+        button("放弃").click()
+        expect(page.locator(".room-tag.hot")).to_contain_text("宽 900 mm")
+        button("取消选择").click()
+        page.locator(".composer textarea").fill("书房门向右移 300 毫米")
+        page.locator(".composer .send").click()
+        button("应用修改").wait_for()
+        expect(page.locator(".paper")).to_be_visible()
+        expect(page.locator(".room-tag.hot")).to_contain_text("+300 mm")
+        expect(page.locator(".paper .previous > *").first).to_be_visible()
+        page.wait_for_timeout(850)
+        model = page.locator(".stage")
+        changed = model.screenshot()
+        button("原图").click()
+        expect(page.locator(".room-tag.hot")).not_to_contain_text("+300 mm")
+        page.wait_for_timeout(850)
+        assert changed != model.screenshot()
+        button("叠图").click()
+        button("应用修改").click()
+        expect(page.locator(".rev")).to_have_text("R1")
+        button("取消选择").click()
+        page.get_by_title("撤销", exact=True).click()
+        expect(page.locator(".rev")).to_have_text("R0")
+        page.wait_for_timeout(850)
+        original = model.screenshot()
+        page.get_by_title("重做", exact=True).click()
+        expect(page.locator(".rev")).to_have_text("R1")
+        page.wait_for_timeout(850)
+        assert original != model.screenshot(), "Model failed to update between revisions"
+        button("2D 平面").click()
+        expect(canvas).not_to_be_visible()
+        button("3D 模型").click()
+        expect(canvas).to_be_visible()
+        box = canvas.bounding_box()
+        x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        before = model.screenshot()
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x + 125, y - 35, steps=6)
+        page.mouse.up()
+        page.wait_for_timeout(250)
+        assert before != model.screenshot()
+        page.get_by_title("重置视角").click()
+        page.emulate_media(reduced_motion="reduce")
+        page.reload()
+        canvas.wait_for()
+        button("重播建造").wait_for()
+        expect(page.locator(".rev")).to_have_text("R1")
+        page.set_viewport_size({"width": 390, "height": 844})
+        expect(canvas).to_be_visible()
+        expect(page.locator(".paper")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.add_init_script("""const get = HTMLCanvasElement.prototype.getContext
+          HTMLCanvasElement.prototype.getContext = function (type,...args) {
+            return type === 'webgl2' ? null : get.call(this, type,...args)
+          }""")
+        page.reload()
+        button("切到 2D").click()
+        expect(page.locator(".paper")).to_be_visible()
+        expect(page.locator(".fallback")).not_to_be_visible()
+        assert not errors, errors
+        browser.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--channel", default=None)
+    args = parser.parse_args()
+    check(args.port, args.channel)
+    print("3D editor checks passed")

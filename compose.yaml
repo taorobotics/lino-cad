@@ -1,0 +1,13 @@
+services:
+  lino:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      LINO_PUBLIC: "1"
+      LINO_ALLOWED_HOSTS: "${LINO_ALLOWED_HOSTS:-localhost,127.0.0.1}"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

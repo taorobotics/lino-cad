@@ -1,0 +1,31 @@
+.house-view {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.house-view > canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.house-view:is(.house-poster, .house-still)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: center / 94% auto no-repeat url('/house/a01.webp');
+  filter: drop-shadow(0 18px 16px rgb(27 56 63 / 16%));
+}
+
+.house-view:is(.house-poster, .house-still) > canvas {
+  visibility: hidden;
+}

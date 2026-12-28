@@ -1,0 +1,89 @@
+"""Assemble only the release files. Does not access the user's API configuration."""
+import argparse
+import shutil
+import re
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+
+ROOT = Path(__file__).resolve().parent.parent
+CODE = (
+    ".gitattributes", ".github/workflows/pages.yml", "scripts/pages_runtime.py", "scripts/pages_build.py",
+    "scripts/pages_dxf.py", "backend/pages.py", "backend/commands.py",
+    "web/pages.ts", "web/pages.worker.ts", "web/pagesPdf.ts",
+    "README.md", "start.cmd", "index.html", ".env.example", ".gitignore", "requirements.txt",
+    "package.json", "package-lock.json", "tsconfig.json", "vite.config.ts", "scripts/start.ps1",
+    "scripts/package_source.py", "public/logo.svg", "public/house/a01.webp",
+    "LICENSE", "Dockerfile", ".dockerignore", "compose.yaml", "public/THIRD_PARTY_NOTICES.txt",
+    "docs/v3/DEPLOY.md", "docs/v3/CASES.md", "docs/v3/home.png", "docs/v3/jiuyue.png",
+    "docs/v3/edit.png", "docs/v3/measure.png", "docs/v3/settings.png",
+    "backend/__init__.py", "backend/ai.py", "backend/main.py", "backend/geometry.py",
+    "backend/drawing_primitives.py", "backend/reference.py", "backend/local_intent.py",
+    "backend/trace.py", "backend/trace_ai.py", "backend/trace_doors.py",
+    "backend/trace_input.py", "backend/trace_export.py", "backend/trace_lines.py",
+    "backend/trace_structure.py", "backend/trace_studio.py", "web/traceModel.ts", "web/traceFurniture.ts",
+    "tests/test_trace_structure.py", "tests/test_trace_studio.py", "tests/test_trace_intent.py",
+    "backend/trace_furniture.py", "backend/furniture_symbols.py",
+    "tests/test_trace_furniture.py", "tests/test_furniture_symbols.py",
+    "backend/furniture_edit.py", "tests/browser_furniture.py",
+    "tests/test_furniture_edit.py", "tests/test_furniture_intent.py",
+    "tests/browser_trace.py", "tests/test_trace.py", "tests/test_trace_ai.py",
+    "tests/test_trace_doors.py", "tests/test_trace_export.py",
+    "web/Trace.tsx", "web/trace.css", "web/houseMeasures.ts",
+    "tests/browser_scene.py", "tests/browser_smoke.py", "tests/browser_access.py",
+    "tests/test_api.py", "tests/test_byok.py", "tests/test_geometry.py", "tests/test_reference.py",
+    "tests/test_scene.py", "tests/test_local_intent.py",
+    "web/Canvas.tsx", "web/Controls.tsx", "web/Connect.tsx", "web/core.ts", "web/Home.tsx",
+    "web/house.css", "web/House.tsx", "web/houseModel.ts", "web/houseScene.ts", "web/main.tsx",
+    "web/model.css", "web/ModelPanel.tsx", "web/planFurniture.ts", "web/planModel.ts",
+    "web/planScene.ts", "web/Reference.tsx", "web/access.css", "web/shared.tsx",
+    "web/studio.css", "web/Studio.tsx", "web/styles.css",
+)
+EXAMPLES = tuple(f"output/v3/LinoCAD-{name}-R{i}.{ext}"
+                 for name in ("Jiuyue-B", "Jiuyue-C", "DXF") for i in (0, 1) for ext in ("json", "dxf"))
+SOURCE = "LinoCAD-source-v0.7.zip"
+COMPILED = (
+    "dist/index.html", "dist/logo.svg", "dist/house/a01.webp", "dist/assets/*.js", "dist/assets/*.css",
+    "dist/THIRD_PARTY_NOTICES.txt", "dist/downloads/" + SOURCE,
+)
+
+
+def build(filename, patterns):
+    paths = []
+    for pattern in patterns:
+        matched = sorted(ROOT.glob(pattern))
+        if not matched:
+            raise FileNotFoundError(pattern)
+        for file in matched:
+            if not file.is_file() or file.resolve() != file or not file.resolve().is_relative_to(ROOT):
+                raise ValueError(f"Unexpected release item {file.name}")
+            data = file.read_bytes()
+            if re.search(rb"sk-[a-zA-Z0-9_-]{24,}", data):
+                raise ValueError(f"Possible API credential in {file.name}")
+            if file.name == ".env.example" and re.search(rb"DEEPSEEK_API_KEY=[^\r\n]+", data):
+                raise ValueError("Use an empty key in .env.example")
+            paths.append(file)
+    dest = ROOT / "output" / filename
+    dest.parent.mkdir(exist_ok=True)
+    with ZipFile(dest, "w", compression=ZIP_DEFLATED, compresslevel=8) as archive:
+        for file in paths:
+            archive.write(file, "LinoCAD/" + file.relative_to(ROOT).as_posix())
+    with ZipFile(dest) as archive:
+        if archive.testzip() is not None or len(set(archive.namelist())) != len(paths):
+            raise ValueError("Release archive verification failed")
+    print(f"{dest.name}: {len(paths)} files, {dest.stat().st_size:,} bytes")
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--source", action="store_true", help="Build only the open source download")
+    args = cli.parse_args()
+    build(SOURCE, CODE + EXAMPLES)
+    for folder in ("public", "dist"):
+        root = ROOT / folder
+        if root.is_dir():
+            (root / "downloads").mkdir(exist_ok=True)
+            shutil.copyfile(ROOT / "output" / SOURCE, root / "downloads" / SOURCE)
+    if not args.source:
+        build("LinoCAD-v0.7.zip", CODE + EXAMPLES + COMPILED)
+        build("LinoCAD-cases-v0.7.zip", EXAMPLES + ("docs/v3/CASES.md", "docs/v3/jiuyue.png",
+              "docs/v3/edit.png", "docs/v3/measure.png", "LICENSE"))

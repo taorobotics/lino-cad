@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>Lino</title>
+  <rect width="48" height="48" rx="12" fill="#103943"/>
+  <path d="M9 10 16 6l7 4v13l16 9v6l-7 4L9 29Z" fill="#35b9a4"/>
+  <path d="M9 10 16 6l7 4-7 4ZM16 27l7-4 16 9-7 4Z" fill="#94f2db"/>
+  <path d="M9 10l7 4v13l16 9v6L9 29Z" fill="#fff"/>
+</svg>

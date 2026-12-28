@@ -1,0 +1,136 @@
+{
+  "format": "lino-1",
+  "revision": 0,
+  "changes": [
+    {
+      "title": "已绘制 2 室 1 厅 1 卫。外轮廓 9400 × 7100 mm，已标注分间、门窗和房间面积。",
+      "time": 1798429867079
+    }
+  ],
+  "plan": {
+    "width": 9400,
+    "depth": 7100,
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "study": false,
+    "rooms": [
+      {
+        "id": "R01",
+        "name": "客厅",
+        "kind": "living",
+        "band": "living",
+        "x": 3487.5,
+        "y": 5004.5,
+        "w": 6575,
+        "h": 3791,
+        "area": 27.65
+      },
+      {
+        "id": "R02",
+        "name": "主卧",
+        "kind": "bedroom",
+        "band": "north",
+        "x": 2096.5,
+        "y": 1594.5,
+        "w": 3793,
+        "h": 2789,
+        "area": 10.58
+      },
+      {
+        "id": "R03",
+        "name": "次卧",
+        "kind": "bedroom",
+        "band": "north",
+        "x": 5762.0,
+        "y": 1594.5,
+        "w": 3298,
+        "h": 2789,
+        "area": 9.2
+      },
+      {
+        "id": "R04",
+        "name": "卫生间",
+        "kind": "bathroom",
+        "band": "north",
+        "x": 8365.5,
+        "y": 1594.5,
+        "w": 1669,
+        "h": 2789,
+        "area": 4.65
+      },
+      {
+        "id": "R05",
+        "name": "厨房",
+        "kind": "kitchen",
+        "band": "south",
+        "x": 8047.5,
+        "y": 5625.5,
+        "w": 2305,
+        "h": 2549,
+        "area": 5.88
+      }
+    ],
+    "doors": [
+      {
+        "id": "D01",
+        "name": "入户门",
+        "roomId": "R01",
+        "axis": "x",
+        "x": 3487.0,
+        "y": 7000,
+        "width": 1000,
+        "left": 2787,
+        "right": 2788,
+        "maxWidth": 1200
+      },
+      {
+        "id": "D02",
+        "name": "主卧门",
+        "roomId": "R02",
+        "axis": "x",
+        "x": 3093.0,
+        "y": 3049,
+        "width": 900,
+        "left": 2443,
+        "right": 450,
+        "maxWidth": 1200
+      },
+      {
+        "id": "D03",
+        "name": "次卧门",
+        "roomId": "R03",
+        "axis": "x",
+        "x": 6511.0,
+        "y": 3049,
+        "width": 900,
+        "left": 1948,
+        "right": 450,
+        "maxWidth": 1200
+      },
+      {
+        "id": "D04",
+        "name": "卫生间门",
+        "roomId": "R04",
+        "axis": "x",
+        "x": 8365.0,
+        "y": 3049,
+        "width": 800,
+        "left": 434,
+        "right": 435,
+        "maxWidth": 1200
+      },
+      {
+        "id": "D05",
+        "name": "厨房门",
+        "roomId": "R05",
+        "axis": "x",
+        "x": 8047.0,
+        "y": 4291,
+        "width": 900,
+        "left": 702,
+        "right": 703,
+        "maxWidth": 1149
+      }
+    ]
+  }
+}

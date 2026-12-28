@@ -1,0 +1,29 @@
+{
+  "name": "lino-cad",
+  "version": "0.7.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:pages": "python scripts/package_source.py --source && tsc --noEmit && vite build --mode pages --base=./ --outDir dist-pages && python scripts/pages_build.py",
+    "test": "python -m pytest"
+  },
+  "dependencies": {
+    "lucide-react": "^0.542.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^5.0.2",
+    "pdfjs-dist": "6.5.438",
+    "pyodide": "0.29.3",
+    "typescript": "~5.9.2",
+    "vite": "^7.3.0"
+  },
+  "license": "MIT"
+}
