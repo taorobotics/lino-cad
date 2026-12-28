@@ -180,16 +180,16 @@ Verify site conditions and have a qualified professional review drawings before 
 
 Choose **Connect API** on the home page or **API** in the studio. Select a provider, enter a dedicated key from that provider and check that your account has access to the model ID shown.
 
-| Provider | Access | Default model ID |
-| --- | --- | --- |
-| **[LinoRoute](https://linoroute.com/)** | Multi-provider | `deepseek-v4.1-flash` |
-| [DeepSeek](https://platform.deepseek.com/api_keys) | Direct API | `deepseek-flash` |
-| [OpenAI](https://platform.openai.com/api-keys) | GPT models | `gpt-4.1-mini` |
-| [Gemini](https://aistudio.google.com/apikey) | Google AI | `gemini-3.1-flash-lite` |
-| [DashScope](https://bailian.console.aliyun.com/) | Alibaba Cloud | `qwen-plus` |
-| [SiliconFlow](https://cloud.siliconflow.cn/account/ak) | China API | `deepseek-ai/DeepSeek-V4-Flash` |
-| [OpenRouter](https://openrouter.ai/settings/keys) | Multi-provider | `openai/gpt-4.1-mini` |
-| Custom | OpenAI-compatible | Enter an ID |
+| Provider | Default model ID |
+| --- | --- |
+| **[LinoRoute](https://linoroute.com/)** · **Recommended** | `deepseek-v4.1-flash` |
+| [DeepSeek](https://platform.deepseek.com/api_keys) | `deepseek-flash` |
+| [OpenAI](https://platform.openai.com/api-keys) | `gpt-4.1-mini` |
+| [Gemini](https://aistudio.google.com/apikey) | `gemini-3.1-flash-lite` |
+| [DashScope](https://bailian.console.aliyun.com/) · Beijing | `qwen-plus` |
+| [SiliconFlow](https://cloud.siliconflow.cn/account/ak) · China | `deepseek-ai/DeepSeek-V4-Flash` |
+| [OpenRouter](https://openrouter.ai/settings/keys) | `openai/gpt-4.1-mini` |
+| Custom · OpenAI-compatible | Enter an ID |
 
 ![Lino CAD API settings with LinoRoute marked as recommended, six other presets and a custom endpoint option](../docs/v3/settings-en.png)
 

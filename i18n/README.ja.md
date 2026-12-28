@@ -176,16 +176,16 @@
 
 ホーム画面または作業画面右上から API 設定を開きます。サービスを選び、そのサービスで発行した専用キーを入力してください。表示されたモデル ID がアカウントで利用できるか確認します。
 
-| サービス | 特徴 | 初期モデル ID |
-| --- | --- | --- |
-| **[LinoRoute](https://linoroute.com/)** | 複数社に対応 | `deepseek-v4.1-flash` |
-| [DeepSeek](https://platform.deepseek.com/api_keys) | 公式 API | `deepseek-flash` |
-| [OpenAI](https://platform.openai.com/api-keys) | GPT シリーズ | `gpt-4.1-mini` |
-| [Gemini](https://aistudio.google.com/apikey) | Google AI | `gemini-3.1-flash-lite` |
-| [DashScope](https://bailian.console.aliyun.com/) | Alibaba Cloud | `qwen-plus` |
-| [SiliconFlow](https://cloud.siliconflow.cn/account/ak) | 中国向け API | `deepseek-ai/DeepSeek-V4-Flash` |
-| [OpenRouter](https://openrouter.ai/settings/keys) | 複数社に対応 | `openai/gpt-4.1-mini` |
-| カスタム | OpenAI 互換 | 手動で入力 |
+| サービス | 初期モデル ID |
+| --- | --- |
+| **[LinoRoute](https://linoroute.com/)** · **おすすめ** | `deepseek-v4.1-flash` |
+| [DeepSeek](https://platform.deepseek.com/api_keys) | `deepseek-flash` |
+| [OpenAI](https://platform.openai.com/api-keys) | `gpt-4.1-mini` |
+| [Gemini](https://aistudio.google.com/apikey) | `gemini-3.1-flash-lite` |
+| [DashScope](https://bailian.console.aliyun.com/) · 北京 | `qwen-plus` |
+| [SiliconFlow](https://cloud.siliconflow.cn/account/ak) · 中国向け | `deepseek-ai/DeepSeek-V4-Flash` |
+| [OpenRouter](https://openrouter.ai/settings/keys) | `openai/gpt-4.1-mini` |
+| カスタム · OpenAI 互換 | 手動で入力 |
 
 ![Lino CAD の API 設定で、おすすめの LinoRoute、その他 6 つのサービス、カスタム接続を選べる画面](../docs/v3/settings-ja.png)
 

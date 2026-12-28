@@ -176,16 +176,16 @@
 
 從首頁或工作區右上角開啟 API 設定。選擇供應商，填入在該平台建立的專用金鑰，確認帳戶可使用預設模型，或改填其他模型 ID。
 
-| 供應商 | 特色 | 預設模型 ID |
-| --- | --- | --- |
-| **[LinoRoute](https://linoroute.com/)** | 多模型閘道 | `deepseek-v4.1-flash` |
-| [DeepSeek](https://platform.deepseek.com/api_keys) | 官方直連 | `deepseek-flash` |
-| [OpenAI](https://platform.openai.com/api-keys) | GPT 系列 | `gpt-4.1-mini` |
-| [Gemini](https://aistudio.google.com/apikey) | Google AI | `gemini-3.1-flash-lite` |
-| [阿里雲百鍊](https://bailian.console.aliyun.com/) | DashScope | `qwen-plus` |
-| [矽基流動](https://cloud.siliconflow.cn/account/ak) | SiliconFlow | `deepseek-ai/DeepSeek-V4-Flash` |
-| [OpenRouter](https://openrouter.ai/settings/keys) | 多模型閘道 | `openai/gpt-4.1-mini` |
-| 自訂 | OpenAI 相容 | 自行填寫 |
+| 供應商 | 預設模型 ID |
+| --- | --- |
+| **[LinoRoute](https://linoroute.com/)** · **推薦** | `deepseek-v4.1-flash` |
+| [DeepSeek](https://platform.deepseek.com/api_keys) | `deepseek-flash` |
+| [OpenAI](https://platform.openai.com/api-keys) | `gpt-4.1-mini` |
+| [Gemini](https://aistudio.google.com/apikey) | `gemini-3.1-flash-lite` |
+| [阿里雲百鍊](https://bailian.console.aliyun.com/) · 北京 | `qwen-plus` |
+| [矽基流動](https://cloud.siliconflow.cn/account/ak) · 中國站 | `deepseek-ai/DeepSeek-V4-Flash` |
+| [OpenRouter](https://openrouter.ai/settings/keys) | `openai/gpt-4.1-mini` |
+| 自訂 · OpenAI 相容 | 自行填寫 |
 
 ![Lino CAD 的 API 設定，可選擇推薦的 LinoRoute、其他預設供應商或自訂網址](../docs/v3/settings-zh-Hant.png)
 
