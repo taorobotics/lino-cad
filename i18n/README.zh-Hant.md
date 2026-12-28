@@ -41,6 +41,8 @@
    3. [macOS 與 Linux](#deploy-unix)
    4. [建置靜態網站](#deploy-static)
 10. [測試與打包](#testing)
+11. [聯絡與追蹤](#contact)
+12. [打賞支持](#support)
 
 <a name="start"></a>
 
@@ -262,6 +264,44 @@ uv pip install --python .venv\Scripts\python.exe pytest playwright
 ```
 
 打包程式依清單建立原始碼包、含前端建置結果的完整包及測試圖面包。新增程式檔後請同步更新清單。公開下載不包含 `.env`、虛擬環境、模型權重、使用者專案或第三方原始圖面。
+
+<a name="contact"></a>
+
+## 聯絡與追蹤
+
+<table width="100%">
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <img src="../.github/readme/wechat-personal.png" width="192" alt="加我微信"><br>
+      <strong>加我微信</strong><br>
+      <sub>聊聊你用 Lino CAD 畫的格局圖</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <img src="../.github/readme/wechat-official.png" width="192" alt="關注微信公眾號"><br>
+      <strong>關注微信公眾號</strong><br>
+      <sub>取得繪圖教學與專案近況</sub>
+    </td>
+  </tr>
+</table>
+
+<a name="support"></a>
+
+## 打賞支持
+
+如果 Lino CAD 幫你省下了畫圖時間，歡迎請我喝杯咖啡。打賞完全自願。
+
+<table width="100%">
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <img src="../.github/readme/wechat-pay.png" width="192" alt="微信打賞"><br>
+      <strong>微信打賞</strong>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <img src="../.github/readme/alipay.png" width="192" alt="支付寶打賞"><br>
+      <strong>支付寶打賞</strong>
+    </td>
+  </tr>
+</table>
 
 ---
 

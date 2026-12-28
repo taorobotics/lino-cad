@@ -11,6 +11,8 @@ CODE = (
     *(f"i18n/README.{lang}.md" for lang in LOCALES if lang != "zh"),
     *(f".github/readme/{part}-{lang}.svg" for lang in LOCALES for part in ("open", "studio", "api", "plans")),
     *(f".github/readme/home-{lang}.png" for lang in LOCALES),
+    ".github/readme/wechat-personal.png", ".github/readme/wechat-official.png",
+    ".github/readme/wechat-pay.png", ".github/readme/alipay.png",
     ".github/readme/house-build.gif",
     *(f".github/readme/studio-{action}-{lang}.gif" for lang in LOCALES for action in ("ai", "drag")),
     "web/i18n.ts", "web/LanguagePicker.tsx", "web/language.css", "web/homeText.ts", "web/home.css",

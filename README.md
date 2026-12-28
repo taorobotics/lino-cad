@@ -41,6 +41,8 @@
    3. [macOS 与 Linux](#deploy-unix)
    4. [构建静态网站](#deploy-static)
 10. [测试和打包](#testing)
+11. [联系与关注](#contact)
+12. [打赏支持](#support)
 
 <a name="start"></a>
 
@@ -259,6 +261,44 @@ uv pip install --python .venv\Scripts\python.exe pytest playwright
 ```
 
 打包脚本按照文件清单生成开源下载、带构建产物的完整包和测试图纸包。新增代码文件后，请同步检查打包清单。公开下载不包含 `.env`、虚拟环境、模型权重、用户工程或第三方原始图纸。
+
+<a name="contact"></a>
+
+## 联系与关注
+
+<table width="100%">
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <img src=".github/readme/wechat-personal.png" width="192" alt="加我微信"><br>
+      <strong>加我微信</strong><br>
+      <sub>聊聊你用 Lino CAD 画的户型</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <img src=".github/readme/wechat-official.png" width="192" alt="关注微信公众号"><br>
+      <strong>关注微信公众号</strong><br>
+      <sub>获取绘图教程和项目更新</sub>
+    </td>
+  </tr>
+</table>
+
+<a name="support"></a>
+
+## 打赏支持
+
+如果 Lino CAD 帮你省下了画图时间，欢迎请我喝杯咖啡。打赏完全自愿。
+
+<table width="100%">
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <img src=".github/readme/wechat-pay.png" width="192" alt="微信打赏"><br>
+      <strong>微信打赏</strong>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <img src=".github/readme/alipay.png" width="192" alt="支付宝打赏"><br>
+      <strong>支付宝打赏</strong>
+    </td>
+  </tr>
+</table>
 
 ---
 

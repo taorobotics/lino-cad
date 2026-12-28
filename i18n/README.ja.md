@@ -41,6 +41,8 @@
    3. [macOS と Linux](#deploy-unix)
    4. [静的サイトのビルド](#deploy-static)
 10. [テストと配布用ファイルの作成](#testing)
+11. [WeChat でつながる](#contact)
+12. [開発を応援する](#support)
 
 <a name="start"></a>
 
@@ -262,6 +264,44 @@ uv pip install --python .venv\Scripts\python.exe pytest playwright
 ```
 
 配布スクリプトは一覧に従ってソース一式、ビルド済みフロントエンドを含む配布版、テスト用図面集を作成します。ファイルを追加したら一覧も更新してください。`.env`、仮想環境、モデルの重み、利用者のプロジェクト、第三者の原図は配布物に含めません。
+
+<a name="contact"></a>
+
+## WeChat でつながる
+
+<table width="100%">
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <img src="../.github/readme/wechat-personal.png" width="192" alt="友だちに追加"><br>
+      <strong>友だちに追加</strong><br>
+      <sub>Lino CAD で描いた間取りをぜひ見せてください。</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <img src="../.github/readme/wechat-official.png" width="192" alt="公式アカウントをフォロー"><br>
+      <strong>公式アカウントをフォロー</strong><br>
+      <sub>作図のコツや最新情報をお届けします。</sub>
+    </td>
+  </tr>
+</table>
+
+<a name="support"></a>
+
+## 開発を応援する
+
+Lino CAD が作図の時間短縮に役立ったら、コーヒー一杯分のご支援をいただけるとうれしいです。ご支援は任意です。
+
+<table width="100%">
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <img src="../.github/readme/wechat-pay.png" width="192" alt="WeChat Pay"><br>
+      <strong>WeChat Pay</strong>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <img src="../.github/readme/alipay.png" width="192" alt="Alipay（支付宝）"><br>
+      <strong>Alipay（支付宝）</strong>
+    </td>
+  </tr>
+</table>
 
 ---
 
