@@ -269,18 +269,18 @@ uv pip install --python .venv\Scripts\python.exe pytest playwright
 
 ## WeChat でつながる
 
+公式アカウントで作図のコツや最新情報をお届けします。友だち追加にはメインのアカウントを、追加できないときは予備のアカウントをお使いください。
+
 <table>
   <tr>
-    <td align="center" valign="top" width="320">
-      <img src="../.github/readme/wechat-personal.png" width="192" alt="友だちに追加"><br>
-      <strong>友だちに追加</strong><br>
-      <sub>間取り図をシェア</sub>
-    </td>
-    <td align="center" valign="top" width="320">
-      <img src="../.github/readme/wechat-official.png" width="192" alt="公式アカウント"><br>
-      <strong>公式アカウント</strong><br>
-      <sub>作図のコツや最新情報</sub>
-    </td>
+    <th align="center" width="256">公式</th>
+    <th align="center" width="256">メイン</th>
+    <th align="center" width="256">予備</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="../.github/readme/wechat-official.png" width="192" alt="WeChat 公式アカウントをフォロー"></td>
+    <td align="center"><img src="../.github/readme/wechat-personal.png" width="192" alt="メインの WeChat アカウントを友だちに追加"></td>
+    <td align="center"><img src="../.github/readme/wechat-backup.png" width="192" alt="予備の WeChat アカウントを友だちに追加"></td>
   </tr>
 </table>
 
@@ -288,18 +288,16 @@ uv pip install --python .venv\Scripts\python.exe pytest playwright
 
 ## 開発を応援する
 
-Lino CAD が作図の時間短縮に役立ったら、コーヒー一杯分のご支援をいただけるとうれしいです。ご支援は任意です。
+以下の 2 つは投げ銭専用です。ご支援は任意です。
 
 <table>
   <tr>
-    <td align="center" valign="top" width="320">
-      <img src="../.github/readme/wechat-pay.png" width="192" alt="WeChat Pay"><br>
-      <strong>WeChat Pay</strong>
-    </td>
-    <td align="center" valign="top" width="320">
-      <img src="../.github/readme/alipay.png" width="192" alt="Alipay（支付宝）"><br>
-      <strong>Alipay（支付宝）</strong>
-    </td>
+    <th align="center" width="384">WeChat Pay で投げ銭</th>
+    <th align="center" width="384">Alipay で投げ銭</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="../.github/readme/wechat-pay.png" width="192" alt="WeChat Pay で投げ銭"></td>
+    <td align="center"><img src="../.github/readme/alipay.png" width="192" alt="Alipay で投げ銭"></td>
   </tr>
 </table>
 

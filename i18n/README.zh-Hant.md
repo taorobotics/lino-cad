@@ -269,18 +269,18 @@ uv pip install --python .venv\Scripts\python.exe pytest playwright
 
 ## 聯絡與追蹤
 
+關注公眾號，取得繪圖教學與專案近況。加好友請優先使用主微信，無法加入時再用備用微信。
+
 <table>
   <tr>
-    <td align="center" valign="top" width="320">
-      <img src="../.github/readme/wechat-personal.png" width="192" alt="加我微信"><br>
-      <strong>加我微信</strong><br>
-      <sub>聊聊你畫的格局圖</sub>
-    </td>
-    <td align="center" valign="top" width="320">
-      <img src="../.github/readme/wechat-official.png" width="192" alt="關注微信公眾號"><br>
-      <strong>關注微信公眾號</strong><br>
-      <sub>取得繪圖教學與專案近況</sub>
-    </td>
+    <th align="center" width="256">公眾號</th>
+    <th align="center" width="256">主微信</th>
+    <th align="center" width="256">備用微信</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="../.github/readme/wechat-official.png" width="192" alt="關注微信公眾號"></td>
+    <td align="center"><img src="../.github/readme/wechat-personal.png" width="192" alt="加入主微信好友"></td>
+    <td align="center"><img src="../.github/readme/wechat-backup.png" width="192" alt="加入備用微信好友"></td>
   </tr>
 </table>
 
@@ -288,18 +288,16 @@ uv pip install --python .venv\Scripts\python.exe pytest playwright
 
 ## 打賞支持
 
-如果 Lino CAD 幫你省下了畫圖時間，歡迎請我喝杯咖啡。打賞完全自願。
+下方僅供自願打賞。感謝你支持 Lino CAD 的開發。
 
 <table>
   <tr>
-    <td align="center" valign="top" width="320">
-      <img src="../.github/readme/wechat-pay.png" width="192" alt="微信打賞"><br>
-      <strong>微信打賞</strong>
-    </td>
-    <td align="center" valign="top" width="320">
-      <img src="../.github/readme/alipay.png" width="192" alt="支付寶打賞"><br>
-      <strong>支付寶打賞</strong>
-    </td>
+    <th align="center" width="384">微信打賞</th>
+    <th align="center" width="384">支付寶打賞</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="../.github/readme/wechat-pay.png" width="192" alt="微信打賞"></td>
+    <td align="center"><img src="../.github/readme/alipay.png" width="192" alt="支付寶打賞"></td>
   </tr>
 </table>
 
