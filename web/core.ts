@@ -1,4 +1,6 @@
 import { t, localMessage, layoutTitle } from './i18n'
+import presets from '../backend/providers.json'
+export { presets }
 export interface Layout {
   width: number
   depth: number
@@ -64,9 +66,19 @@ export interface SceneData {
 }
 export type Drawing = { svg: string; viewBox: number[]; count: number; scene: SceneData }
 export type Mode = 'local' | 'ai'
-export type Provider = 'linoroute' | 'deepseek'
-export type Credential = { provider: Provider; model: string; key: string }
+export type Provider = keyof typeof presets | 'custom'
+export type Credential = { model: string; key: string } & (
+  | { provider: keyof typeof presets }
+  | { provider: 'custom'; baseUrl: string }
+)
+export function providerName(id: Provider = 'deepseek') {
+  if (id === 'custom') return t('自定义 API', '自訂 API', 'Custom API', 'カスタム API')
+  if (id === 'dashscope') return t('阿里云百炼', '阿里雲百鍊', 'DashScope', 'DashScope')
+  if (id === 'siliconflow') return t('硅基流动', '矽基流動', 'SiliconFlow', 'SiliconFlow')
+  return presets[id].name
+}
 export interface Model {
+  customBaseUrl?: string
   enabled: boolean
   name: string
   device: 'local' | 'external' | 'none'
@@ -166,6 +178,7 @@ export async function api<T = Result>(
     headers.Authorization = 'Bearer ' + access.key
     headers['X-Lino-Provider'] = access.provider
     headers['X-Lino-Model'] = access.model
+    if (access.provider === 'custom') headers['X-Lino-Base-Url'] = access.baseUrl
   }
   const response = await fetch(
     '/api/' + path,

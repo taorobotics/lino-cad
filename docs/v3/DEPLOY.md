@@ -19,6 +19,7 @@ docker compose ps
 ## 自带密钥与文件
 
 - 容器启用 `LINO_PUBLIC=1`，无需配置共享密钥。不要把密钥放进 Dockerfile、Compose、构建参数或前端代码。构建上下文按清单收录文件，排除本机的 `.env` 和开发环境。
+- [接入自己的 API](../../README.md#api) 提供七个预设，推荐使用作者运营的 [LinoRoute](https://linoroute.com/)。若需额外的 OpenAI 兼容服务，可在项目根目录的 `.env` 里添加 `LINO_CUSTOM_BASE_URL=https://api.example.com/v1`，换成你的服务地址，再执行 `docker compose up -d` 或重启本机后端。该地址会显示给所有访客，仅填写可信的 HTTPS 域名和基础路径，不要包含密钥、查询参数、`/models` 或 `/chat/completions`。留空时关闭自定义选项。
 - 密钥通过 `Authorization` 请求头发给本站，服务端在当前请求内转发到所选服务商。应用不将密钥写入浏览器存储或数据库。只在信任的站点输入密钥。模型请求还会携带当前需求、近期对话和必要的户型参数。
 - 工程保存在当前浏览器。更换设备、浏览器或访问域名前，请先导出工程 JSON。
 - 图片与 PDF 使用原始二进制流上传，每次预览、换页和运行识别都需要发送完整文件。为 /api/trace/preview 和 /api/trace/run 各留出 24 MiB、为 /api/trace/export 留出 512000 字节。请设置代理超时和并发、内存限制。应用不持久化原件，开启 AI 还原时所选模型会收到标号后的选区和线组数据。正式开放前请核实代理日志、缓存及服务商的数据留存设置。

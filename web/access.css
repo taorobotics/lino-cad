@@ -167,27 +167,83 @@
 .reference .error {
   color: #963714;
 }
+dialog:has(.connection) {
+  max-width: min(94vw, 530px);
+  max-height: 94dvh;
+}
 .providers {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 19px 0 2px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 2px;
 }
 .providers button {
-  padding: 12px 8px 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  align-items: flex-start;
-  border: 1px solid #ccdadd;
-  border-radius: 10px;
-  line-height: 1.6;
+  gap: 8px;
+  padding: 8px 5px;
+  min-height: 40px;
+  border: 1px solid #ccdadf;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.providers button strong {
+  font-weight: 600;
+}
+.providers button:hover:not(:disabled) {
+  background-color: #f3faf9;
+  border-color: #7eb9b0;
 }
 .providers button[aria-pressed='true'] {
-  border-color: #0a786d;
-  background: #eef8f5;
+  border-color: #087d70;
+  background: #edf9f6;
   color: #00695f;
-  box-shadow: inset 0 0 0 0.5px #0a786d;
+  box-shadow: inset 0 0 0 0.5px #087d70;
+}
+.providers [data-provider='linoroute'],
+.providers [data-provider='custom'] {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 9px 12px;
+}
+.providers .route-mark {
+  width: 34px;
+  height: 34px;
+  margin-right: 3px;
+}
+.providers [data-provider='linoroute'] strong {
+  font-size: 16px;
+  color: var(--ink);
+}
+.providers [data-provider='linoroute'] small {
+  display: block;
+  margin-top: 2px;
+}
+.providers .recommended {
+  display: inline-block;
+  color: #fff;
+  background: var(--teal);
+  border-radius: 5px;
+  margin-left: 8px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+.provider-tick {
+  margin-left: auto;
+  stroke-width: 2.4;
+}
+.connection .custom-info {
+  background: #f4f7f7;
+  border-radius: 9px;
+  font-size: 13px;
+  margin-top: 12px;
+  padding: 10px 12px;
+}
+.connection .name-field:read-only {
+  background: #f4f7f7;
+  color: var(--muted);
 }
 .providers small,
 .study-list small,
@@ -449,17 +505,15 @@
   }
 }
 @media (max-width: 450px) {
-  .connection .forget svg,
-  .providers small {
+  .connection .forget svg {
     display: none;
   }
   .dialog-body {
     padding: 18px;
   }
   .providers button {
-    padding: 10px 6px;
-    align-items: center;
-    font-size: 13px;
+    padding: 8px 3px;
+    font-size: 12px;
   }
   .connection .buttons,
   .reference .buttons {
@@ -475,6 +529,12 @@
   }
 }
 @media (max-width: 360px) {
+  .providers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .providers .route-mark {
+    display: none;
+  }
   .service-links::before {
     display: none;
   }

@@ -23,7 +23,7 @@ import {
   FileUp,
   KeyRound,
 } from 'lucide-react'
-import { api, storeProject, saveFile, layoutName, sample, errorText } from './core'
+import { api, storeProject, saveFile, layoutName, sample, errorText, providerName } from './core'
 import type {
   Plan,
   Project,
@@ -186,7 +186,7 @@ export default function Studio({
       append({ role: 'user', content: ask })
     }
     setStatus(isChat && mode === 'ai'
-      ? access?.provider === 'linoroute' ? 'LinoRouteAPI' : 'DeepSeek'
+      ? providerName(access?.provider)
       : 'drawing')
     try {
       const result: Result = await api(

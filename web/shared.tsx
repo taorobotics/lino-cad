@@ -1,7 +1,7 @@
 import { t } from './i18n'
 import { useEffect, useRef, useState, useContext, createContext, type ReactNode } from 'react'
 import { ChevronDown, Cpu, Sparkles, X, Check, KeyRound } from 'lucide-react'
-import type { Mode, Model, Credential, Result } from './core'
+import { providerName, type Mode, type Model, type Credential, type Result } from './core'
 
 export const Access = createContext<{
   access?: Credential
@@ -31,8 +31,8 @@ export function ModeChoice({
   const [open, toggle] = useState(false)
   const { access, configure } = useContext(Access)
   const title =
-    access?.provider === 'linoroute'
-      ? 'LinoRouteAPI'
+    access && access.provider !== 'deepseek'
+      ? providerName(access.provider)
       : model.name === 'deepseek-flash'
         ? 'DeepSeek Flash'
         : model.name || t('接入自己的 API','接入自己的 API','Connect API','API 接続')
@@ -86,8 +86,8 @@ export function ModeChoice({
                 <small>
                   {m === 'ai'
                     ? !model.enabled
-                      ? t('支持 LinoRouteAPI 与 DeepSeek 官方。','支援 LinoRouteAPI 與 DeepSeek 官方。','Use LinoRouteAPI or DeepSeek.','LinoRouteAPI と DeepSeek に対応。')
-                      : access?.provider === 'linoroute'
+                      ? t('推荐 LinoRoute，也可选择其他服务商。','推薦 LinoRoute，也可選擇其他服務商。','We recommend LinoRoute. Other providers are available.','LinoRoute がおすすめです。他のサービスも選べます。')
+                      : access && access.provider !== 'deepseek'
                         ? access.model
                         : t('由 DeepSeek 官方处理对话和必要参数。','由 DeepSeek 官方處理對話和必要參數。','Chat and plan details go to DeepSeek.','会話と必要な数値を DeepSeek に送信します。')
                     : t('按规则识别常见中文指令，不调用 AI。','依規則辨識常用中文指令，無需 AI。','Use presets or Chinese commands without AI.','例文と中国語の定型指示に対応。AI は使用しません。')}

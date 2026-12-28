@@ -4,7 +4,6 @@ from __future__ import annotations
 from pathlib import Path
 import asyncio
 import os
-import re
 from urllib.parse import urlparse
 
 from dotenv import load_dotenv
@@ -18,13 +17,16 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import geometry as cad
 from .commands import Chat, OperationRequest, PlanData, execute, parse_op, present
-from .ai import Model, PROVIDERS, reconcile
+from .ai import API_KEY, MODEL_ID, Model, PROVIDERS, custom_base_url, reconcile
 from .local_intent import parse_local
 from . import trace, trace_input, trace_ai, trace_export, trace_studio
 
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 PUBLIC = os.getenv("LINO_PUBLIC", "1") != "0"
+CUSTOM_BASE_URL = os.getenv("LINO_CUSTOM_BASE_URL", "").strip()
+if CUSTOM_BASE_URL:
+    CUSTOM_BASE_URL = custom_base_url(CUSTOM_BASE_URL)
 model = Model(key="") if PUBLIC else Model()
 hosts = [h.strip() for h in os.getenv("LINO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if h.strip()]
 if not PUBLIC or not hosts:
@@ -42,20 +44,34 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=[*hosts, "testserver"])
 
 def customer_model(request: Request, *, required: bool = False):
     """One client per request. A supplied key must never fall through to another provider."""
-    auth = request.headers.get("authorization", "")
-    provider = request.headers.get("x-lino-provider", "")
-    name = request.headers.get("x-lino-model", "")
-    if not (auth or provider or name) and not required:
+    providers = request.headers.getlist("x-lino-provider")
+    names = request.headers.getlist("x-lino-model")
+    auth = request.headers.getlist("authorization")
+    bases = request.headers.getlist("x-lino-base-url")
+    if not (auth or providers or names or bases) and not required:
         return model
-    if provider not in PROVIDERS or len(request.headers.getlist("x-lino-provider")) != 1:
+    if len(providers) != 1:
         raise HTTPException(400, "请选择支持的 API 服务商。")
-    if len(request.headers.getlist("x-lino-model")) != 1 or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,99}", name):
+    provider = providers[0]
+    base_url = None
+    if provider == "custom":
+        # The header acknowledges the public destination. Only server config
+        # can choose where the user's key and drawing requests are sent.
+        if not CUSTOM_BASE_URL or bases != [CUSTOM_BASE_URL]:
+            raise HTTPException(400, "自定义服务未启用或地址与服务器配置不一致。")
+        base_url = CUSTOM_BASE_URL
+    elif provider not in PROVIDERS or bases:
+        raise HTTPException(400, "请选择支持的 API 服务商。")
+    if len(names) != 1 or not MODEL_ID.fullmatch(names[0]):
         raise HTTPException(400, "请检查模型 ID。")
-    if not re.fullmatch(r"Bearer [!-~]{8,512}", auth) or len(request.headers.getlist("authorization")) != 1:
+    if len(auth) != 1 or not auth[0].startswith("Bearer ") or not API_KEY.fullmatch(auth[0][7:]):
         raise HTTPException(401, "请填写当前服务商的 API 密钥。")
-    if auth[7:] in name or name.lower().startswith("sk-"):
+    key, name = auth[0][7:], names[0]
+    if key in name or name.lower().startswith("sk-"):
         raise HTTPException(400, "模型 ID 不能填写密钥。")
-    return Model(provider=provider, key=auth[7:], name=name)
+    if base_url and key in base_url:
+        raise HTTPException(400, "服务地址不能包含密钥。")
+    return Model(provider=provider, key=key, name=name, base_url=base_url)
 
 
 @app.middleware("http")
@@ -96,7 +112,10 @@ async def bad_geometry(_, exc):
 
 @app.get("/api/status")
 async def status():
-    return model.status()
+    info = model.status()
+    if CUSTOM_BASE_URL:
+        info["customBaseUrl"] = CUSTOM_BASE_URL
+    return info
 
 
 @app.post("/api/check")
@@ -203,7 +222,7 @@ async def chat(data: Chat, request: Request):
         except RuntimeError as e:
             raise HTTPException(503, str(e)) from None
         raw, adjusted = reconcile(proposal, *args)
-        source = ("LinoRouteAPI · " if client.provider == "linoroute" else "") + client.name
+        source = client.source
     try:
         command = parse_op.validate_python(raw)
     except ValidationError as e:

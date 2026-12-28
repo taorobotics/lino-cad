@@ -1,0 +1,44 @@
+{
+  "linoroute": {
+    "name": "LinoRouteAPI",
+    "base": "https://linoroute.com/v1",
+    "url": "https://linoroute.com/",
+    "models": ["deepseek-v4.1-flash", "deepseek-v4-pro"]
+  },
+  "deepseek": {
+    "name": "DeepSeek",
+    "base": "https://api.deepseek.com",
+    "url": "https://platform.deepseek.com/api_keys",
+    "models": ["deepseek-flash", "deepseek-v4-pro"]
+  },
+  "openai": {
+    "name": "OpenAI",
+    "base": "https://api.openai.com/v1",
+    "url": "https://platform.openai.com/api-keys",
+    "models": ["gpt-4.1-mini", "gpt-4.1"]
+  },
+  "gemini": {
+    "name": "Gemini",
+    "base": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "url": "https://aistudio.google.com/apikey",
+    "models": ["gemini-3.1-flash-lite"]
+  },
+  "dashscope": {
+    "name": "DashScope",
+    "base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "url": "https://bailian.console.aliyun.com/",
+    "models": ["qwen-plus", "qwen-turbo"]
+  },
+  "siliconflow": {
+    "name": "SiliconFlow",
+    "base": "https://api.siliconflow.cn/v1",
+    "url": "https://cloud.siliconflow.cn/account/ak",
+    "models": ["deepseek-ai/DeepSeek-V4-Flash"]
+  },
+  "openrouter": {
+    "name": "OpenRouter",
+    "base": "https://openrouter.ai/api/v1",
+    "url": "https://openrouter.ai/settings/keys",
+    "models": ["openai/gpt-4.1-mini", "openai/gpt-4.1"]
+  }
+}

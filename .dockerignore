@@ -11,6 +11,7 @@
 !backend/
 backend/**
 !backend/*.py
+!backend/providers.json
 !web/
 web/**
 !web/*.ts

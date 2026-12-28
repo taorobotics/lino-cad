@@ -44,10 +44,10 @@ export function serviceList() {
 export function guide() {
   return [
     [t('免费使用需要 API 密钥吗？','需要 API 金鑰才能使用嗎？','Do I need an API key?','API キーは必要ですか？'),
-      t('规则绘图、三维预览、局部修改和导出均免费，无需密钥。要用 AI 对话，可以接入自己的 LinoRouteAPI 或 DeepSeek 官方密钥，服务商按你的账户计费。',
-        '規則繪圖、3D 預覽、局部編輯及匯出皆免費。使用 AI 對話時，請輸入自己的 LinoRouteAPI 或 DeepSeek 金鑰，費用由服務商收取。',
-        'Presets, rule-based drawing, 3D previews, edits and exports are free. For AI chat, connect your own LinoRouteAPI or DeepSeek key. Your provider bills your account.',
-        'テンプレート、ルールによる作図、3D プレビュー、編集、書き出しは無料です。AI チャットではご自身の LinoRouteAPI または DeepSeek キーを使い、利用料は提供元から請求されます。')],
+      t('规则绘图、三维预览、局部修改和导出均免费，无需密钥。AI 对话由所选服务商计费。想用一个密钥切换多家模型，推荐 LinoRoute。也可直连 DeepSeek、OpenAI 等服务商，或接入自定义的 OpenAI 兼容接口。',
+        '規則繪圖、3D 預覽、局部編輯及匯出皆免費，無需金鑰。AI 對話由所選服務商計費。想用一把金鑰切換多家模型，推薦 LinoRoute。也可直連 DeepSeek、OpenAI 等服務，或使用自訂的 OpenAI 相容介面。',
+        'Drawing with rules, 3D previews, edits and exports are free without a key. Your provider bills you for AI chat. We recommend LinoRoute for switching between models with one key. You can also select DeepSeek, OpenAI or another provider, or use a custom OpenAI-compatible endpoint.',
+        'ルールによる作図、3D プレビュー、編集、書き出しはキー不要で無料です。AI チャットの料金は提供元から請求されます。1 つのキーで複数社のモデルを使うには LinoRoute がおすすめです。DeepSeek や OpenAI などに直接接続したり、OpenAI 互換の接続先を指定したりすることもできます。')],
     [t('可以上传自己的图纸吗？','可以匯入自己的圖面嗎？','Can I import my own drawing?','手持ちの図面を使えますか？'),
       t('点「参考图」上传 PDF、PNG、JPG 或 WebP（最大 24 MiB）。框选户型，标定已知距离后可提取原图线稿。AI 还原需要支持图片的模型。文本 DXF（最大 4 MiB）仅用于提取尺寸和房间数后重排。',
         '使用「參考圖」匯入 PDF、PNG、JPG 或 WebP（上限 24 MiB），框選格局並校正已知長度。AI 重建需使用支援圖片的模型。文字 DXF（上限 4 MiB）只取尺寸與房間數重新配置。',

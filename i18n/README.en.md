@@ -176,17 +176,30 @@ Verify site conditions and have a qualified professional review drawings before 
 
 ## Connect your own API
 
-Choose **Connect API** on the home page or **API** in the studio. Create a dedicated key with the selected provider and enter a chat model ID available to your account. **Test connection** checks the model list. A successful list request still requires model access and sufficient credit for actual calls.
+**We recommend [LinoRoute](https://linoroute.com/)** if you want to switch between supported models from several providers with one key. Lino CAD’s creator runs the service and charges by usage. You’re free to choose another provider.
 
-| Provider | Get a key | Default model |
+Choose **Connect API** on the home page or **API** in the studio. Select a provider, enter a dedicated key from that provider and check that your account has access to the model ID shown.
+
+| Provider | Access | Default model ID |
 | --- | --- | --- |
-| LinoRouteAPI | [LinoRoute](https://linoroute.com/) | `deepseek-v4.1-flash` |
-| DeepSeek | [DeepSeek console](https://platform.deepseek.com/api_keys) | `deepseek-flash` |
+| **[LinoRoute](https://linoroute.com/)** | Multi-provider | `deepseek-v4.1-flash` |
+| [DeepSeek](https://platform.deepseek.com/api_keys) | Direct API | `deepseek-flash` |
+| [OpenAI](https://platform.openai.com/api-keys) | GPT models | `gpt-4.1-mini` |
+| [Gemini](https://aistudio.google.com/apikey) | Google AI | `gemini-3.1-flash-lite` |
+| [DashScope](https://bailian.console.aliyun.com/) | Alibaba Cloud | `qwen-plus` |
+| [SiliconFlow](https://cloud.siliconflow.cn/account/ak) | China API | `deepseek-ai/DeepSeek-V4-Flash` |
+| [OpenRouter](https://openrouter.ai/settings/keys) | Multi-provider | `openai/gpt-4.1-mini` |
+| Custom | OpenAI-compatible | Enter an ID |
 
-![API settings, shown in Chinese](../docs/v3/settings.png)
+![Lino CAD API settings with LinoRoute marked as recommended, six other presets and a custom endpoint option](../docs/v3/settings-en.png)
 
-- Use a separate key for each provider. Re-enter it after switching providers or refreshing the page. You can clear it in settings. Lino CAD holds the key in page memory and keeps it out of project files, browser storage and databases.
-- GitHub Pages contacts the provider directly. If browser requests fail due to CORS restrictions, use the local or Docker version, which forwards the current request via your backend. Only enter keys on a site you trust.
+**Test connection** only checks the model list with `GET /models`. Some gateways omit this endpoint. If you know the model ID, you can try it directly. Chat uses `POST /chat/completions` and requires a model that can return JSON on request. **AI trace** also needs image input. Availability depends on API compatibility, model permissions and account credit.
+
+**Custom** works with services that support the OpenAI Chat Completions API. Use an HTTPS base URL with a domain name, such as `https://api.example.com/v1`. Leave out `/chat/completions`, `/models`, keys and query parameters.
+
+- **GitHub Pages** lets you enter the URL directly. Your browser contacts the selected provider, which must allow requests from the site’s origin via CORS.
+- **Self-hosted and Docker installations** forward requests through your backend, so the provider need not support CORS. To enable **Custom**, the operator must set `LINO_CUSTOM_BASE_URL` in the project’s root `.env` file and restart the backend or recreate the container. The **Custom** option is limited to that URL.
+- Only enter keys on a site you trust. Switching providers, editing the custom URL or refreshing the page clears the key. You can also clear it in settings. Lino CAD keeps the key in page memory and never writes it to project files, browser storage or databases.
 - Parametric requests include the current instruction, up to four recent messages, the current selection and necessary plan data. Chat about a traced plan sends only the current instruction, selection, plan width and depth, and essential door and editable furniture data. It omits the original image and message history. Rules mode makes no external model calls.
 - The default `LINO_PUBLIC=1` uses each visitor’s key. On a private computer bound only to loopback, `LINO_PUBLIC=0` enables a personal DeepSeek configuration. Lookup order is `DEEPSEEK_API_KEY`, the same variable in `.env`, then `entries.deepseek` in `~/.deepseek/secrets/secrets.json`. Never expose this mode to the network.
 - Docker runs in public mode. Keep credentials out of `VITE_*` variables, builds, source control, logs and screen recordings.

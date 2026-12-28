@@ -82,10 +82,10 @@ async def classify(client: Model, candidates: list[dict], image: str) -> dict[st
 
     content = [{"type": "text", "text": json.dumps(features, separators=(",", ":"))},
                {"type": "image_url", "image_url": {"url": image}}]
-    body = {"model": client.name, "temperature": 0, "max_tokens": 1024,
+    body = {"model": client.name, "max_tokens": 1024,
             "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}]}
     if client.provider == "deepseek":
-        body.update(thinking={"type": "disabled"}, response_format={"type": "json_object"})
+        body.update(temperature=0, thinking={"type": "disabled"}, response_format={"type": "json_object"})
     try:
         response = await client._request(body=body, timeout=60)
     except ProviderError as exc:

@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import sys
+from types import SimpleNamespace
 
 import dotenv
 import httpx
@@ -18,6 +19,7 @@ from backend import ai, pages
 KEY_A = "sk-fake-a-only-for-tests"
 KEY_B = "fake-b-only-for-tests"
 PERSONAL = "fake-personal-only-for-tests"
+CUSTOM = "https://gateway.example.org:8443/compatible/v1"
 CHAT = {"mode": "ai", "message": "怎样选择其他房间？"}
 
 
@@ -67,11 +69,12 @@ def provider(monkeypatch):
 
 
 @pytest.fixture
-def server(monkeypatch, provider):
+def server(monkeypatch, provider, request):
     # Import a fresh app under its own name. Never read .env or the user's settings,
     # even if another test module previously imported a privately configured app.
     monkeypatch.setattr(dotenv, "load_dotenv", lambda *a, **kw: False)
-    monkeypatch.setattr(os, "environ", {"DEEPSEEK_API_KEY": PERSONAL, "DEEPSEEK_MODEL": "personal-model"})
+    env = {"DEEPSEEK_API_KEY": PERSONAL, "DEEPSEEK_MODEL": "personal-model"}
+    monkeypatch.setattr(os, "environ", {**env, **getattr(request, "param", {})})
     monkeypatch.setattr(ai, "_deepseek_key", lambda: pytest.fail("Public app looked up a personal key"))
     spec = importlib.util.spec_from_file_location("backend._byok_main", Path(ai.__file__).with_name("main.py"))
     module = importlib.util.module_from_spec(spec)
@@ -90,6 +93,7 @@ def test_public_by_default_even_when_personal_settings_exist(server, api):
     assert server.PUBLIC and not server.model.key
     status = result(api.get("/api/status"))
     assert not status["enabled"] and status["name"] != "personal-model"
+    assert "customBaseUrl" not in status
     result(api.post("/api/chat", json=CHAT), 503)
     result(api.post("/api/check", json={}), 400)
     assert result(api.get("/api/status", headers=headers())) == status
@@ -153,27 +157,137 @@ def test_locale_is_not_an_operation_field(api, provider):
     result(api.post("/api/chat", json={**CHAT, "locale": "en"}, headers=headers()), 422)
 
 
-@pytest.mark.parametrize("service,base,model,listed", [
-    ("deepseek", "https://api.deepseek.com", "deepseek-a", True),
-    ("linoroute", "https://linoroute.com/v1", "vendor/model-b:free", False),
-])
-def test_fixed_endpoints_model_lookup_and_chat(api, provider, service, base, model, listed):
-    models = {"data": [{"id": "deepseek-a", "note": KEY_A}, {"id": "another"}]}
+def test_provider_catalog():
+    assert {"deepseek", "linoroute", "openai", "gemini", "dashscope", "openrouter", "siliconflow"} <= ai.PROVIDERS.keys()
+    assert "custom" not in ai.PROVIDERS
+    for code, entry in ai.PRESETS.items():
+        client = ai.Model(provider=code, key=KEY_A)
+        assert client.base == entry["base"] == ai.PROVIDERS[code]
+        assert client.name == entry["models"][0] == ai.DEFAULT_MODELS[code]
+
+
+def check_pair(api, provider, credentials, base, listed=True):
+    service, model = credentials["X-Lino-Provider"], credentials["X-Lino-Model"]
+    models = {"data": [{"id": model if listed else "another", "note": KEY_A}]}
     calls = provider(httpx.Response(200, json=models), completion("请点击房间。"))
-    credentials = headers(service, model)
     assert result(api.post("/api/check", headers=credentials, json={})) == {"listed": listed}
     answer = result(api.post("/api/chat", headers=credentials, json=CHAT))
-    assert answer["message"] == "请点击房间。" and model in answer["source"]
+    title = "Custom" if service == "custom" else ai.PRESETS[service]["name"]
+    assert answer["message"] == "请点击房间。"
+    assert answer["source"] == (model if service == "deepseek" else title + " · " + model)
     lookup, chat = calls
     assert (lookup.method, str(lookup.url), lookup.content) == ("GET", base + "/models", b"")
     assert (chat.method, str(chat.url)) == ("POST", base + "/chat/completions")
     for call in calls:
         assert call.headers.get_list("authorization") == ["Bearer " + KEY_A]
-        assert "x-lino-provider" not in call.headers and "x-lino-model" not in call.headers
+        assert not any(k.startswith("x-lino-") for k in call.headers)
         assert KEY_A.encode() not in call.content and PERSONAL.encode() not in call.content
     body = json.loads(chat.content)
     assert body["model"] == model
     assert ("thinking" in body) == (service == "deepseek")
+    assert 0 < body["max_tokens"] <= 1024
+    assert ("temperature" in body) == (service == "deepseek")
+
+
+@pytest.mark.parametrize("service", ai.PROVIDERS)
+def test_fixed_endpoints_model_lookup_and_chat(api, provider, service):
+    model = "vendor/model-b:free" if service == "linoroute" else ai.DEFAULT_MODELS[service]
+    check_pair(api, provider, headers(service, model), ai.PROVIDERS[service], listed=service != "linoroute")
+
+
+@pytest.mark.parametrize("server", [{"LINO_CUSTOM_BASE_URL": CUSTOM + "/"}], indirect=True)
+def test_server_custom_endpoint_uses_only_the_admin_url(api, provider):
+    assert result(api.get("/api/status"))["customBaseUrl"] == CUSTOM
+    credentials = {**headers("custom", "org/model"), "X-Lino-Base-Url": CUSTOM}
+    check_pair(api, provider, credentials, CUSTOM)
+    calls = provider(httpx.Response(307, headers={"location": "https://other.example.org/models"}))
+    result(api.post("/api/check", headers=credentials, json={}), 502)
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize("server", [{}, {"LINO_CUSTOM_BASE_URL": CUSTOM}], indirect=True)
+def test_server_rejects_missing_or_unapproved_destinations(api, server, provider, monkeypatch):
+    monkeypatch.setattr(server, "model", ai.Model(key=PERSONAL))
+    custom = headers("custom", "org/model")
+    ack = ("X-Lino-Base-Url", CUSTOM)
+    invalid = [
+        [ack], [*custom.items(), ack, ack], [*headers().items(), ack], list(custom.items()),
+        [*custom.items(), ("X-Lino-Base-Url", "https://other.example.org/v1")],
+        [*custom.items(), ("X-Lino-Base-Url", CUSTOM + "/")],
+        [*custom.items(), ("X-Lino-Base-Url", CUSTOM + "?" + KEY_A)],
+    ]
+    if not server.CUSTOM_BASE_URL:
+        invalid.append([*custom.items(), ack])
+    calls = provider()
+    for path in ("/api/chat", "/api/check"):
+        for credentials in invalid:
+            result(api.post(path, json=CHAT, headers=credentials), 400)
+    assert not calls
+
+
+@pytest.mark.parametrize("service", [code for code in ai.PROVIDERS if code != "deepseek"] + ["custom"])
+def test_non_deepseek_client_never_inherits_private_settings(server, service):
+    with pytest.raises(ValueError, match="密钥"):
+        ai.Model(provider=service, name="demo", base_url=CUSTOM if service == "custom" else None)
+
+
+@pytest.mark.parametrize("service", [*ai.PROVIDERS, "custom"])
+def test_pages_fixed_and_custom_transports(monkeypatch, service):
+    access = {"provider": service, "model": "org/model", "key": KEY_A}
+    if service == "custom":
+        access["baseUrl"] = CUSTOM + "/"
+    base = ai.PROVIDERS.get(service, CUSTOM)
+    seen = []
+
+    async def fetch(url, **options):
+        seen.append((options["method"], url))
+        assert options["redirect"] == "error" and options["credentials"] == "omit"
+        assert options["referrerPolicy"] == "no-referrer"
+        assert options["headers"]["Authorization"] == f"Bearer {KEY_A}"
+        if options["method"] == "GET":
+            assert "body" not in options
+            payload = {"data": [{"id": access["model"]}]}
+        else:
+            assert json.loads(options["body"])["model"] == access["model"]
+            payload = completion("OK").json()
+
+        async def text():
+            return json.dumps(payload)
+
+        return SimpleNamespace(ok=True, status=200, text=text)
+
+    monkeypatch.setattr(sys, "platform", "emscripten")
+    monkeypatch.setitem(sys.modules, "js", SimpleNamespace(globalThis=SimpleNamespace()))
+    monkeypatch.setitem(sys.modules, "pyodide.http", SimpleNamespace(pyfetch=fetch))
+    assert asyncio.run(pages.route("check", {}, None, access)) == {"listed": True}
+    answer = asyncio.run(pages.route("chat", CHAT, None, access))
+    assert answer["message"] == "OK" and answer["source"] == pages.customer(access).source
+    assert seen == [("GET", base + "/models"), ("POST", base + "/chat/completions")]
+
+
+def test_pages_custom_only_in_browser_and_no_preset_override(monkeypatch):
+    access = {"provider": "custom", "model": "org/model", "key": KEY_A, "baseUrl": CUSTOM}
+    with pytest.raises(ValueError):
+        pages.customer(access)
+    monkeypatch.setattr(sys, "platform", "emscripten")
+    for service in ai.PROVIDERS:
+        with pytest.raises(ValueError):
+            pages.customer({**access, "provider": service})
+
+
+@pytest.mark.parametrize("url", [
+    None, 10, "", "http://gateway.example.org", "https://127.0.0.1", "https://localhost",
+    "https://user:pass@gateway.example.org", "https://gateway.example.org:65536",
+    "https://x..example.org", "https://-x.example.org", "https://gateway.example.org\\other",
+    "https://gateway.example.org/\n", CUSTOM + "#", CUSTOM + "?k=" + KEY_A,
+    CUSTOM + "/../x", CUSTOM + "/%2e", CUSTOM + "/sk-other", CUSTOM + "/" + KEY_B,
+])
+def test_invalid_pages_custom_address_never_reaches_fetch(monkeypatch, url):
+    monkeypatch.setattr(sys, "platform", "emscripten")
+    monkeypatch.setattr(ai, "_browser_request", lambda *a: pytest.fail("Unexpected browser request"))
+    access = {"provider": "custom", "key": KEY_B, "model": "org/model", "baseUrl": url}
+    response = asyncio.run(pages.dispatch("check", "{}", None, json.dumps(access)))
+    assert "error" in json.loads(response) and KEY_A not in response and KEY_B not in response
 
 
 @pytest.mark.parametrize("path", ["/api/check", "/api/chat"])

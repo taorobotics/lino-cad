@@ -172,17 +172,30 @@
 
 ## 串接自己的 API
 
-從首頁或工作區右上角開啟 API 設定。選擇供應商，在該平台建立專用金鑰，輸入帳戶有權使用的對話模型 ID。「測試連線」會取得模型清單，實際呼叫仍需確認模型權限與帳戶餘額。
+**推薦 [LinoRoute](https://linoroute.com/)**。用一組金鑰就能在平台支援的 DeepSeek、GPT 等模型之間切換。這項服務由 Lino CAD 作者經營，依用量計費。你也可以自由選擇其他供應商。
 
-| 供應商 | 取得金鑰 | 預設模型 |
+從首頁或工作區右上角開啟 API 設定。選擇供應商，填入在該平台建立的專用金鑰，確認帳戶可使用預設模型，或改填其他模型 ID。
+
+| 供應商 | 特色 | 預設模型 ID |
 | --- | --- | --- |
-| LinoRouteAPI | [LinoRoute](https://linoroute.com/) | `deepseek-v4.1-flash` |
-| DeepSeek 官方 | [DeepSeek 控制台](https://platform.deepseek.com/api_keys) | `deepseek-flash` |
+| **[LinoRoute](https://linoroute.com/)** | 多模型閘道 | `deepseek-v4.1-flash` |
+| [DeepSeek](https://platform.deepseek.com/api_keys) | 官方直連 | `deepseek-flash` |
+| [OpenAI](https://platform.openai.com/api-keys) | GPT 系列 | `gpt-4.1-mini` |
+| [Gemini](https://aistudio.google.com/apikey) | Google AI | `gemini-3.1-flash-lite` |
+| [阿里雲百鍊](https://bailian.console.aliyun.com/) | DashScope | `qwen-plus` |
+| [矽基流動](https://cloud.siliconflow.cn/account/ak) | SiliconFlow | `deepseek-ai/DeepSeek-V4-Flash` |
+| [OpenRouter](https://openrouter.ai/settings/keys) | 多模型閘道 | `openai/gpt-4.1-mini` |
+| 自訂 | OpenAI 相容 | 自行填寫 |
 
-![API 設定範例，簡體中文介面](../docs/v3/settings.png)
+![Lino CAD 的 API 設定，可選擇推薦的 LinoRoute、其他預設供應商或自訂網址](../docs/v3/settings-zh-Hant.png)
 
-- 不同供應商各用一組金鑰。切換供應商或重新整理頁面後須重新輸入。金鑰只留在目前頁面的執行記憶體，可在設定中清除。應用程式不會將金鑰寫入專案、瀏覽器儲存空間或資料庫。
-- GitHub Pages 版由瀏覽器直接連線至供應商。若供應商限制跨來源請求，請改用本機版或 Docker 版，由自己的後端在當次請求中轉送。只在可信任的網站輸入金鑰。
+「測試連線」只透過 `GET /models` 取得模型清單。若閘道未提供這個介面，可直接填入已知的模型 ID 試用。對話使用 `POST /chat/completions`，模型須能依指示回傳 JSON。「AI 還原」還需要支援圖片輸入。實際能否使用取決於相容性、帳戶權限及餘額。
+
+**自訂連線**適用於相容 OpenAI Chat Completions 的服務。請在 Base URL 欄位輸入含網域名稱的 HTTPS 基底網址，例如 `https://api.example.com/v1`。請勿附加 `/chat/completions`、`/models`、金鑰或查詢參數。
+
+- **GitHub Pages** 版可直接填入網址。瀏覽器會直接連線至所選的供應商，對方須允許來自本站的跨來源請求（CORS）。
+- **自行架設或使用 Docker** 時，請求由自己的後端轉送，適合供應商不支援 CORS 的情況。若要啟用「自訂」，請由管理員在專案根目錄的 `.env` 設定 `LINO_CUSTOM_BASE_URL`，再重新啟動後端或重新建立容器。這個選項只能連到管理員指定的網址。
+- 請只在可信任的網站輸入金鑰。切換供應商、變更自訂網址或重新整理頁面時，金鑰都會清除，也可在設定中手動清除。金鑰只保留在目前頁面的記憶體中，應用程式不會將金鑰寫入專案、瀏覽器儲存空間或資料庫。
 - 參數繪圖的模型請求包含本次指令、最多四則近期訊息、選取物件及必要的格局參數。重建專案只傳本次指令、選取物件、圖幅寬深及門洞與可編輯家具的必要參數，不附原圖或歷史對話。規則模式不呼叫外部模型。
 - 預設 `LINO_PUBLIC=1`，由每位使用者自備金鑰。僅限自己控制、只監聽本機回送位址的電腦可設定 `LINO_PUBLIC=0`。此時依序讀取 `DEEPSEEK_API_KEY`、`.env` 的同名設定，或 `~/.deepseek/secrets/secrets.json` 中的 `entries.deepseek`。切勿將個人模式對外開放。
 - Docker 預設啟用公開模式。請勿把金鑰寫入 `VITE_*` 變數、建置設定、原始碼、存取紀錄或螢幕錄影。

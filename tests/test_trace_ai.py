@@ -8,7 +8,7 @@ import httpx
 import numpy as np
 import pytest
 
-from backend.ai import Model
+from backend.ai import Model, PROVIDERS
 from backend.trace_ai import classify
 
 KEY = "fake-vision-key-for-tests"
@@ -66,15 +66,14 @@ def run(image, features=FEATURES, **config):
     return asyncio.run(classify(Model(key=KEY, **config), features, image))
 
 
-@pytest.mark.parametrize("service,name,base", [
-    ("deepseek", "deepseek-flash", "https://api.deepseek.com"),
-    ("linoroute", "vision/custom", "https://linoroute.com/v1"),
-])
-def test_only_the_crop_and_whitelisted_geometry_are_forwarded(provider, image, service, name, base):
+@pytest.mark.parametrize("service", [*PROVIDERS, "custom"])
+def test_only_the_crop_and_whitelisted_geometry_are_forwarded(provider, image, service):
+    name = "vision/custom"
+    base = PROVIDERS.get(service, "https://gateway.example.org/v1")
     labels = {"2": "window", "1": "wall", "3": "detail"}
     calls = provider(completion(json.dumps(labels)))
     features = [dict(item, filename="private-name.pdf", note="private note") for item in FEATURES]
-    assert run(image, features, provider=service, name=name) == labels
+    assert run(image, features, provider=service, name=name, base_url=base if service == "custom" else None) == labels
     request, = calls
     assert request.method == "POST" and str(request.url) == base + "/chat/completions"
     assert request.headers["authorization"] == "Bearer " + KEY

@@ -170,17 +170,31 @@
 
 ## 接入自己的 API
 
-点击首页「接入自己的 API」或工作台右上角 API。选择服务商，在该服务商创建独立密钥，填写账户有权限的对话模型 ID。点击「检测连接」查询模型列表。查询成功只能说明服务商返回了列表，实际调用还取决于账户权限和余额。
+**推荐 [LinoRoute](https://linoroute.com/)**。一把密钥就能在平台支持的 DeepSeek、GPT 等模型间切换。这项服务由 Lino CAD 作者运营，按量计费。你也可以自由选择其他服务商。
 
-| 选项 | 入口 | 预填模型 |
+点击首页「接入自己的 API」或工作台右上角的「API」。选择服务商，填入在该平台创建的专用密钥，确认账户有权使用预填的模型，也可改填其他模型 ID。
+
+| 服务商 | 特点 | 预填模型 ID |
 | --- | --- | --- |
-| LinoRouteAPI | [LinoRoute](https://linoroute.com/) | deepseek-v4.1-flash |
-| DeepSeek 官方 | [DeepSeek 控制台](https://platform.deepseek.com/api_keys) | deepseek-flash |
+| **[LinoRoute](https://linoroute.com/)** | 多模型网关 | `deepseek-v4.1-flash` |
+| [DeepSeek](https://platform.deepseek.com/api_keys) | 官方直连 | `deepseek-flash` |
+| [OpenAI](https://platform.openai.com/api-keys) | GPT 系列 | `gpt-4.1-mini` |
+| [Gemini](https://aistudio.google.com/apikey) | Google AI | `gemini-3.1-flash-lite` |
+| [阿里云百炼](https://bailian.console.aliyun.com/) | DashScope | `qwen-plus` |
+| [硅基流动](https://cloud.siliconflow.cn/account/ak) | SiliconFlow | `deepseek-ai/DeepSeek-V4-Flash` |
+| [OpenRouter](https://openrouter.ai/settings/keys) | 多模型网关 | `openai/gpt-4.1-mini` |
+| 自定义 | OpenAI 兼容 | 手动填写 |
 
-![API 设置示例](docs/v3/settings.png)
+![Lino CAD 的 API 设置，可选择推荐的 LinoRoute、其他预设服务商或自定义地址](docs/v3/settings.png)
 
-- 两个服务商使用各自的密钥。切换时需要重新输入。密钥只保留在当前页面的运行内存中，可在设置里清除，刷新后需要重新输入。应用不会把密钥写进工程、浏览器存储或数据库。
-- GitHub Pages 版直接连接服务商，本机和 Docker 版由自己的后端临时转发。如果服务商限制浏览器跨域请求，请改用本机或 Docker 版。只在信任的站点输入密钥。模型请求包含本次要求、至多四条近期消息、选中对象和必要的户型参数。还原工程的对话只发送本次要求、选中对象、图幅宽深、门洞与可编辑家具的必要参数，不附带原图或历史消息。规则模式不调用外部模型。
+「检测连接」只用 `GET /models` 查询模型列表。部分网关未实现此接口，可以直接填入已知的模型 ID 试用。对话通过 `POST /chat/completions` 发送，模型须能按指令返回 JSON。「AI 还原」还需要图像输入能力。实际可用性取决于服务商兼容性、账户权限和余额。
+
+**自定义接入**适用于兼容 OpenAI Chat Completions 的服务。请在 Base URL 中填写带域名的 HTTPS 基础地址，如 `https://api.example.com/v1`。不要附加 `/chat/completions`、`/models`、密钥或查询参数。
+
+- **GitHub Pages** 用户可直接填写地址。浏览器直接连接所选服务商，服务商须允许来自当前站点的跨域请求（CORS）。
+- **自托管或 Docker 版** 通过自己的后端转发请求，适合服务商不支持 CORS 的情况。要启用「自定义」，部署者需在项目根目录的 `.env` 中设置 `LINO_CUSTOM_BASE_URL`，再重启后端或重新创建容器。该选项只能连接部署者指定的地址。
+- 只在可信任的站点输入密钥。切换服务商、修改自定义地址或刷新页面都会清空密钥，也可在设置中手动清除。密钥只留在当前页面的内存中，应用不会写入工程、浏览器存储或数据库。
+- 参数绘图的对话请求包含本次要求、至多四条近期消息、选中对象和必要的户型参数。还原工程的对话只发送本次要求、选中对象、图幅宽深、门洞与可编辑家具的必要参数，不附带原图或历史消息。规则模式不调用外部模型。
 - 默认 `LINO_PUBLIC=1`。应用不使用站长的模型密钥。仅在自己控制的个人电脑上可显式配置 `LINO_PUBLIC=0`，使后端按顺序读取 `DEEPSEEK_API_KEY`、`.env` 的同名配置或用户主目录 `.deepseek/secrets/secrets.json` 中的 `entries.deepseek`。这个个人模式只能配合回环监听使用，切勿对外开放。
 - 使用 Docker 时容器启用公开模式。请勿将密钥写入 `VITE_*` 变量、前端、源码、访问日志或录屏。
 

@@ -1,19 +1,32 @@
 """Browser worker entry point. No server, environment key or shared project state."""
 import json
+import sys
 from urllib.parse import parse_qs
 
 from pydantic import ValidationError
 
 from . import geometry as cad
-from .ai import Model, reconcile
+from .ai import API_KEY, MODEL_ID, Model, reconcile
 from .commands import Chat, OperationRequest, PlanData, execute, parse_op, present
 from .local_intent import parse_local
 
 
 def customer(access):
-    if not access or not access.get("key") or access.get("provider") not in ("deepseek", "linoroute"):
+    if not isinstance(access, dict):
         raise ValueError("请先接入自己的 API。")
-    return Model(key=access["key"], name=access["model"], provider=access["provider"])
+    provider, key, name = access.get("provider"), access.get("key"), access.get("model")
+    if not isinstance(key, str) or not API_KEY.fullmatch(key):
+        raise ValueError("请填写当前服务商的 API 密钥。")
+    if not isinstance(name, str) or not MODEL_ID.fullmatch(name):
+        raise ValueError("请检查模型 ID。")
+    if key in name or name.lower().startswith("sk-"):
+        raise ValueError("模型 ID 不能填写密钥。")
+    if provider == "custom":
+        if sys.platform != "emscripten":
+            raise ValueError("请在浏览器中使用自定义服务。")
+    elif "baseUrl" in access:
+        raise ValueError("预设服务商不支持自定义地址。")
+    return Model(key=key, name=name, provider=provider, base_url=access.get("baseUrl"))
 
 
 async def route(path, body, upload, access):
@@ -68,7 +81,7 @@ async def route(path, body, upload, access):
         client = customer(access)
         proposal = await client.propose(*args, locale=data.locale)
         raw, adjusted = reconcile(proposal, *args)
-        source = ("LinoRouteAPI · " if client.provider == "linoroute" else "") + client.name
+        source = client.source
     result = execute(parse_op.validate_python(raw), plan, restored)
     return {**result, "source": source, "adjusted": adjusted}
 

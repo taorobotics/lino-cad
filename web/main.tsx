@@ -14,6 +14,7 @@ import {
   Result,
   layoutName,
   errorText,
+  providerName,
 } from './core'
 import { t, label, locale, languages, updateDocument, useLocale } from './i18n'
 import Home from './Home'
@@ -155,6 +156,7 @@ function App() {
       {panel === 'api' && (
         <Connect
           current={access}
+          customBaseUrl={server.customBaseUrl}
           close={() => open(undefined)}
           apply={(cfg) => {
             setAccess(cfg)
@@ -169,9 +171,7 @@ function App() {
           run={useReference}
           aiName={
             mode === 'ai' && model.enabled
-              ? access?.provider === 'linoroute'
-                ? 'LinoRouteAPI'
-                : 'DeepSeek'
+              ? providerName(access?.provider)
               : undefined
           }
         />

@@ -172,17 +172,30 @@
 
 ## 自分の API を接続する
 
-ホーム画面または作業画面右上から API 設定を開きます。利用するサービスで専用のキーを発行し、アカウントで利用できるチャットモデルの ID を入力してください。「接続テスト」はモデル一覧の取得を確認します。実際の呼び出しにはそのモデルの利用権限と十分な残高が必要です。
+**おすすめは [LinoRoute](https://linoroute.com/)** です。1 つのキーで複数社の対応モデルを切り替えられます。Lino CAD の作者が運営する従量課金制のサービスです。他のサービスも自由に選べます。
 
-| サービス | キーの取得先 | 初期モデル |
+ホーム画面または作業画面右上から API 設定を開きます。サービスを選び、そのサービスで発行した専用キーを入力してください。表示されたモデル ID がアカウントで利用できるか確認します。
+
+| サービス | 特徴 | 初期モデル ID |
 | --- | --- | --- |
-| LinoRouteAPI | [LinoRoute](https://linoroute.com/) | `deepseek-v4.1-flash` |
-| DeepSeek 公式 | [DeepSeek コンソール](https://platform.deepseek.com/api_keys) | `deepseek-flash` |
+| **[LinoRoute](https://linoroute.com/)** | 複数社に対応 | `deepseek-v4.1-flash` |
+| [DeepSeek](https://platform.deepseek.com/api_keys) | 公式 API | `deepseek-flash` |
+| [OpenAI](https://platform.openai.com/api-keys) | GPT シリーズ | `gpt-4.1-mini` |
+| [Gemini](https://aistudio.google.com/apikey) | Google AI | `gemini-3.1-flash-lite` |
+| [DashScope](https://bailian.console.aliyun.com/) | Alibaba Cloud | `qwen-plus` |
+| [SiliconFlow](https://cloud.siliconflow.cn/account/ak) | 中国向け API | `deepseek-ai/DeepSeek-V4-Flash` |
+| [OpenRouter](https://openrouter.ai/settings/keys) | 複数社に対応 | `openai/gpt-4.1-mini` |
+| カスタム | OpenAI 互換 | 手動で入力 |
 
-![API 設定の例。画面は簡体字中国語版](../docs/v3/settings.png)
+![Lino CAD の API 設定で、おすすめの LinoRoute、その他 6 つのサービス、カスタム接続を選べる画面](../docs/v3/settings-ja.png)
 
-- サービスごとに別のキーを使います。切り替えやページの再読み込み後は再入力してください。キーはページのメモリ内に保持され、設定から消去できます。プロジェクト、ブラウザの保存領域、データベースには記録しません。
-- GitHub Pages 版はブラウザから直接サービスへ接続します。CORS 制限で接続できない場合はローカル版か Docker 版をご利用ください。これらはリクエストごとに自分のバックエンドを経由します。キーは信頼できるサイトにだけ入力してください。
+「接続テスト」は `GET /models` でモデル一覧の取得だけを確認します。この API がない場合でも、モデル ID がわかれば直接入力して試せます。チャットには `POST /chat/completions` を使い、指示に従って JSON を返せるモデルが必要です。「AI トレース」には画像入力への対応も必要です。実際に利用できるかどうかは API の互換性、モデルの利用権限、残高によって変わります。
+
+**カスタム**では OpenAI Chat Completions 互換のサービスを指定できます。`https://api.example.com/v1` のように、ドメイン名を使った HTTPS のベース URL を入力します。`/chat/completions`、`/models`、キー、クエリパラメーターは含めないでください。
+
+- **GitHub Pages 版**では利用者が直接 URL を入力できます。ブラウザから接続するため、サービス側でこのサイトからのクロスオリジンリクエスト（CORS）を許可する必要があります。
+- **セルフホスト版と Docker 版**は自分のバックエンドを経由するため、サービス側の CORS 対応は不要です。「カスタム」を有効にするには、管理者がプロジェクト直下の `.env` に `LINO_CUSTOM_BASE_URL` を設定し、バックエンドを再起動するかコンテナを再作成してください。カスタム接続先はこの URL に限られます。
+- キーは信頼できるサイトでのみ入力してください。サービスの切り替え、カスタム URL の変更、ページの再読み込みでキーは消去されます。設定から手動でも消去できます。キーはページのメモリ内だけに保持され、プロジェクト、ブラウザの保存領域、データベースには記録されません。
 - 寸法から作図する場合、モデルには現在の指示、直近のメッセージ最大 4 件、選択対象と必要な図面情報を送信します。トレース後のチャットでは、現在の指示、選択対象、図面の幅と奥行き、ドアと編集可能な家具の必要項目だけを送ります。元画像や会話履歴は含めません。ルールモードは外部モデルを呼び出しません。
 - 既定の `LINO_PUBLIC=1` では利用者ごとのキーを使います。自分専用の PC で、ループバックアドレスだけで待ち受ける場合に限り `LINO_PUBLIC=0` を設定できます。この場合は `DEEPSEEK_API_KEY`、`.env` の同名設定、`~/.deepseek/secrets/secrets.json` の `entries.deepseek` の順に確認します。個人モードを外部に公開しないでください。
 - Docker は公開モードで動きます。`VITE_*` 変数、ビルド設定、ソースコード、アクセスログ、画面録画にキーを残さないでください。

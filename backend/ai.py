@@ -69,9 +69,31 @@ def _deepseek_key():
         return ""
 
 
-PROVIDERS = {"deepseek": "https://api.deepseek.com", "linoroute": "https://linoroute.com/v1"}
-DEFAULT_MODELS = {"deepseek": "deepseek-flash", "linoroute": "deepseek-v4.1-flash"}
+PRESETS = json.loads(Path(__file__).with_name("providers.json").read_text(encoding="utf-8"))
+PROVIDERS = {code: entry["base"] for code, entry in PRESETS.items()}
+DEFAULT_MODELS = {code: entry["models"][0] for code, entry in PRESETS.items()}
 REQUEST_LIMIT = asyncio.Semaphore(8)
+API_KEY = re.compile(r"[!-~]{8,512}")
+MODEL_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:/-]{0,99}")
+_BASE_URL = re.compile(r"https://([A-Za-z0-9.-]+)(?::([1-9][0-9]{0,4}))?((?:/[A-Za-z0-9._~-]+)*)/?")
+_HOST_LABEL = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?")
+
+
+def custom_base_url(value, key=""):
+    """Accept only unambiguous HTTPS domain URLs shared by fetch and httpx."""
+    invalid = "请填写有效的 HTTPS 服务地址，不要包含密钥、账号、查询参数或片段。"
+    match = _BASE_URL.fullmatch(value) if isinstance(value, str) and len(value) <= 512 else None
+    if not match:
+        raise ValueError(invalid)
+    host, port, path = match.groups()
+    labels = host.split(".")
+    if (len(host) > 253 or len(labels) < 2 or not all(_HOST_LABEL.fullmatch(s) for s in labels)
+            or not labels[-1][0].isalpha() or (port and int(port) > 65535)
+            or any(s in (".", "..") for s in path.split("/"))
+            or any(s.lower().startswith("sk-") for s in labels + path.split("/"))
+            or (key and key in value)):
+        raise ValueError(invalid)
+    return value.rstrip("/")
 
 
 class ProviderError(RuntimeError):
@@ -107,11 +129,19 @@ async def _browser_request(url, headers, body, timeout):
 
 
 class Model:
-    def __init__(self, *, key: str | None = None, provider: str = "deepseek", name: str | None = None):
-        if not isinstance(provider, str) or provider not in PROVIDERS:
+    def __init__(self, *, key: str | None = None, provider: str = "deepseek", name: str | None = None,
+                 base_url: str | None = None):
+        if not isinstance(provider, str) or (provider not in PROVIDERS and provider != "custom"):
             raise ValueError("请选择支持的 API 服务商。")
         self.provider = provider
-        self.base = PROVIDERS[provider]
+        if provider == "custom":
+            if not name:
+                raise ValueError("请检查模型 ID。")
+            self.base = custom_base_url(base_url, key)
+        else:
+            if base_url is not None:
+                raise ValueError("预设服务商不支持自定义地址。")
+            self.base = PROVIDERS[provider]
         if sys.platform == "emscripten":
             key = key or ""
         elif key is None:
@@ -125,6 +155,13 @@ class Model:
         self.device = "external" if self.ready else "none"
         self.limit = REQUEST_LIMIT
 
+    @property
+    def source(self):
+        if self.provider == "deepseek":
+            return self.name
+        title = "Custom" if self.provider == "custom" else PRESETS[self.provider]["name"]
+        return f"{title} · {self.name}"
+
     async def _request(self, *, body=None, timeout):
         """Use the two fixed API paths. Never expose raw provider errors."""
         if not self.ready:
@@ -132,12 +169,12 @@ class Model:
         path = "/models" if body is None else "/chat/completions"
         async with self.limit:
             if sys.platform == "emscripten":
-                url = PROVIDERS[self.provider] + path
+                url = PROVIDERS.get(self.provider, self.base) + path
                 status, text = await _browser_request(url, self.headers, body, timeout)
             else:
                 import httpx
                 try:
-                    async with httpx.AsyncClient(timeout=timeout, trust_env=False) as client:
+                    async with httpx.AsyncClient(timeout=timeout, trust_env=False, follow_redirects=False) as client:
                         if body is None:
                             response = await client.get(self.base + path, headers=self.headers)
                         else:
@@ -175,10 +212,10 @@ class Model:
         system += (f"\n语言设置仅适用于 reply.text，请用{REPLY_LANGUAGES[locale]}简短回答。"
                    "保持 JSON 字段名、操作名、对象编号和用户指定的名称原样。")
         body = {"model": self.name, "messages": [{"role": "system", "content": system},
-                {"role": "user", "content": task}], "temperature": 0, "max_tokens": 380,
+                {"role": "user", "content": task}], "max_tokens": 1024,
                 "response_format": {"type": "json_object"}}
         if self.provider == "deepseek":
-            body["thinking"] = {"type": "disabled"}
+            body.update(temperature=0, max_tokens=380, thinking={"type": "disabled"})
         try:
             response = await self._request(body=body, timeout=55)
         except ProviderError as exc:

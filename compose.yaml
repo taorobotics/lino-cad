@@ -6,6 +6,7 @@ services:
     environment:
       LINO_PUBLIC: "1"
       LINO_ALLOWED_HOSTS: "${LINO_ALLOWED_HOSTS:-localhost,127.0.0.1}"
+      LINO_CUSTOM_BASE_URL: "${LINO_CUSTOM_BASE_URL:-}"
     cap_drop:
       - ALL
     security_opt:
