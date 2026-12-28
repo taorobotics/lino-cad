@@ -1,6 +1,6 @@
 # Lino CAD
 
-[在线打开 Lino CAD](https://taorobotics.github.io/lino-cad/) · [进入工作台](https://taorobotics.github.io/lino-cad/#studio) · [下载源码](https://github.com/taorobotics/lino-cad/archive/refs/heads/main.zip)
+[在线打开 Lino CAD](https://taorobotics.github.io/lino-cad/) · [进入工作台](https://taorobotics.github.io/lino-cad/#studio) · [下载源码](https://github.com/taorobotics/lino-cad/archive/refs/heads/main.zip) · [赞助商](#赞助商)
 
 免费的中文户型制图工具，采用 [MIT 许可证](LICENSE)。从图片或 PDF 提取原图线稿，或通过对话起草参数户型，在平面图与三维模型中同步预览改动。
 
@@ -9,6 +9,31 @@
 **无需账号或密钥就能绘图。** 规则模式、参数绘图、参考图分析、三维预览、局部编辑和导出不收取软件费用。使用 AI 时请接入自己的 API，模型费用由所选服务商收取。自托管者承担基础设施费用。
 
 [三组图纸实测与下载](docs/v3/CASES.md) · [Docker 部署说明](docs/v3/DEPLOY.md) · [第三方前端组件许可](public/THIRD_PARTY_NOTICES.txt)
+
+## 赞助商
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <a href="https://linoroute.com/"><img src="public/linoroute/linoroute-gateway.svg" width="520" alt="LinoRoute · API 中转站"></a>
+      <h3><a href="https://linoroute.com/">API 中转站</a></h3>
+      用一个 API 密钥调用 DeepSeek、GPT、Claude 等模型。<br>
+      <sub>按调用量计费，可直接接入 Lino CAD，无需购买会员。</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="https://shop.linoroute.com/"><img src="public/linoroute/linoroute-membership.svg" width="520" alt="LinoRoute · AI 会员代充"></a>
+      <h3><a href="https://shop.linoroute.com/">AI 会员代充</a></h3>
+      开通或续费 ChatGPT、Claude、Gemini 会员，在官网或 App 使用。<br>
+      <sub>会员不含 API 额度。暂不支持在中国大陆购买或使用。</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://linoroute.com/"><img src=".github/readme/api-zh.svg" width="132" alt="查看接入方式"></a></td>
+    <td align="center"><a href="https://shop.linoroute.com/"><img src=".github/readme/plans-zh.svg" width="132" alt="查看会员套餐"></a></td>
+  </tr>
+</table>
+
+<p align="center"><sub>两项 LinoRoute 服务均由 Lino CAD 作者运营。免费绘图无需购买。</sub></p>
 
 ## 使用 GitHub Pages 在线版
 

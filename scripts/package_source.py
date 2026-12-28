@@ -7,6 +7,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parent.parent
 CODE = (
+    ".github/readme/api-zh.svg", ".github/readme/plans-zh.svg",
+    "public/linoroute/linoroute-gateway.svg", "public/linoroute/linoroute-membership.svg",
     ".gitattributes", ".github/workflows/pages.yml", "scripts/pages_runtime.py", "scripts/pages_build.py",
     "scripts/pages_dxf.py", "backend/pages.py", "backend/commands.py",
     "web/pages.ts", "web/pages.worker.ts", "web/pagesPdf.ts",
@@ -42,6 +44,7 @@ EXAMPLES = tuple(f"output/v3/LinoCAD-{name}-R{i}.{ext}"
                  for name in ("Jiuyue-B", "Jiuyue-C", "DXF") for i in (0, 1) for ext in ("json", "dxf"))
 SOURCE = "LinoCAD-source-v0.7.zip"
 COMPILED = (
+    "dist/linoroute/linoroute-gateway.svg", "dist/linoroute/linoroute-membership.svg",
     "dist/index.html", "dist/logo.svg", "dist/house/a01.webp", "dist/assets/*.js", "dist/assets/*.css",
     "dist/THIRD_PARTY_NOTICES.txt", "dist/downloads/" + SOURCE,
 )

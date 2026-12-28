@@ -28,6 +28,59 @@ type HomeProps = {
   mode: Mode
   setMode: (m: Mode) => void
 }
+
+const services = [
+  {
+    href: 'https://linoroute.com/',
+    art: 'gateway',
+    title: 'API 中转站',
+    description: '用一个 API 密钥调用 DeepSeek、GPT、Claude 等模型。',
+    note: '按调用量计费，可直接接入 Lino CAD，无需购买会员。',
+    action: '查看接入方式',
+  },
+  {
+    href: 'https://shop.linoroute.com/',
+    art: 'membership',
+    title: 'AI 会员代充',
+    description: '开通或续费 ChatGPT、Claude、Gemini 会员，在官网或 App 使用。',
+    note: '会员不含 API 额度。暂不支持在中国大陆购买或使用。',
+    action: '查看会员套餐',
+  },
+]
+
+function Sponsors() {
+  const section = useRef<HTMLElement>(null)
+  useEffect(() => {
+    // A shared Pages URL can arrive before React has mounted this fragment.
+    if (location.hash === '#linoroute') section.current?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+  return (
+    <aside ref={section} id="linoroute" aria-labelledby="sponsor-title" className="wrap sponsors">
+      <div className="sponsor-heading">
+        <h2 id="sponsor-title">赞助商</h2>
+        <p>两项 LinoRoute 服务均由 Lino CAD 作者运营。免费绘图无需购买。</p>
+      </div>
+      <div className="offers">
+        {services.map(({ href, art, title, description, note, action }) => (
+          <a key={href} className="offer" href={href} target="_blank" rel="sponsored noopener noreferrer">
+            <img
+              src={import.meta.env.BASE_URL + 'linoroute/linoroute-' + art + '.svg'}
+              width="880"
+              height="384"
+              loading="lazy"
+              alt="LinoRoute"
+            />
+            <h3>{title}</h3>
+            <p>{description}</p>
+            <small>{note}</small>
+            <span>{action} <ArrowUpRight aria-hidden="true" /></span>
+          </a>
+        ))}
+      </div>
+    </aside>
+  )
+}
+
 const templates = [
   { name: '南园住宅', layout: sample, txt: '画一套 11.2 米 × 7.6 米的一室一厅，另带书房。' },
   { name: '梧桐公寓', layout: { ...sample, width: 12000, depth: 8000, bedrooms: 2 }, txt: example },
@@ -78,6 +131,7 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
               <a href="#features">功能</a>
               <a href="#examples">户型示例</a>
               <a href="#help">使用指南</a>
+              <a href="#linoroute">赞助商</a>
               <a href={import.meta.env.BASE_URL + 'downloads/LinoCAD-source-v0.7.zip'} download>
                 <CodeXml />
                 下载源码
@@ -153,10 +207,20 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
                   <KeyRound />
                   {model.enabled ? 'API 设置' : '接入自己的 API'}
                 </button>
-                <i />
-                <a href="https://linoroute.com/" target="_blank" rel="noreferrer">
-                  LinoRouteAPI <ArrowUpRight />
-                </a>
+                <div className="service-links" role="group" aria-label="赞助商 LinoRoute，作者自营">
+                  {services.map(({ href, title, note }, index) => (
+                    <a
+                      key={href}
+                      href={href}
+                      target="_blank"
+                      rel="sponsored noopener noreferrer"
+                      title={'LinoRoute · ' + note}
+                    >
+                      {index === 0 && <span>LinoRoute</span>}
+                      {title} <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
             <div className="modelbox">
@@ -307,6 +371,7 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
           ))}
         </div>
       </section>
+      <Sponsors />
       <footer className="wrap">
         <Brand onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
         <a href="https://github.com/taorobotics/lino-cad" target="_blank" rel="noreferrer">

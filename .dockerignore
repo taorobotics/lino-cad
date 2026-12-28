@@ -22,6 +22,8 @@ public/**
 !public/house/
 public/house/**
 !public/house/a01.webp
+!public/linoroute/
+!public/linoroute/*.svg
 !public/THIRD_PARTY_NOTICES.txt
 !.dockerignore
 !compose.yaml
@@ -36,6 +38,8 @@ scripts/**
 !scripts/package_source.py
 !scripts/pages*.py
 !.github/
+!.github/readme/
+!.github/readme/*.svg
 !.github/workflows/
 !.github/workflows/pages.yml
 !tests/

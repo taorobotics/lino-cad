@@ -39,7 +39,23 @@ def run(port, channel, output, reference):
 
         def button(s):
             return page.get_by_role("button",name=s,exact=True)
+
+        def sponsor_links():
+            for selector in ('.service-links', '#linoroute'):
+                links = page.locator(selector + ' a')
+                expect(links).to_have_count(2)
+                for href in ('https://linoroute.com/', 'https://shop.linoroute.com/'):
+                    link = page.locator(f'{selector} a[href="{href}"]')
+                    expect(link).to_be_visible()
+                    expect(link).to_have_attribute('target', '_blank')
+                    assert {'sponsored','noopener','noreferrer'} <= set(link.get_attribute('rel').split())
+                    assert link.evaluate("""a => {
+                        const box = a.getBoundingClientRect()
+                        return box.left >= 0 && box.right <= innerWidth
+                    }""")
+
         page.locator(".home-input").wait_for()
+        sponsor_links()
         snap("home")
         expect(page.locator(".choose")).to_contain_text("规则模式")
         button("接入自己的 API").click()
@@ -88,10 +104,15 @@ def run(port, channel, output, reference):
         button("放弃").click()
         page.locator(".studio-header .brand").click()
         page.set_viewport_size({"width":390,"height":844})
+        sponsor_links()
         snap("mobile-home")
         button("接入自己的 API").click()
         snap("mobile-key")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.goto(f"http://127.0.0.1:{port}/#linoroute")
+        page.reload()
+        expect(page.locator('#linoroute')).to_be_in_viewport()
+        page.wait_for_function("Array.from(document.querySelectorAll('.offer img')).every(i => i.naturalWidth > 0)")
         assert not errors, errors
         browser.close()
 

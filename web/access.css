@@ -46,26 +46,95 @@
 }
 .access-strip {
   margin: 19px 0 0 3px;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 4px 15px;
   font-size: 13px;
   color: #46706f;
 }
-.access-strip i {
-  width: 1px;
-  height: 13px;
-  background: #cfdbdf;
+.service-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.service-links::before {
+  content: '';
+  height: 14px;
+  border-left: 1px solid #c4d5d8;
 }
 .access-strip a,
 .access-strip button {
-  gap: 6px;
+  gap: 5px;
+  min-height: 30px;
+  white-space: nowrap;
 }
 .access-strip a {
   font-weight: 600;
-  color: #006e65;
+  color: var(--teal);
 }
 .access-strip a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.sponsors {
+  padding-bottom: clamp(48px, 5vw, 86px);
+}
+.sponsor-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  border-top: 1px solid var(--fine);
+  padding-top: clamp(36px, 4vw, 64px);
+  margin-bottom: 30px;
+}
+.sponsor-heading p,
+.offer small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.offers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 52px);
+}
+.offer {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  border-radius: 14px;
+  line-height: 1.7;
+}
+.offer img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+}
+.offer p {
+  color: #385964;
+}
+.offer small {
+  margin-bottom: 12px;
+}
+.offer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  font-weight: 600;
+  color: var(--teal);
+}
+.offer:hover span,
+.offer:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .offer svg, .service-links svg {
+    transition: transform .2s var(--motion);
+  }
+  .offer:hover svg, .service-links a:hover svg {
+    transform: translate(2px, -2px);
+  }
 }
 .drawing-buttons {
   margin-left: auto;
@@ -296,6 +365,11 @@
   justify-content: flex-end;
   gap: 9px;
 }
+@media (max-width: 1180px) {
+  .service-links span {
+    display: none;
+  }
+}
 @media (max-width: 1060px) {
   .home nav {
     margin: 0;
@@ -321,7 +395,26 @@
   .access-strip {
     margin-top: 12px;
     font-size: 12px;
-    gap: 12px;
+    column-gap: 10px;
+  }
+  .service-links {
+    gap: 10px;
+  }
+  .access-strip a {
+    gap: 2px;
+  }
+  .access-strip svg {
+    width: 14px;
+  }
+  .offers {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .sponsor-heading {
+    margin-bottom: 20px;
+  }
+  .sponsor-heading p, .offer small {
+    font-size: 13px;
   }
   .drawing-buttons {
     gap: 0;
@@ -377,6 +470,9 @@
   }
 }
 @media (max-width: 360px) {
+  .service-links::before {
+    display: none;
+  }
   .home-input .choose > svg:first-child,
   .home-input .send svg,
   .ref-open svg,
