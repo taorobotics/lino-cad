@@ -44,6 +44,7 @@ scripts/**
 !.github/readme/*.svg
 !.github/readme/*.png
 !.github/readme/house-build.gif
+!.github/readme/studio-*.gif
 !.github/workflows/
 !.github/workflows/pages.yml
 !tests/

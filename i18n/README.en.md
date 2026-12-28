@@ -23,7 +23,24 @@
   <a href="https://taorobotics.github.io/lino-cad/?lang=en"><img src="../.github/readme/house-build.gif" width="900" alt="Animation showing Lino CAD building a 3D home from a floor plan"></a>
 </p>
 
-<p align="center"><a href="#start">Quick start</a> &emsp; <a href="#trace">Trace a plan</a> &emsp; <a href="#furniture">Furniture</a> &emsp; <a href="#export">Export</a> &emsp; <a href="#api">API setup</a> &emsp; <a href="#deploy">Deploy</a> &emsp; <a href="#sponsor">Sponsor</a></p>
+## Contents
+
+1. [Quick start · Move your first door](#start)
+2. [Studio demos](#demos)
+   1. [Plan B · Rotate a sofa with AI](#demo-ai)
+   2. [Plan C · Drag a bed with the mouse](#demo-drag)
+3. [Sponsor](#sponsor)
+4. [Trace an image or PDF in 3D](#trace)
+5. [Arrange furniture in a traced plan](#furniture)
+6. [Generate a new plan from dimensions](#dimensions)
+7. [Export and scope](#export)
+8. [Connect your own API](#api)
+9. [Deployment and local setup](#deploy)
+   1. [Docker](#deploy-docker)
+   2. [Windows](#deploy-windows)
+   3. [macOS and Linux](#deploy-unix)
+   4. [Static hosting](#deploy-static)
+10. [Tests and packaging](#testing)
 
 <a name="start"></a>
 
@@ -48,6 +65,28 @@ Press <kbd>1</kbd>, <kbd>2</kbd> and <kbd>3</kbd> for **Before**, **Overlay** an
 **Languages.** The interface and built-in examples support Simplified Chinese, Traditional Chinese, English and Japanese. Free-form input in Rules mode works best in Simplified Chinese, so the examples above are ready to paste. Switching languages translates built-in labels on screen. Saved projects keep their original names, and CAD annotations remain in Chinese.
 
 The [GitHub Pages app](https://taorobotics.github.io/lino-cad/?lang=en) runs the Python drawing engine in a browser worker using Pyodide. PDF.js reads the page you select. Components download on first use, so the first drawing, trace or export can take a moment. Rules and free tracing run on your device. Export project JSON before switching browsers or devices.
+
+<a name="demos"></a>
+
+## Studio demos
+
+Both plans come from the [Jiuyue Plaza sales brochure](https://zjj.sz.gov.cn/attachment/1/1212/1212601/10226254.pdf#page=11) published by Shenzhen’s housing authority. Plan B is on page 11 and plan C on page 12. Lino CAD adds the furniture to illustrate one possible layout.
+
+<a name="demo-ai"></a>
+
+### Plan B · Rotate a sofa with AI
+
+This replay shows the result of an earlier test with DeepSeek Flash. Ask it to rotate sofa F10 90° clockwise, preview the new orientation in 2D and 3D, then select **Apply changes**.
+
+<p align="center"><img src="../.github/readme/studio-ai-en.gif" width="960" alt="Jiuyue Plaza plan B showing a preview of sofa F10 rotated 90° clockwise before the change is applied"></p>
+
+<a name="demo-drag"></a>
+
+### Plan C · Drag a bed with the mouse
+
+Drag bed F01 with the mouse and watch the floor plan and 3D model update together in real time. Release the mouse button, check the new position, then select **Apply changes**. No AI is needed.
+
+<p align="center"><img src="../.github/readme/studio-drag-en.gif" width="960" alt="Jiuyue Plaza plan C showing bed F01 moving in both the floor plan and the 3D model as it is dragged"></p>
 
 <a name="sponsor"></a>
 
@@ -104,6 +143,8 @@ The studio uses walls, windows, openings and free floor space to suggest a layou
 
 Furniture, cabinets and fixtures are suggestions. Some spaces may be left empty or assigned the wrong use. Check clearances, circulation, plumbing and electrical locations against site measurements. Project JSON preserves positions and angles. The traced DXF retains original equipment linework and omits suggested furniture.
 
+<a name="dimensions"></a>
+
 ## Generate a new plan from dimensions
 
 For a quick variation, use reference dimensions and room counts to generate a rectangular layout. To preserve the source outline, [trace the plan](#trace).
@@ -152,6 +193,8 @@ Choose **Connect API** on the home page or **API** in the studio. Create a dedic
 
 ## Deployment and local setup
 
+<a name="deploy-docker"></a>
+
 ### Docker
 
 Use Docker with BuildKit and Compose v2. From the project root, run the following command.
@@ -162,6 +205,8 @@ docker compose up -d --build
 
 Open the [local app](http://127.0.0.1:8765/?lang=en). Stop it with `docker compose down`. The default port binds to loopback. For a public deployment, use HTTPS and configure `LINO_ALLOWED_HOSTS`. In local and Docker deployments, each preview, page change and trace sends the complete image or PDF to your server. See the [reverse proxy guide in Chinese](../docs/v3/DEPLOY.md).
 
+<a name="deploy-windows"></a>
+
 ### Windows
 
 Install uv or Python 3.12 with the Windows `py` launcher. If your full distribution includes `dist`, double-click **start.cmd**, keep its window open and visit the [local app](http://127.0.0.1:8765/?lang=en). The first run downloads Python dependencies. A source checkout also needs Node.js 22.12+ and npm.
@@ -171,6 +216,8 @@ From PowerShell at the project root, use the command below. Add `-SkipBuild` to 
 ```powershell
 .\scripts\start.ps1
 ```
+
+<a name="deploy-unix"></a>
 
 ### macOS and Linux
 
@@ -188,6 +235,8 @@ python -m uvicorn backend.main:app --host 127.0.0.1 --port 8765
 
 The frontend uses React, TypeScript, Vite and Three.js. The backend uses FastAPI, Pydantic and ezdxf. For development, leave the backend on port 8765 and run `npm run dev` in another terminal.
 
+<a name="deploy-static"></a>
+
 ### Static hosting
 
 Point `python` to Python 3.12 and use Node.js 24. The first build downloads and verifies browser dependencies. No FastAPI installation or API key is needed.
@@ -199,6 +248,8 @@ python -m http.server 8080 --bind 127.0.0.1 --directory dist-pages
 ```
 
 [Preview locally](http://127.0.0.1:8080/?lang=en). Deploy the entire `dist-pages` directory to a static host that serves WebAssembly. For GitHub Pages, choose GitHub Actions as the source in **Settings → Pages**. A push to `main` triggers the [deployment workflow](../.github/workflows/pages.yml).
+
+<a name="testing"></a>
 
 ## Tests and packaging
 

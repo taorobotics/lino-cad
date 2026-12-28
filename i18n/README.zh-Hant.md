@@ -23,7 +23,24 @@
   <a href="https://taorobotics.github.io/lino-cad/?lang=zh-Hant"><img src="../.github/readme/house-build.gif" width="900" alt="Lino CAD 建模動畫，從平面圖逐步建構出 3D 住宅模型"></a>
 </p>
 
-<p align="center"><a href="#start">快速上手</a> &emsp; <a href="#trace">原圖重建</a> &emsp; <a href="#furniture">家具配置</a> &emsp; <a href="#export">匯出</a> &emsp; <a href="#api">串接 API</a> &emsp; <a href="#deploy">部署</a> &emsp; <a href="#sponsor">贊助商</a></p>
+## 目錄
+
+1. [快速上手 · 移動一扇門](#start)
+2. [工作區操作示範](#demos)
+   1. [B 戶型 · 用 AI 旋轉沙發](#demo-ai)
+   2. [C 戶型 · 用滑鼠拖曳床鋪](#demo-drag)
+3. [贊助商](#sponsor)
+4. [從圖片或 PDF 重建平面圖與 3D 模型](#trace)
+5. [調整重建圖面的家具](#furniture)
+6. [依參考尺寸建立參數化格局](#dimensions)
+7. [匯出格式與支援範圍](#export)
+8. [串接自己的 API](#api)
+9. [部署與本機執行](#deploy)
+   1. [Docker](#deploy-docker)
+   2. [Windows](#deploy-windows)
+   3. [macOS 與 Linux](#deploy-unix)
+   4. [建置靜態網站](#deploy-static)
+10. [測試與打包](#testing)
 
 <a name="start"></a>
 
@@ -48,6 +65,28 @@
 **語言與圖面。** 介面與內建範例支援簡體中文、繁體中文、英文和日文。規則模式主要辨識簡體中文的自由輸入，因此上方指令保留可直接貼上的簡體原文。切換語言後，畫面上的內建標籤會跟著更新，專案保留原始名稱，CAD 檔保留中文標註。
 
 [GitHub Pages 線上版](https://taorobotics.github.io/lino-cad/?lang=zh-Hant)透過 Pyodide 在瀏覽器背景執行 Python 繪圖引擎，並用 PDF.js 讀取指定頁面。首次繪圖、辨識和匯出時會分批下載元件，請稍候。規則繪圖與免費辨識均在本機執行。專案只存在目前的瀏覽器，換裝置前請先匯出 JSON。
+
+<a name="demos"></a>
+
+## 工作區操作示範
+
+兩張原圖都出自深圳市住房和建設局公開的[九樾廣場售房說明書](https://zjj.sz.gov.cn/attachment/1/1212/1212601/10226254.pdf#page=11)。第 11 頁為 B 戶型，第 12 頁為 C 戶型。家具由 Lino CAD 加入，僅供示意。
+
+<a name="demo-ai"></a>
+
+### B 戶型 · 用 AI 旋轉沙發
+
+這段動畫重現先前以 DeepSeek Flash 實測的結果。讓沙發 F10 順時針旋轉 90°，在平面圖與 3D 模型中預覽新朝向，再按「套用修改」。
+
+<p align="center"><img src="../.github/readme/studio-ai-zh-Hant.gif" width="960" alt="九樾廣場 B 戶型，預覽沙發 F10 順時針旋轉 90° 的效果並套用修改"></p>
+
+<a name="demo-drag"></a>
+
+### C 戶型 · 用滑鼠拖曳床鋪
+
+用滑鼠拖曳床鋪 F01，平面圖與 3D 模型會即時同步。放開滑鼠後，確認新位置，再按「套用修改」。全程無需 AI。
+
+<p align="center"><img src="../.github/readme/studio-drag-zh-Hant.gif" width="960" alt="九樾廣場 C 戶型，拖曳床鋪 F01 時，平面圖與 3D 模型同步預覽新位置"></p>
 
 <a name="sponsor"></a>
 
@@ -104,6 +143,8 @@
 
 家具、廚櫃和衛浴設備皆為示意，部分區域可能留白或判斷錯用途。請核對實際配置、走道淨寬與水電管線。專案 JSON 會儲存家具位置和方向，重建圖面的 DXF 只保留原圖中既有的設備線條，不加入建議家具。
 
+<a name="dimensions"></a>
+
 ## 依參考尺寸建立參數化格局
 
 想比較不同隔間方式，可依原圖尺寸和房間數產生新的矩形格局。需要保留原有輪廓時，請使用[原圖重建](#trace)。
@@ -148,6 +189,8 @@
 
 ## 部署與本機執行
 
+<a name="deploy-docker"></a>
+
 ### Docker
 
 使用支援 BuildKit 與 Compose v2 的 Docker，在專案根目錄執行以下指令。
@@ -158,6 +201,8 @@ docker compose up -d --build
 
 開啟[本機首頁](http://127.0.0.1:8765/?lang=zh-Hant)，以 `docker compose down` 停止。預設連接埠只綁定本機回送位址。對外提供服務時，請設定 HTTPS 與 `LINO_ALLOWED_HOSTS`。本機版和 Docker 版在預覽、換頁和辨識時會將完整圖片或 PDF 送到自己的後端。詳見 [Docker 與反向代理說明](../docs/v3/DEPLOY.md)。
 
+<a name="deploy-windows"></a>
+
 ### Windows
 
 準備 uv 或附 `py` 啟動器的 Python 3.12。完整發行包已包含 `dist`，解壓縮後按兩下 **start.cmd**，保留視窗並開啟[本機首頁](http://127.0.0.1:8765/?lang=zh-Hant)。首次啟動會連網安裝 Python 相依套件。若使用原始碼，還需要 Node.js 22.12 以上版本與 npm。
@@ -167,6 +212,8 @@ docker compose up -d --build
 ```powershell
 .\scripts\start.ps1
 ```
+
+<a name="deploy-unix"></a>
 
 ### macOS 與 Linux
 
@@ -184,6 +231,8 @@ python -m uvicorn backend.main:app --host 127.0.0.1 --port 8765
 
 前端採用 React、TypeScript、Vite、Three.js，後端使用 FastAPI、Pydantic、ezdxf。開發時保留 8765 的後端服務，另開終端機執行 `npm run dev`。
 
+<a name="deploy-static"></a>
+
 ### 建置靜態網站
 
 使用 Python 3.12 與 Node.js 24，確認終端機的 `python` 指向該版本。首次建置需連網下載並驗證執行元件，無須安裝 FastAPI 或設定金鑰。
@@ -195,6 +244,8 @@ python -m http.server 8080 --bind 127.0.0.1 --directory dist-pages
 ```
 
 開啟[本機預覽](http://127.0.0.1:8080/?lang=zh-Hant)。將整個 `dist-pages` 目錄部署到支援 WebAssembly 的靜態主機。使用 GitHub Pages 時，在 **Settings → Pages** 選擇 GitHub Actions 作為發布來源。推送至 `main` 後，[發布工作流程](../.github/workflows/pages.yml)會自動建置與部署。
+
+<a name="testing"></a>
 
 ## 測試與打包
 

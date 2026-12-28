@@ -23,7 +23,24 @@
   <a href="https://taorobotics.github.io/lino-cad/?lang=ja"><img src="../.github/readme/house-build.gif" width="900" alt="Lino CAD で平面図から住宅の 3D モデルが組み上がるアニメーション"></a>
 </p>
 
-<p align="center"><a href="#start">はじめに</a> &emsp; <a href="#trace">図面のトレース</a> &emsp; <a href="#furniture">家具の配置</a> &emsp; <a href="#export">書き出し</a> &emsp; <a href="#api">API 設定</a> &emsp; <a href="#deploy">導入</a> &emsp; <a href="#sponsor">スポンサー</a></p>
+## 目次
+
+1. [はじめに · 書斎のドアを動かす](#start)
+2. [作業画面の操作例](#demos)
+   1. [B タイプ · AI でソファを回転する](#demo-ai)
+   2. [C タイプ · マウスでベッドを移動する](#demo-drag)
+3. [スポンサー](#sponsor)
+4. [画像や PDF をトレースして 3D で開く](#trace)
+5. [トレースした間取りで家具を動かす](#furniture)
+6. [寸法を使って別の間取りを作る](#dimensions)
+7. [書き出しと対応範囲](#export)
+8. [自分の API を接続する](#api)
+9. [導入とローカル起動](#deploy)
+   1. [Docker](#deploy-docker)
+   2. [Windows](#deploy-windows)
+   3. [macOS と Linux](#deploy-unix)
+   4. [静的サイトのビルド](#deploy-static)
+10. [テストと配布用ファイルの作成](#testing)
 
 <a name="start"></a>
 
@@ -48,6 +65,28 @@
 **対応言語。** 画面と組み込みの作例は、簡体字中国語、繁体字中国語、英語、日本語に対応しています。ルールモードの自由入力は主に簡体字中国語に対応するため、上の例文はそのまま貼り付けて使えるよう中国語で掲載しています。表示言語を切り替えてもプロジェクト内の名称は元のままで、CAD の注記は中国語です。
 
 [GitHub Pages 版](https://taorobotics.github.io/lino-cad/?lang=ja)では、ブラウザ内のワーカーで Pyodide を使って Python の作図エンジンを動かし、PDF.js で指定ページを読み込みます。作図、トレース、書き出しを初めて使う際は、必要な部品のダウンロードに少し時間がかかります。ルール処理と無料トレースはお使いの端末内で完結します。データは現在のブラウザに保存されるため、端末を変える前に JSON を書き出してください。
+
+<a name="demos"></a>
+
+## 作業画面の操作例
+
+原図はどちらも深圳市の住宅当局が公開した[九樾広場の販売資料](https://zjj.sz.gov.cn/attachment/1/1212/1212601/10226254.pdf#page=11)に掲載されています。B タイプは 11 ページ、C タイプは 12 ページです。家具は Lino CAD が追加した配置例です。
+
+<a name="demo-ai"></a>
+
+### B タイプ · AI でソファを回転する
+
+以前に DeepSeek Flash で試した結果を再現したものです。ソファ F10 を時計回りに 90° 回転するよう指示し、平面図と 3D モデルで向きを確認してから「変更を適用」を押します。
+
+<p align="center"><img src="../.github/readme/studio-ai-ja.gif" width="960" alt="九樾広場 B タイプでソファ F10 を時計回りに 90° 回転し、プレビューを確認して変更を適用する様子"></p>
+
+<a name="demo-drag"></a>
+
+### C タイプ · マウスでベッドを移動する
+
+マウスでベッド F01 をドラッグすると、平面図と 3D モデルがリアルタイムで連動します。マウスボタンを離して新しい位置を確認し、「変更を適用」を押します。AI は不要です。
+
+<p align="center"><img src="../.github/readme/studio-drag-ja.gif" width="960" alt="九樾広場 C タイプでベッド F01 をドラッグすると、平面図と 3D モデルの両方で位置が変わる様子"></p>
 
 <a name="sponsor"></a>
 
@@ -104,6 +143,8 @@
 
 家具、収納、水回り設備は配置例です。空きスペースのまま残る場所や、用途の推定が誤っている部屋もあります。実際の通路幅、開閉スペース、配管・配線は現場で確認してください。プロジェクト JSON には家具の位置と向きを保存します。トレース図の DXF には原図の設備線が残り、提案した家具は入りません。
 
+<a name="dimensions"></a>
+
 ## 寸法を使って別の間取りを作る
 
 寸法と部屋数から長方形の間取りを作り直し、別の部屋割りを試せます。元の外形を残すには[図面のトレース](#trace)を使います。
@@ -148,6 +189,8 @@
 
 ## 導入とローカル起動
 
+<a name="deploy-docker"></a>
+
 ### Docker
 
 BuildKit と Compose v2 に対応した Docker を用意し、プロジェクトのルートで実行します。
@@ -158,6 +201,8 @@ docker compose up -d --build
 
 [ローカル版を開く](http://127.0.0.1:8765/?lang=ja)。停止には `docker compose down` を使います。既定のポートはループバックだけに公開されます。外部向けには HTTPS と `LINO_ALLOWED_HOSTS` を設定してください。ローカル版と Docker 版ではプレビュー、ページ変更、トレースのたびに、画像または PDF 全体が自分のサーバーへ送られます。[リバースプロキシの設定例（中国語）](../docs/v3/DEPLOY.md)も参照してください。
 
+<a name="deploy-windows"></a>
+
 ### Windows
 
 uv または Windows の `py` ランチャー付き Python 3.12 を用意します。`dist` 同梱の配布版なら、解凍後に **start.cmd** をダブルクリックします。ウィンドウは閉じずに[ローカル版](http://127.0.0.1:8765/?lang=ja)を開きます。初回は Python の依存パッケージをダウンロードします。ソースから起動する場合は Node.js 22.12 以上と npm も必要です。
@@ -167,6 +212,8 @@ PowerShell でプロジェクトのルートから起動することもできま
 ```powershell
 .\scripts\start.ps1
 ```
+
+<a name="deploy-unix"></a>
 
 ### macOS と Linux
 
@@ -184,6 +231,8 @@ python -m uvicorn backend.main:app --host 127.0.0.1 --port 8765
 
 フロントエンドは React、TypeScript、Vite、Three.js、バックエンドは FastAPI、Pydantic、ezdxf を使っています。開発時にはポート 8765 でバックエンドを起動したまま、別の端末で `npm run dev` を実行します。
 
+<a name="deploy-static"></a>
+
 ### 静的サイトのビルド
 
 Node.js 24 と Python 3.12 を用意し、`python` コマンドがこのバージョンを指すことを確認してください。初回ビルドで必要な部品をダウンロードして検証します。FastAPI のインストールや API キーは不要です。
@@ -195,6 +244,8 @@ python -m http.server 8080 --bind 127.0.0.1 --directory dist-pages
 ```
 
 [ローカルでプレビュー](http://127.0.0.1:8080/?lang=ja)したら、WebAssembly 対応の静的ホスティングに `dist-pages` ディレクトリ全体を配置します。GitHub Pages では **Settings → Pages** から GitHub Actions を選択します。`main` へのプッシュで[公開ワークフロー](../.github/workflows/pages.yml)がビルドとデプロイを実行します。
+
+<a name="testing"></a>
 
 ## テストと配布用ファイルの作成
 
