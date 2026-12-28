@@ -14,12 +14,13 @@
 
 <p align="center">
   <a href="https://github.com/taorobotics/lino-cad/archive/refs/heads/main.zip">Download source</a>
+  &ensp;·&ensp; <a href="../.github/readme/home-en.png">English homepage screenshot</a>
   &ensp;·&ensp; <a href="../docs/v3/CASES.md">Three DXF examples</a>
   &ensp;·&ensp; <a href="../LICENSE">MIT</a>
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/lino-cad/?lang=en"><img src="../.github/readme/home-en.png" width="1200" alt="Lino CAD home page in English with a preview of the animated 3D floor plan"></a>
+  <a href="https://taorobotics.github.io/lino-cad/?lang=en"><img src="../.github/readme/house-build.gif" width="900" alt="Animation showing Lino CAD building a 3D home from a floor plan"></a>
 </p>
 
 <p align="center"><a href="#start">Quick start</a> &emsp; <a href="#trace">Trace a plan</a> &emsp; <a href="#furniture">Furniture</a> &emsp; <a href="#export">Export</a> &emsp; <a href="#api">API setup</a> &emsp; <a href="#deploy">Deploy</a> &emsp; <a href="#sponsor">Sponsor</a></p>

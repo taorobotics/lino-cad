@@ -14,12 +14,13 @@
 
 <p align="center">
   <a href="https://github.com/taorobotics/lino-cad/archive/refs/heads/main.zip">下载源码</a>
+  &ensp;·&ensp; <a href=".github/readme/home-zh.png">简体中文首页截图</a>
   &ensp;·&ensp; <a href="docs/v3/CASES.md">三组 DXF 实例</a>
   &ensp;·&ensp; <a href="LICENSE">MIT</a>
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/lino-cad/?lang=zh"><img src=".github/readme/home-zh.png" width="1200" alt="Lino CAD 简体中文首页与户型建造动画预览"></a>
+  <a href="https://taorobotics.github.io/lino-cad/?lang=zh"><img src=".github/readme/house-build.gif" width="900" alt="Lino CAD 建造动画，平面户型图逐步变成 3D 房屋模型"></a>
 </p>
 
 <p align="center"><a href="#start">快速上手</a> &emsp; <a href="#trace">原图还原</a> &emsp; <a href="#furniture">家具调整</a> &emsp; <a href="#export">导出</a> &emsp; <a href="#api">接入 API</a> &emsp; <a href="#deploy">部署</a> &emsp; <a href="#sponsor">赞助商</a></p>

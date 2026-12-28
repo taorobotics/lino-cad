@@ -14,12 +14,13 @@
 
 <p align="center">
   <a href="https://github.com/taorobotics/lino-cad/archive/refs/heads/main.zip">ソースを入手</a>
+  &ensp;·&ensp; <a href="../.github/readme/home-ja.png">日本語版のホーム画面</a>
   &ensp;·&ensp; <a href="../docs/v3/CASES.md">DXF の作例 3 件</a>
   &ensp;·&ensp; <a href="../LICENSE">MIT</a>
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/lino-cad/?lang=ja"><img src="../.github/readme/home-ja.png" width="1200" alt="Lino CAD 日本語版のホーム画面と間取りの 3D アニメーション"></a>
+  <a href="https://taorobotics.github.io/lino-cad/?lang=ja"><img src="../.github/readme/house-build.gif" width="900" alt="Lino CAD で平面図から住宅の 3D モデルが組み上がるアニメーション"></a>
 </p>
 
 <p align="center"><a href="#start">はじめに</a> &emsp; <a href="#trace">図面のトレース</a> &emsp; <a href="#furniture">家具の配置</a> &emsp; <a href="#export">書き出し</a> &emsp; <a href="#api">API 設定</a> &emsp; <a href="#deploy">導入</a> &emsp; <a href="#sponsor">スポンサー</a></p>
