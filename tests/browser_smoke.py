@@ -27,14 +27,15 @@ def check(output: Path, port: int, channel: str | None) -> None:
         start = dimensions()
         assert len(start) == 2 and all(start)
         page.wait_for_timeout(6300)
-        page.get_by_title("暂停", exact=True).click()
-        settled = dimensions()
-        assert all(a != b for a,b in zip(start,settled))
-        page.wait_for_timeout(120)
-        assert dimensions() == settled
+        expect(page.locator(".strip button, .strip a, .transport")).to_have_count(0)
+        if page.locator(".house-ready").count():
+            assert all(a != b for a,b in zip(start, dimensions()))
         page.screenshot(path=output / "home.png")
-        page.get_by_title("重播建造过程").click()
-        assert dimensions() != settled
+        page.get_by_role("button", name="2D", exact=True).click()
+        expect(page.locator(".house-view")).to_be_hidden()
+        expect(page.locator(".preview-flat svg")).to_be_visible()
+        page.get_by_role("button", name="3D", exact=True).click()
+        expect(page.locator(".house-view")).to_be_visible()
         page.locator(".pin-label").click()
         page.locator(".paper").wait_for()
         expect(page.locator(".rev")).to_have_text("R0")

@@ -136,7 +136,6 @@ button.primary:hover:not(:disabled),
 .prompt-foot,
 .strip,
 .strip span,
-.transport,
 .sample-name,
 .section-title,
 .home footer,
@@ -148,7 +147,6 @@ button.primary:hover:not(:disabled),
 }
 .home-header,
 .prompt-foot,
-.strip,
 .sample-name,
 .section-title,
 .home footer,
@@ -419,34 +417,6 @@ textarea::placeholder {
 .strip i {
   height: 14px;
   border-left: 1px solid #a1b9bc;
-}
-.transport {
-  gap: 7px;
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-}
-.transport button {
-  height: 33px;
-  min-width: 33px;
-  border-radius: 20px;
-  border: 1px solid #cedfe0;
-  background: #ffffff80;
-  font-size: 13px;
-}
-.transport svg {
-  width: 15px;
-  height: 15px;
-}
-.transport button + button {
-  padding-inline: 12px;
-}
-.transport button:hover {
-  background: white;
-  border-color: #82b5ac;
-}
-.intro:has(.house-poster) .transport {
-  display: none;
 }
 .content {
   padding-block: clamp(64px, 6.3vw, 114px);
@@ -807,20 +777,6 @@ dialog .buttons {
   }
   .strip b {
     font-size: 13px;
-  }
-  .transport {
-    position: static;
-    transform: none;
-    gap: 4px;
-  }
-  .transport button {
-    height: 29px;
-    min-width: 29px;
-  }
-  .transport button + button {
-    font-size: 12px;
-    gap: 5px;
-    padding-inline: 9px;
   }
   .content {
     padding-block: 50px;

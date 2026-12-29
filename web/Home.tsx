@@ -7,9 +7,6 @@ import {
   FileCheck2,
   FolderOpen,
   Plus,
-  Pause,
-  Play,
-  RotateCcw,
   Ruler,
   Layers2,
   Shapes,
@@ -100,8 +97,6 @@ function PlanPreview({ layout }: { layout: Layout }) {
 }
 export default function Home({ start, openFiles, model, mode, setMode }: HomeProps) {
   const { reference, configure } = useContext(Access)
-  const [replay, trigger] = useState(0)
-  const [paused, pause] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [text, setText] = useState('')
   const prompt = useRef<HTMLTextAreaElement>(null)
   const [flat, setFlat] = useState(false)
@@ -111,7 +106,6 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
   const promptText = preset === undefined ? text : t(...briefs[preset])
   const send = () => start(undefined, promptText.trim() || defaultBrief)
   const drawingName = label(templates[0].name)
-  const playLabel = paused ? t('播放','播放','Play','再生') : t('暂停','暫停','Pause','一時停止')
   const download = t('下载源码','下載原始碼','Source ZIP','ソースを入手')
   const sourcePath = import.meta.env.BASE_URL + 'downloads/LinoCAD-source-v0.7.zip'
   const files = t('我的图纸','我的圖面','My plans','マイ図面')
@@ -125,11 +119,6 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
     ['linoroute', t('赞助商','贊助商','Sponsors','スポンサー')],
   ]
   const openHouse = () => start(sample, undefined, templates[0].name)
-  const replayHouse = () => {
-    setFlat(false)
-    trigger((x) => x + 1)
-    pause(false)
-  }
   return (
     <div className="home">
       <div className="intro">
@@ -236,7 +225,7 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
                 <button aria-pressed={flat} onClick={() => setFlat(true)}><DraftingCompass />2D</button>
               </div>
               <div className="axon" />
-              <House replay={replay} paused={paused || flat} onOpen={openHouse} />
+              <House onOpen={openHouse} />
               <svg className="axislines" viewBox="0 0 1000 800" fill="none" aria-hidden="true">
                 {['11 200', '7 600'].map(label => (
                   <g className="measure" key={label}>
@@ -268,26 +257,6 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
               <i />
               {drawingName} <small> /　{flat ? t('平面图','平面圖','Floor plan','平面図') : t('轴测示意','軸測示意','Axonometric','立体図')}　·　mm</small>
             </span>
-            {!flat && <div className="transport">
-              <button
-                title={playLabel}
-                aria-label={playLabel}
-                onClick={() => {
-                  if (paused && !replay && matchMedia('(prefers-reduced-motion: reduce)').matches)
-                    replayHouse()
-                  else pause(!paused)
-                }}
-              >
-                {paused ? <Play /> : <Pause />}
-              </button>
-              <button onClick={replayHouse} title={t('重播建造过程','重播建造過程','Replay build','建設アニメを再生')}>
-                <RotateCcw />
-                {t('重播','重播','Replay','再生し直す')}
-              </button>
-            </div>}
-            <button onClick={openHouse}>
-              {t('打开示例图纸','開啟範例圖面','Open sample','例を開く')} <ArrowRight size={16} />
-            </button>
           </div>
         </div>
       </div>

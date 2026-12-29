@@ -67,9 +67,9 @@
   color: white;
   background: #123e47;
 }
+/* Removing the hidden 3D view from layout lets its intersection observer stop rendering. */
 .modelbox[data-flat=true] :is(.house-view, .pin-label, .axislines) {
-  visibility: hidden !important;
-  pointer-events: none;
+  display: none;
 }
 .modelbox[data-flat=true] .axon {
   background: linear-gradient(#61858c16 1px, transparent 1px),
@@ -153,8 +153,6 @@
   .home-header .files svg { display: block; }
   .home-header :is(.files, .home-menu, .language) { width: 27px; justify-content: center; }
   .home .strip span { gap: 4px; }
-  .home .strip .transport button { gap: 4px; }
-  .home .strip > button { gap: 3px; }
   .home .try { gap: 5px; }
   .home .try button { padding-inline: 8px; }
 }
@@ -162,7 +160,7 @@
   .home-header .group { gap: 3px; }
   .home-header .primary { padding-inline: 7px; }
   .home-header .brand { gap: 5px; }
-  .home .strip > button svg, .home .try > span, .home .pin-label > svg { display: none; }
+  .home .try > span, .home .pin-label > svg { display: none; }
   .home .kicker { letter-spacing: 0; font-size: 12px; }
   .home .pin-label { font-size: 10px; gap: 3px; }
   .home .view-tabs button { padding-inline: 6px; }

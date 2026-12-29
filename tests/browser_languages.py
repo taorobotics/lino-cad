@@ -60,7 +60,8 @@ def preview(page, flat):
     else:
         expect(page.locator(".preview-flat")).to_have_count(0)
         page.locator(".house-ready, .house-poster, .house-still").wait_for()
-        expect(page.locator(".transport")).to_be_visible()
+    expect(page.locator(".strip")).to_be_visible()
+    expect(page.locator(".strip button, .strip a, .transport")).to_have_count(0)
     fits(page, ".view-tabs button")
 
 

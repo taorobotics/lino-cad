@@ -3,16 +3,8 @@ import { useEffect, useRef } from 'react'
 import './house.css'
 import { houseMeasures } from './houseMeasures'
 
-interface HouseProps {
-  paused: boolean
-  replay: number
-  onOpen: () => void
-}
-
-/** The renderer owns its animation clock. React only sends transport commands. */
-export default function House({ paused, replay, onOpen }: HouseProps) {
+export default function House({ onOpen }: { onOpen: () => void }) {
   const host = useRef<HTMLButtonElement>(null)
-  const transport = useRef<(playbackPaused: boolean, version: number) => void>(() => {})
 
   useEffect(() => {
     const button = host.current!
@@ -21,9 +13,6 @@ export default function House({ paused, replay, onOpen }: HouseProps) {
     let alive = true
     let loading = false
     let onScreen = false
-    let stopped = false
-    let version = 0
-    let allowMotion = !reduce.matches
     let frame = 0
     let last = 0
     let elapsed = 0
@@ -43,14 +32,13 @@ export default function House({ paused, replay, onOpen }: HouseProps) {
     function sync() {
       cancelAnimationFrame(frame)
       last = 0
-      if (!alive || contextLost || !allowMotion || !onScreen || document.hidden) return
+      if (!alive || contextLost || reduce.matches || !onScreen || document.hidden) return
       if (!scene && !loading) {
         loading = true
         import('./houseScene')
           .then(({ houseScene }) => {
             if (!alive) return
             scene = houseScene(button)
-            if (stopped) elapsed = 5
             scene.draw(elapsed)
             button.classList.add('house-ready')
             sync()
@@ -63,13 +51,12 @@ export default function House({ paused, replay, onOpen }: HouseProps) {
             }
           })
       }
-      if (scene && !stopped) frame = requestAnimationFrame(tick)
+      if (scene) frame = requestAnimationFrame(tick)
     }
 
     function motionChange() {
-      allowMotion = !reduce.matches
-      button.classList.toggle('house-still', !allowMotion)
-      if (!allowMotion) measures.poster()
+      button.classList.toggle('house-still', reduce.matches)
+      if (reduce.matches) measures.poster()
       else scene?.draw(elapsed)
       sync()
     }
@@ -93,17 +80,6 @@ export default function House({ paused, replay, onOpen }: HouseProps) {
     button.addEventListener('webglcontextlost', updateContext, true)
     button.addEventListener('webglcontextrestored', updateContext, true)
     motionChange()
-    transport.current = (nextPaused, nextReplay) => {
-      if (nextReplay !== version) {
-        version = nextReplay
-        elapsed = 0
-        allowMotion = true
-        button.classList.remove('house-still')
-        scene?.draw(elapsed)
-      }
-      stopped = nextPaused
-      sync()
-    }
     return () => {
       alive = false
       observer.disconnect()
@@ -115,10 +91,6 @@ export default function House({ paused, replay, onOpen }: HouseProps) {
       scene?.dispose()
     }
   }, [])
-
-  useEffect(() => {
-    transport.current(paused, replay)
-  }, [paused, replay])
 
   return (
     <button ref={host} type="button" className="house-view" aria-label={t('打开示例户型','開啟範例格局','Open sample layout','サンプルの間取りを開く')} onClick={onOpen} />
