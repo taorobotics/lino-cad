@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/lino-cad/?lang=zh"><img src=".github/readme/open-zh.svg" width="164" alt="打开在线版"></a> &nbsp;
-  <a href="https://taorobotics.github.io/lino-cad/?lang=zh#studio"><img src=".github/readme/studio-zh.svg" width="164" alt="进入工作台"></a>
+  <a href="https://cad.quizwink.com/?lang=zh"><img src=".github/readme/open-zh.svg" width="164" alt="打开在线版"></a> &nbsp;
+  <a href="https://cad.quizwink.com/?lang=zh#studio"><img src=".github/readme/studio-zh.svg" width="164" alt="进入工作台"></a>
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/lino-cad/?lang=zh"><img src=".github/readme/house-build.gif" width="900" alt="Lino CAD 建造动画，平面户型图逐步变成 3D 房屋模型"></a>
+  <a href="https://cad.quizwink.com/?lang=zh"><img src=".github/readme/house-build.gif" width="900" alt="Lino CAD 建造动画，平面户型图逐步变成 3D 房屋模型"></a>
 </p>
 
 ## 目录
@@ -48,7 +48,7 @@
 
 ## 先试一次移门
 
-[打开工作台](https://taorobotics.github.io/lino-cad/?lang=zh#studio)，选择「规则模式」，新建一张空白图纸。复制第一句生成带书房的两居室。
+[打开工作台](https://cad.quizwink.com/?lang=zh#studio)，选择「规则模式」，新建一张空白图纸。复制第一句生成带书房的两居室。
 
 ```text
 画一套开间 12 米、进深 8 米的两室一厅，带书房。
@@ -66,7 +66,7 @@
 
 **语言与图纸。** 界面和内置示例支持简体中文、繁體中文、English 和日本語。规则模式的自由输入主要识别简体中文。切换界面语言会更新内置标签，工程保留原始名称，CAD 文件保留中文标注。
 
-[GitHub Pages 在线版](https://taorobotics.github.io/lino-cad/?lang=zh)通过 Pyodide 在浏览器后台运行 Python 绘图引擎，使用 PDF.js 读取选定页面。首次绘图、识图和导出时会分批下载组件。规则绘图和免费识别在本机运行。工程保存在当前浏览器，换设备前请导出 JSON。
+[GitHub Pages 在线版](https://cad.quizwink.com/?lang=zh)通过 Pyodide 在浏览器后台运行 Python 绘图引擎，使用 PDF.js 读取选定页面。首次绘图、识图和导出时会分批下载组件。规则绘图和免费识别在本机运行。工程保存在当前浏览器，换设备前请导出 JSON。
 
 <a name="demos"></a>
 
@@ -315,7 +315,7 @@ uv pip install --python .venv\Scripts\python.exe pytest playwright
 ---
 
 <p align="center">
-  <a href="https://taorobotics.github.io/lino-cad/?lang=zh#studio"><strong>进入工作台</strong></a> &ensp;·&ensp;
+  <a href="https://cad.quizwink.com/?lang=zh#studio"><strong>进入工作台</strong></a> &ensp;·&ensp;
   <a href="LICENSE">MIT</a> &ensp;·&ensp;
   <a href="public/THIRD_PARTY_NOTICES.txt">第三方前端组件许可</a>
 </p>

@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/lino-cad/?lang=en"><img src="../.github/readme/open-en.svg" width="164" alt="Open website"></a> &nbsp;
-  <a href="https://taorobotics.github.io/lino-cad/?lang=en#studio"><img src="../.github/readme/studio-en.svg" width="164" alt="Open studio"></a>
+  <a href="https://cad.quizwink.com/?lang=en"><img src="../.github/readme/open-en.svg" width="164" alt="Open website"></a> &nbsp;
+  <a href="https://cad.quizwink.com/?lang=en#studio"><img src="../.github/readme/studio-en.svg" width="164" alt="Open studio"></a>
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/lino-cad/?lang=en"><img src="../.github/readme/house-build.gif" width="900" alt="Animation showing Lino CAD building a 3D home from a floor plan"></a>
+  <a href="https://cad.quizwink.com/?lang=en"><img src="../.github/readme/house-build.gif" width="900" alt="Animation showing Lino CAD building a 3D home from a floor plan"></a>
 </p>
 
 ## Contents
@@ -48,7 +48,7 @@
 
 ## Move your first door
 
-[Open the studio](https://taorobotics.github.io/lino-cad/?lang=en#studio), start a blank plan and select **Rules**. Paste the first line to draw a 12 × 8 m apartment with two bedrooms, a living room and a separate study.
+[Open the studio](https://cad.quizwink.com/?lang=en#studio), start a blank plan and select **Rules**. Paste the first line to draw a 12 × 8 m apartment with two bedrooms, a living room and a separate study.
 
 ```text
 画一套开间 12 米、进深 8 米的两室一厅，带书房。
@@ -66,7 +66,7 @@ Press <kbd>1</kbd>, <kbd>2</kbd> and <kbd>3</kbd> for **Before**, **Overlay** an
 
 **Languages.** The interface and built-in examples support Simplified Chinese, Traditional Chinese, English and Japanese. Free-form input in Rules mode works best in Simplified Chinese, so the examples above are ready to paste. Switching languages translates built-in labels on screen. Saved projects keep their original names, and CAD annotations remain in Chinese.
 
-The [GitHub Pages app](https://taorobotics.github.io/lino-cad/?lang=en) runs the Python drawing engine in a browser worker using Pyodide. PDF.js reads the page you select. Components download on first use, so the first drawing, trace or export can take a moment. Rules and free tracing run on your device. Export project JSON before switching browsers or devices.
+The [GitHub Pages app](https://cad.quizwink.com/?lang=en) runs the Python drawing engine in a browser worker using Pyodide. PDF.js reads the page you select. Components download on first use, so the first drawing, trace or export can take a moment. Rules and free tracing run on your device. Export project JSON before switching browsers or devices.
 
 <a name="demos"></a>
 
@@ -321,7 +321,7 @@ The two options below are for voluntary tips only. Thank you for supporting Lino
 ---
 
 <p align="center">
-  <a href="https://taorobotics.github.io/lino-cad/?lang=en#studio"><strong>Open studio</strong></a> &ensp;·&ensp;
+  <a href="https://cad.quizwink.com/?lang=en#studio"><strong>Open studio</strong></a> &ensp;·&ensp;
   <a href="../LICENSE">MIT</a> &ensp;·&ensp;
   <a href="../public/THIRD_PARTY_NOTICES.txt">Third-party frontend licenses</a>
 </p>

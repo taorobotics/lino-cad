@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/lino-cad/?lang=zh-Hant"><img src="../.github/readme/open-zh-Hant.svg" width="164" alt="開啟線上版"></a> &nbsp;
-  <a href="https://taorobotics.github.io/lino-cad/?lang=zh-Hant#studio"><img src="../.github/readme/studio-zh-Hant.svg" width="164" alt="進入工作區"></a>
+  <a href="https://cad.quizwink.com/?lang=zh-Hant"><img src="../.github/readme/open-zh-Hant.svg" width="164" alt="開啟線上版"></a> &nbsp;
+  <a href="https://cad.quizwink.com/?lang=zh-Hant#studio"><img src="../.github/readme/studio-zh-Hant.svg" width="164" alt="進入工作區"></a>
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/lino-cad/?lang=zh-Hant"><img src="../.github/readme/house-build.gif" width="900" alt="Lino CAD 建模動畫，從平面圖逐步建構出 3D 住宅模型"></a>
+  <a href="https://cad.quizwink.com/?lang=zh-Hant"><img src="../.github/readme/house-build.gif" width="900" alt="Lino CAD 建模動畫，從平面圖逐步建構出 3D 住宅模型"></a>
 </p>
 
 ## 目錄
@@ -48,7 +48,7 @@
 
 ## 先試著移動一扇門
 
-[進入工作區](https://taorobotics.github.io/lino-cad/?lang=zh-Hant#studio)，新增空白圖面，選擇「規則模式」。貼上第一句，畫出面寬 12 公尺、進深 8 公尺的兩房一廳，另加一間書房。
+[進入工作區](https://cad.quizwink.com/?lang=zh-Hant#studio)，新增空白圖面，選擇「規則模式」。貼上第一句，畫出面寬 12 公尺、進深 8 公尺的兩房一廳，另加一間書房。
 
 ```text
 画一套开间 12 米、进深 8 米的两室一厅，带书房。
@@ -66,7 +66,7 @@
 
 **語言與圖面。** 介面與內建範例支援簡體中文、繁體中文、英文和日文。規則模式主要辨識簡體中文的自由輸入，因此上方指令保留可直接貼上的簡體原文。切換語言後，畫面上的內建標籤會跟著更新，專案保留原始名稱，CAD 檔保留中文標註。
 
-[GitHub Pages 線上版](https://taorobotics.github.io/lino-cad/?lang=zh-Hant)透過 Pyodide 在瀏覽器背景執行 Python 繪圖引擎，並用 PDF.js 讀取指定頁面。首次繪圖、辨識和匯出時會分批下載元件，請稍候。規則繪圖與免費辨識均在本機執行。專案只存在目前的瀏覽器，換裝置前請先匯出 JSON。
+[GitHub Pages 線上版](https://cad.quizwink.com/?lang=zh-Hant)透過 Pyodide 在瀏覽器背景執行 Python 繪圖引擎，並用 PDF.js 讀取指定頁面。首次繪圖、辨識和匯出時會分批下載元件，請稍候。規則繪圖與免費辨識均在本機執行。專案只存在目前的瀏覽器，換裝置前請先匯出 JSON。
 
 <a name="demos"></a>
 
@@ -317,7 +317,7 @@ uv pip install --python .venv\Scripts\python.exe pytest playwright
 ---
 
 <p align="center">
-  <a href="https://taorobotics.github.io/lino-cad/?lang=zh-Hant#studio"><strong>進入工作區</strong></a> &ensp;·&ensp;
+  <a href="https://cad.quizwink.com/?lang=zh-Hant#studio"><strong>進入工作區</strong></a> &ensp;·&ensp;
   <a href="../LICENSE">MIT</a> &ensp;·&ensp;
   <a href="../public/THIRD_PARTY_NOTICES.txt">第三方前端元件授權</a>
 </p>

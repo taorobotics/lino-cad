@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/lino-cad/?lang=ja"><img src="../.github/readme/open-ja.svg" width="164" alt="サイトを開く"></a> &nbsp;
-  <a href="https://taorobotics.github.io/lino-cad/?lang=ja#studio"><img src="../.github/readme/studio-ja.svg" width="164" alt="作業画面へ"></a>
+  <a href="https://cad.quizwink.com/?lang=ja"><img src="../.github/readme/open-ja.svg" width="164" alt="サイトを開く"></a> &nbsp;
+  <a href="https://cad.quizwink.com/?lang=ja#studio"><img src="../.github/readme/studio-ja.svg" width="164" alt="作業画面へ"></a>
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/lino-cad/?lang=ja"><img src="../.github/readme/house-build.gif" width="900" alt="Lino CAD で平面図から住宅の 3D モデルが組み上がるアニメーション"></a>
+  <a href="https://cad.quizwink.com/?lang=ja"><img src="../.github/readme/house-build.gif" width="900" alt="Lino CAD で平面図から住宅の 3D モデルが組み上がるアニメーション"></a>
 </p>
 
 ## 目次
@@ -48,7 +48,7 @@
 
 ## まずは書斎のドアを動かしてみる
 
-[作業画面を開き](https://taorobotics.github.io/lino-cad/?lang=ja#studio)、新しい図面で「ルール」を選びます。次の一文を貼り付けると、間口 12 m、奥行き 8 m の住戸に、寝室 2 室、リビング、書斎を配置します。
+[作業画面を開き](https://cad.quizwink.com/?lang=ja#studio)、新しい図面で「ルール」を選びます。次の一文を貼り付けると、間口 12 m、奥行き 8 m の住戸に、寝室 2 室、リビング、書斎を配置します。
 
 ```text
 画一套开间 12 米、进深 8 米的两室一厅，带书房。
@@ -66,7 +66,7 @@
 
 **対応言語。** 画面と組み込みの作例は、簡体字中国語、繁体字中国語、英語、日本語に対応しています。ルールモードの自由入力は主に簡体字中国語に対応するため、上の例文はそのまま貼り付けて使えるよう中国語で掲載しています。表示言語を切り替えてもプロジェクト内の名称は元のままで、CAD の注記は中国語です。
 
-[GitHub Pages 版](https://taorobotics.github.io/lino-cad/?lang=ja)では、ブラウザ内のワーカーで Pyodide を使って Python の作図エンジンを動かし、PDF.js で指定ページを読み込みます。作図、トレース、書き出しを初めて使う際は、必要な部品のダウンロードに少し時間がかかります。ルール処理と無料トレースはお使いの端末内で完結します。データは現在のブラウザに保存されるため、端末を変える前に JSON を書き出してください。
+[GitHub Pages 版](https://cad.quizwink.com/?lang=ja)では、ブラウザ内のワーカーで Pyodide を使って Python の作図エンジンを動かし、PDF.js で指定ページを読み込みます。作図、トレース、書き出しを初めて使う際は、必要な部品のダウンロードに少し時間がかかります。ルール処理と無料トレースはお使いの端末内で完結します。データは現在のブラウザに保存されるため、端末を変える前に JSON を書き出してください。
 
 <a name="demos"></a>
 
@@ -317,7 +317,7 @@ uv pip install --python .venv\Scripts\python.exe pytest playwright
 ---
 
 <p align="center">
-  <a href="https://taorobotics.github.io/lino-cad/?lang=ja#studio"><strong>作業画面へ</strong></a> &ensp;·&ensp;
+  <a href="https://cad.quizwink.com/?lang=ja#studio"><strong>作業画面へ</strong></a> &ensp;·&ensp;
   <a href="../LICENSE">MIT</a> &ensp;·&ensp;
   <a href="../public/THIRD_PARTY_NOTICES.txt">フロントエンドの第三者ライセンス</a>
 </p>
