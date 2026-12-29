@@ -2,13 +2,42 @@
 import argparse
 import shutil
 import re
+import sys
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parent.parent
+SKILL = ROOT / "skills" / "lino-cad"
+SKILL_ZIP = "lino-cad-skill.zip"
+SKILL_PREVIEW = "lino-cad-preview.html"
+# The installer copies only the skill directory. Keep its standalone engine
+# identical to the one that generates and checks plans in the workbench.
+SHARED = {
+    "LICENSE": "LICENSE",
+    "scripts/engine/geometry.py": "backend/geometry.py",
+    "scripts/engine/drawing_primitives.py": "backend/drawing_primitives.py",
+}
+SKILL_FILES = (
+    *SHARED, "SKILL.md", "agents/openai.yaml", "requirements.txt",
+    "assets/preview.html", "scripts/lino.py", "scripts/raster.py", "scripts/engine/__init__.py",
+)
+
+
+def sync_skill(write=False):
+    for target, source in SHARED.items():
+        original, copy = ROOT / source, SKILL / target
+        if write:
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(original, copy)
+        if not copy.is_file() or copy.read_text("utf-8") != original.read_text("utf-8"):
+            raise ValueError(f"{target} is stale. Run python scripts/package_source.py --sync-skill")
+
+
 LOCALES = ("zh", "zh-Hant", "en", "ja")
 AUTHOR_FILES = ("links.js", "wechat-official.png", "wechat.jpg", "wechat-backup.jpg", "wechat-pay.png", "alipay.jpg")
 CODE = (
+    *(f"skills/lino-cad/{path}" for path in SKILL_FILES),
+    "tests/test_skill.py", "web/SkillSection.tsx",
     *(f"i18n/README.{lang}.md" for lang in LOCALES if lang != "zh"),
     *(f".github/readme/{part}-{lang}.svg" for lang in LOCALES for part in ("open", "studio", "api", "plans")),
     *(f".github/readme/home-{lang}.png" for lang in LOCALES),
@@ -57,14 +86,15 @@ COMPILED = (
     *(f"dist/qrcodes/{file}" for file in AUTHOR_FILES),
     "dist/linoroute/linoroute-gateway.svg", "dist/linoroute/linoroute-membership.svg",
     "dist/index.html", "dist/logo.svg", "dist/house/a01.webp", "dist/assets/*.js", "dist/assets/*.css",
-    "dist/THIRD_PARTY_NOTICES.txt", "dist/downloads/" + SOURCE,
+    "dist/THIRD_PARTY_NOTICES.txt", "dist/downloads/" + SOURCE, "dist/downloads/" + SKILL_ZIP,
+    "dist/downloads/" + SKILL_PREVIEW,
 )
 
 
-def build(filename, patterns):
+def build(filename, patterns, *, base=ROOT, prefix="LinoCAD"):
     paths = []
     for pattern in patterns:
-        matched = sorted(ROOT.glob(pattern))
+        matched = sorted(base.glob(pattern))
         if not matched:
             raise FileNotFoundError(pattern)
         for file in matched:
@@ -80,7 +110,7 @@ def build(filename, patterns):
     dest.parent.mkdir(exist_ok=True)
     with ZipFile(dest, "w", compression=ZIP_DEFLATED, compresslevel=8) as archive:
         for file in paths:
-            archive.write(file, "LinoCAD/" + file.relative_to(ROOT).as_posix())
+            archive.write(file, f"{prefix}/" + file.relative_to(base).as_posix())
     with ZipFile(dest) as archive:
         if archive.testzip() is not None or len(set(archive.namelist())) != len(paths):
             raise ValueError("Release archive verification failed")
@@ -90,13 +120,25 @@ def build(filename, patterns):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--source", action="store_true", help="Build only the open source download")
+    cli.add_argument("--sync-skill", action="store_true", help="Update the bundled drawing engine and exit")
     args = cli.parse_args()
+    sync_skill(write=args.sync_skill)
+    if args.sync_skill:
+        raise SystemExit(0)
+    build(SKILL_ZIP, SKILL_FILES, base=SKILL, prefix=SKILL.name)
     build(SOURCE, CODE + EXAMPLES)
+    # Show the result of the installation page's sample prompt. This preview
+    # uses only the standard library, even in the minimal Docker build stage.
+    sys.path.insert(0, str(SKILL / "scripts"))
+    from lino import cad, preview_html
+    plan = cad.create_plan(12000, 9000, 3, 2, False)
+    (ROOT / "output" / SKILL_PREVIEW).write_text(preview_html(plan, cad.drawing(plan)), "utf-8")
     for folder in ("public", "dist"):
         root = ROOT / folder
         if root.is_dir():
             (root / "downloads").mkdir(exist_ok=True)
-            shutil.copyfile(ROOT / "output" / SOURCE, root / "downloads" / SOURCE)
+            for item in (SOURCE, SKILL_ZIP, SKILL_PREVIEW):
+                shutil.copyfile(ROOT / "output" / item, root / "downloads" / item)
     if not args.source:
         build("LinoCAD-v0.7.zip", CODE + EXAMPLES + COMPILED)
         build("LinoCAD-cases-v0.7.zip", EXAMPLES + ("docs/v3/CASES.md", "docs/v3/jiuyue.png",

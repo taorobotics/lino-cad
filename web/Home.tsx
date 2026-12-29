@@ -21,6 +21,7 @@ import {
 } from 'lucide-react'
 import House from './House'
 import LanguagePicker from './LanguagePicker'
+import SkillSection from './SkillSection'
 import { briefs, label, locale, localSvg, t } from './i18n'
 import { guide, serviceList } from './homeText'
 import { api, layoutName, Model, sample, Drawing, Layout } from './core'
@@ -36,13 +37,8 @@ type HomeProps = {
 }
 
 function Sponsors() {
-  const section = useRef<HTMLElement>(null)
-  useEffect(() => {
-    // A shared Pages URL can arrive before React has mounted this fragment.
-    if (location.hash === '#linoroute') section.current?.scrollIntoView({ behavior: 'instant' })
-  }, [])
   return (
-    <aside ref={section} id="linoroute" aria-labelledby="sponsor-title" className="wrap sponsors">
+    <aside id="linoroute" aria-labelledby="sponsor-title" className="wrap sponsors">
       <div className="sponsor-heading">
         <h2 id="sponsor-title">{t('赞助商','贊助商','Sponsors','スポンサー')}</h2>
         <p>{t('两项 LinoRoute 服务均由 Lino CAD 作者运营。免费绘图无需购买。','兩項服務皆由 Lino CAD 作者營運。免費繪圖不需購買。','The creator of Lino CAD runs both services. You can draw for free without a purchase.','いずれも Lino CAD の作者が運営しています。無料の作図に購入は不要です。')}</p>
@@ -101,6 +97,10 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
   const prompt = useRef<HTMLTextAreaElement>(null)
   const [flat, setFlat] = useState(false)
   const [menu, setMenu] = useState(false)
+  useEffect(() => {
+    // Direct links can arrive before React mounts the target section.
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+  }, [])
   const defaultBrief = t(...briefs[1])
   const [preset, pick] = useState<number>()
   const promptText = preset === undefined ? text : t(...briefs[preset])
@@ -115,6 +115,7 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
   const nav = [
     ['features', t('功能','功能','Features','機能')],
     ['examples', t('户型示例','格局範例','Examples','間取り例')],
+    ['skill', t('安装 Skill','安裝 Skill','Install Skill','Skill を導入')],
     ['help', t('使用指南','使用指南','Guide','ガイド')],
     ['linoroute', t('赞助商','贊助商','Sponsors','スポンサー')],
   ]
@@ -309,6 +310,7 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
           </div>
         </div>
       </section>
+      <SkillSection repository={repository} />
       <section className="wrap content faq" id="help">
         <h2>{t('使用指南','使用指南','Quick guide','使い方')}</h2>
         <div>

@@ -13,7 +13,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taorobotics/lino-cad/archive/refs/heads/main.zip">下載原始碼</a>
+  <a href="#skill"><strong>安裝 Skill</strong></a>
+  &ensp;·&ensp; <a href="https://github.com/taorobotics/lino-cad/archive/refs/heads/main.zip">下載原始碼</a>
   &ensp;·&ensp; <a href="../.github/readme/home-zh-Hant.png">繁體中文首頁截圖</a>
   &ensp;·&ensp; <a href="../docs/v3/CASES.md">三組 DXF 範例</a>
   &ensp;·&ensp; <a href="../LICENSE">MIT</a>
@@ -25,24 +26,49 @@
 
 ## 目錄
 
-1. [快速上手 · 移動一扇門](#start)
-2. [工作區操作示範](#demos)
+1. [在 Codex 用 Lino CAD Skill 畫格局圖](#skill)
+2. [快速上手 · 移動一扇門](#start)
+3. [工作區操作示範](#demos)
    1. [B 戶型 · 用 AI 旋轉沙發](#demo-ai)
    2. [C 戶型 · 用滑鼠拖曳床鋪](#demo-drag)
-3. [贊助商](#sponsor)
-4. [從圖片或 PDF 重建平面圖與 3D 模型](#trace)
-5. [調整重建圖面的家具](#furniture)
-6. [依參考尺寸建立參數化格局](#dimensions)
-7. [匯出格式與支援範圍](#export)
-8. [串接自己的 API](#api)
-9. [部署與本機執行](#deploy)
-   1. [Docker](#deploy-docker)
-   2. [Windows](#deploy-windows)
-   3. [macOS 與 Linux](#deploy-unix)
-   4. [建置靜態網站](#deploy-static)
-10. [測試與打包](#testing)
-11. [聯絡與追蹤](#contact)
-12. [打賞支持](#support)
+4. [贊助商](#sponsor)
+5. [從圖片或 PDF 重建平面圖與 3D 模型](#trace)
+6. [調整重建圖面的家具](#furniture)
+7. [依參考尺寸建立參數化格局](#dimensions)
+8. [匯出格式與支援範圍](#export)
+9. [串接自己的 API](#api)
+10. [部署與本機執行](#deploy)
+    1. [Docker](#deploy-docker)
+    2. [Windows](#deploy-windows)
+    3. [macOS 與 Linux](#deploy-unix)
+    4. [建置靜態網站](#deploy-static)
+11. [測試與打包](#testing)
+12. [聯絡與追蹤](#contact)
+13. [打賞支持](#support)
+
+<a name="skill"></a>
+
+## 在 Codex 用 Lino CAD Skill 畫格局圖
+
+使用 Python 3.10 或更新版本，在本機繪製單層矩形格局，無需另外設定模型 API 金鑰。
+
+**01　將安裝提示詞貼到 Codex**
+
+```text
+請用 $skill-installer 從 https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad 安裝 lino-cad，並在獨立的 Python 環境中安裝該 Skill 的 requirements.txt。若已安裝同名 Skill，請先告知我。
+```
+
+**02　在新對話中畫第一張格局圖**
+
+```text
+請用 $lino-cad 畫一套面寬 12 公尺、進深 9 公尺的三房一廳兩衛格局。
+```
+
+**查看圖面**　開啟離線 HTML 即可旋轉檢視格局。另有附原生尺寸標註的分層 DXF、SVG 和 PNG 平面圖，以及 Markdown 設計說明。
+
+**繼續改圖**　請 Skill 重新開啟先前產生的專案 JSON，即可移動門洞、調整門寬或修改房間名稱。若要從圖片或 PDF 擷取牆線，請使用[網頁工作區](#trace)。
+
+[官網說明](https://cad.quizwink.com/?lang=zh-Hant#skill)　·　[查看原始碼](https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad)　·　[下載 Skill ZIP](https://cad.quizwink.com/downloads/lino-cad-skill.zip)　·　[查看 3D 效果](https://cad.quizwink.com/downloads/lino-cad-preview.html)
 
 <a name="start"></a>
 
@@ -263,6 +289,8 @@ python -m http.server 8080 --bind 127.0.0.1 --directory dist-pages
 <a name="testing"></a>
 
 ## 測試與打包
+
+修改 `backend/geometry.py`、`backend/drawing_primitives.py` 或授權條款後，執行 `python scripts/package_source.py --sync-skill` 同步 Skill。建置時會檢查副本並產生獨立的 Skill ZIP 和範例格局的 3D 預覽。
 
 在已啟動本機服務的 Windows 開發機上使用 uv 與 Chrome。測試採用本機幾何運算或模擬的供應商回應。執行 `browser_trace.py` 前，請將有權使用的九樾廣場售房說明書放在專案根目錄並命名為 `jiuyue.pdf`，或修改下方路徑。
 

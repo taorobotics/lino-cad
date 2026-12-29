@@ -21,6 +21,10 @@
 .home-header .home-menu {
   display: none;
 }
+.home nav a[href="#skill"] {
+  color: var(--teal);
+  font-weight: 600;
+}
 .home-input {
   box-shadow: 0 2px 4px #19453e08, 0 16px 34px -9px #0b49451a;
 }
@@ -106,6 +110,85 @@
 .footer-links svg {
   width: 15px;
 }
+.home .skill {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  gap: 60px;
+  align-items: center;
+  padding-bottom: 0;
+}
+.skill-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 21px;
+  font-size: 14px;
+}
+@media (max-width: 500px), (min-width: 721px) and (max-width: 1160px) {
+  .skill-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 10px;
+  }
+  .skill-links a { justify-content: center; min-height: 40px; }
+  .skill-links a[download] { grid-column: 1 / -1; }
+}
+.skill-prompts {
+  margin: 0;
+  padding: 0 clamp(18px, 2.2vw, 34px);
+  border-radius: 16px;
+  background: #113e49;
+  color: white;
+  list-style: none;
+  counter-reset: step;
+}
+.skill-prompts li {
+  padding: 18px 0 24px;
+  counter-increment: step;
+}
+.skill-prompts li + li {
+  border-top: 1px solid #ffffff30;
+}
+.skill-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+.home .skill-step h3 {
+  font-size: 16px;
+}
+.skill-step h3::before {
+  content: counter(step, decimal-leading-zero);
+  font: 500 15px var(--num);
+  margin-right: 10px;
+  color: #88e2cd;
+}
+.skill-step button {
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: #ffffff14;
+  color: #bcf6e8;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.skill-step button:hover:not(:disabled) {
+  background: #ffffff24;
+  color: white;
+}
+.skill-step button svg {
+  width: 15px;
+}
+.skill-prompts p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #d4e7e9;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
 @media (max-width: 1200px) {
   .home-header .files span { display: none; }
   .home nav { margin: 0; gap: 16px; }
@@ -114,6 +197,7 @@
   .home .pin-label { gap: 7px; padding: 9px 10px; }
 }
 @media (max-width: 950px) {
+  .home .skill { gap: 28px; }
   .home-header .home-menu { display: flex; justify-content: center; width: 32px; height: 36px; }
   .home #site-nav { display: none; }
   .home #site-nav[data-open=true] {
@@ -138,6 +222,7 @@
   .home .footer-links { gap: 15px; }
 }
 @media (max-width: 720px) {
+  .home .skill { grid-template-columns: 1fr; font-size: 14px; }
   .home-header .group { gap: 10px; }
   .home .view-tabs { left: 6%; top: 2%; }
   .home .pin-label { top: 2%; left: auto; right: 6%; }

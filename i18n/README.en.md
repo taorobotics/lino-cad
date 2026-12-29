@@ -13,7 +13,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taorobotics/lino-cad/archive/refs/heads/main.zip">Download source</a>
+  <a href="#skill"><strong>Install Skill</strong></a>
+  &ensp;·&ensp; <a href="https://github.com/taorobotics/lino-cad/archive/refs/heads/main.zip">Download source</a>
   &ensp;·&ensp; <a href="../.github/readme/home-en.png">English homepage screenshot</a>
   &ensp;·&ensp; <a href="../docs/v3/CASES.md">Three DXF examples</a>
   &ensp;·&ensp; <a href="../LICENSE">MIT</a>
@@ -25,24 +26,49 @@
 
 ## Contents
 
-1. [Quick start · Move your first door](#start)
-2. [Studio demos](#demos)
+1. [Draw a floor plan in Codex with the Lino CAD Skill](#skill)
+2. [Quick start · Move your first door](#start)
+3. [Studio demos](#demos)
    1. [Plan B · Rotate a sofa with AI](#demo-ai)
    2. [Plan C · Drag a bed with the mouse](#demo-drag)
-3. [Sponsor](#sponsor)
-4. [Trace an image or PDF in 3D](#trace)
-5. [Arrange furniture in a traced plan](#furniture)
-6. [Generate a new plan from dimensions](#dimensions)
-7. [Export and scope](#export)
-8. [Connect your own API](#api)
-9. [Deployment and local setup](#deploy)
-   1. [Docker](#deploy-docker)
-   2. [Windows](#deploy-windows)
-   3. [macOS and Linux](#deploy-unix)
-   4. [Static hosting](#deploy-static)
-10. [Tests and packaging](#testing)
-11. [Connect on WeChat](#contact)
-12. [Support the project](#support)
+4. [Sponsor](#sponsor)
+5. [Trace an image or PDF in 3D](#trace)
+6. [Arrange furniture in a traced plan](#furniture)
+7. [Generate a new plan from dimensions](#dimensions)
+8. [Export and scope](#export)
+9. [Connect your own API](#api)
+10. [Deployment and local setup](#deploy)
+    1. [Docker](#deploy-docker)
+    2. [Windows](#deploy-windows)
+    3. [macOS and Linux](#deploy-unix)
+    4. [Static hosting](#deploy-static)
+11. [Tests and packaging](#testing)
+12. [Connect on WeChat](#contact)
+13. [Support the project](#support)
+
+<a name="skill"></a>
+
+## Draw a floor plan in Codex with the Lino CAD Skill
+
+Use Python 3.10 or later to draw single-story rectangular layouts locally. No separate model API key is needed.
+
+**01　Send the installation prompt to Codex**
+
+```text
+Please use $skill-installer to install lino-cad from https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad and install its requirements.txt in an isolated Python environment. If a Skill with the same name is already installed, tell me before proceeding.
+```
+
+**02　Start a new chat and draw your first plan**
+
+```text
+Use $lino-cad to draw a floor plan 12 m wide and 9 m deep with three bedrooms, one living room and two bathrooms.
+```
+
+**Review the plan.** Open the offline HTML preview to rotate the model. You also get a layered DXF with native dimensions, SVG and PNG floor plans, and design notes in Markdown.
+
+**Revise the plan.** Ask the Skill to reopen the project JSON it generated to move a doorway, change its width or rename a room. To trace walls from an image or PDF, use the [web studio](#trace).
+
+[Website guide](https://cad.quizwink.com/?lang=en#skill)　·　[View source](https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad)　·　[Download Skill ZIP](https://cad.quizwink.com/downloads/lino-cad-skill.zip)　·　[View 3D result](https://cad.quizwink.com/downloads/lino-cad-preview.html)
 
 <a name="start"></a>
 
@@ -267,6 +293,8 @@ python -m http.server 8080 --bind 127.0.0.1 --directory dist-pages
 <a name="testing"></a>
 
 ## Tests and packaging
+
+After editing `backend/geometry.py`, `backend/drawing_primitives.py` or the license, run `python scripts/package_source.py --sync-skill`. The build checks that the Skill copies match and generates the standalone Skill ZIP and a 3D preview of the sample floor plan.
 
 Start the local server on Windows and use uv and Chrome. Tests use local geometry or simulated provider responses. For the trace test, supply an authorized copy of the Jiuyue brochure as `jiuyue.pdf` at the project root or change the path below.
 

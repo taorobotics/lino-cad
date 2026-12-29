@@ -13,7 +13,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taorobotics/lino-cad/archive/refs/heads/main.zip">下载源码</a>
+  <a href="#skill"><strong>安装 Skill</strong></a>
+  &ensp;·&ensp; <a href="https://github.com/taorobotics/lino-cad/archive/refs/heads/main.zip">下载源码</a>
   &ensp;·&ensp; <a href=".github/readme/home-zh.png">简体中文首页截图</a>
   &ensp;·&ensp; <a href="docs/v3/CASES.md">三组 DXF 实例</a>
   &ensp;·&ensp; <a href="LICENSE">MIT</a>
@@ -25,24 +26,49 @@
 
 ## 目录
 
-1. [快速上手 · 移动一扇门](#start)
-2. [工作台演示](#demos)
+1. [在 Codex 里用 Lino CAD Skill 画户型图](#skill)
+2. [快速上手 · 移动一扇门](#start)
+3. [工作台演示](#demos)
    1. [B 户型 · 用 AI 旋转沙发](#demo-ai)
    2. [C 户型 · 用鼠标拖动床](#demo-drag)
-3. [赞助商](#sponsor)
-4. [从图片或 PDF 进入三维工作台](#trace)
-5. [调整还原户型的家具](#furniture)
-6. [用参考尺寸新建参数户型](#dimensions)
-7. [导出格式和支持范围](#export)
-8. [接入自己的 API](#api)
-9. [部署与本机启动](#deploy)
-   1. [Docker](#deploy-docker)
-   2. [Windows](#deploy-windows)
-   3. [macOS 与 Linux](#deploy-unix)
-   4. [构建静态网站](#deploy-static)
-10. [测试和打包](#testing)
-11. [联系与关注](#contact)
-12. [打赏支持](#support)
+4. [赞助商](#sponsor)
+5. [从图片或 PDF 进入三维工作台](#trace)
+6. [调整还原户型的家具](#furniture)
+7. [用参考尺寸新建参数户型](#dimensions)
+8. [导出格式和支持范围](#export)
+9. [接入自己的 API](#api)
+10. [部署与本机启动](#deploy)
+    1. [Docker](#deploy-docker)
+    2. [Windows](#deploy-windows)
+    3. [macOS 与 Linux](#deploy-unix)
+    4. [构建静态网站](#deploy-static)
+11. [测试和打包](#testing)
+12. [联系与关注](#contact)
+13. [打赏支持](#support)
+
+<a name="skill"></a>
+
+## 在 Codex 里用 Lino CAD Skill 画户型图
+
+用 Python 3.10 或更高版本在本机绘制单层矩形户型，无需另配模型 API 密钥。
+
+**01　把安装提示词发给 Codex**
+
+```text
+请用 $skill-installer 从 https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad 安装 lino-cad，并在独立的 Python 环境中安装该 Skill 的 requirements.txt。若已安装同名 Skill，请先告知我。
+```
+
+**02　在新对话里画第一套户型**
+
+```text
+请用 $lino-cad 画一套开间 12 米、进深 9 米的三室一厅两卫户型。
+```
+
+**查看图纸**　打开离线 HTML 即可旋转查看户型。还可获得带原生尺寸标注的分层 DXF、SVG 和 PNG 平面图，以及 Markdown 设计说明。
+
+**继续改图**　让 Skill 重新打开它生成的工程 JSON，即可移动门洞、调整门宽或修改房间名。若要从图片或 PDF 提取墙线，请使用[网页工作台](#trace)。
+
+[官网说明](https://cad.quizwink.com/?lang=zh#skill)　·　[查看源码](https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad)　·　[下载 Skill ZIP](https://cad.quizwink.com/downloads/lino-cad-skill.zip)　·　[查看 3D 效果](https://cad.quizwink.com/downloads/lino-cad-preview.html)
 
 <a name="start"></a>
 
@@ -261,6 +287,8 @@ python -m http.server 8080 --bind 127.0.0.1 --directory dist-pages
 <a name="testing"></a>
 
 ## 测试和打包
+
+修改 `backend/geometry.py`、`backend/drawing_primitives.py` 或许可证后，运行 `python scripts/package_source.py --sync-skill` 同步 Skill。构建会校验副本并生成独立的 Skill ZIP 和示例户型的三维预览。
 
 在已启动服务的 Windows 开发机上运行以下命令。测试使用本地绘图或模拟上游响应，不需要付费模型。示例使用 uv 和 Chrome。运行 `browser_trace.py` 前，把已获授权的九樾广场售房说明书放在项目根目录并命名为 `jiuyue.pdf`，或替换命令中的路径。
 

@@ -48,6 +48,19 @@ def sponsors(page, code):
         fits(page, selector)
 
 
+def skill(page):
+    url = "https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad"
+    expect(page.locator('.home-header a[href="#skill"]')).to_have_count(1)
+    expect(page.locator("#skill .skill-prompts p").first).to_contain_text(url)
+    expect(page.locator("#skill .skill-prompts p").last).to_contain_text("$lino-cad")
+    expect(page.locator("#skill a[download]")).to_have_count(1)
+    links = page.locator("#skill a").evaluate_all("nodes => nodes.map(a => a.href)")
+    assert url in links
+    for name in ("lino-cad-skill.zip", "lino-cad-preview.html"):
+        assert any(link.endswith("/downloads/" + name) for link in links)
+    fits(page, "#skill a, #skill button")
+
+
 def preview(page, flat):
     tabs = page.locator(".view-tabs button")
     expect(tabs).to_have_text(["3D", "2D"])
@@ -99,6 +112,7 @@ def exercise(browser, url, mobile):
         expect(prompt).to_have_value(draft)
         fits(page, ".home-header .language, .home-input .send, .home-input .ref-open")
         sponsors(page, code)
+        skill(page)
 
     # Revisit the bare URL so a query parameter cannot mask a broken preference.
     page.goto(url)

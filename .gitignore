@@ -16,6 +16,7 @@ __pycache__/
 
 
 /public/downloads/*.zip
+/public/downloads/lino-cad-preview.html
 /output/*
 !/output/v3/
 /docs/*

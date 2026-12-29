@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lino CAD"
+  short_description: "在本地绘制与修改户型，导出带标注的 CAD 图纸、工程文件和三维预览"
+  default_prompt: "请用 $lino-cad 画一套开间 12 米、进深 9 米的三室一厅两卫户型。"

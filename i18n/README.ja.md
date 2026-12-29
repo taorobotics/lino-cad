@@ -13,7 +13,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/taorobotics/lino-cad/archive/refs/heads/main.zip">ソースを入手</a>
+  <a href="#skill"><strong>Skill を導入</strong></a>
+  &ensp;·&ensp; <a href="https://github.com/taorobotics/lino-cad/archive/refs/heads/main.zip">ソースを入手</a>
   &ensp;·&ensp; <a href="../.github/readme/home-ja.png">日本語版のホーム画面</a>
   &ensp;·&ensp; <a href="../docs/v3/CASES.md">DXF の作例 3 件</a>
   &ensp;·&ensp; <a href="../LICENSE">MIT</a>
@@ -25,24 +26,49 @@
 
 ## 目次
 
-1. [はじめに · 書斎のドアを動かす](#start)
-2. [作業画面の操作例](#demos)
+1. [Codex で Lino CAD Skill を使って間取りを描く](#skill)
+2. [はじめに · 書斎のドアを動かす](#start)
+3. [作業画面の操作例](#demos)
    1. [B タイプ · AI でソファを回転する](#demo-ai)
    2. [C タイプ · マウスでベッドを移動する](#demo-drag)
-3. [スポンサー](#sponsor)
-4. [画像や PDF をトレースして 3D で開く](#trace)
-5. [トレースした間取りで家具を動かす](#furniture)
-6. [寸法を使って別の間取りを作る](#dimensions)
-7. [書き出しと対応範囲](#export)
-8. [自分の API を接続する](#api)
-9. [導入とローカル起動](#deploy)
-   1. [Docker](#deploy-docker)
-   2. [Windows](#deploy-windows)
-   3. [macOS と Linux](#deploy-unix)
-   4. [静的サイトのビルド](#deploy-static)
-10. [テストと配布用ファイルの作成](#testing)
-11. [WeChat でつながる](#contact)
-12. [開発を応援する](#support)
+4. [スポンサー](#sponsor)
+5. [画像や PDF をトレースして 3D で開く](#trace)
+6. [トレースした間取りで家具を動かす](#furniture)
+7. [寸法を使って別の間取りを作る](#dimensions)
+8. [書き出しと対応範囲](#export)
+9. [自分の API を接続する](#api)
+10. [導入とローカル起動](#deploy)
+    1. [Docker](#deploy-docker)
+    2. [Windows](#deploy-windows)
+    3. [macOS と Linux](#deploy-unix)
+    4. [静的サイトのビルド](#deploy-static)
+11. [テストと配布用ファイルの作成](#testing)
+12. [WeChat でつながる](#contact)
+13. [開発を応援する](#support)
+
+<a name="skill"></a>
+
+## Codex で Lino CAD Skill を使って間取りを描く
+
+Python 3.10 以降で、外形が長方形の平屋の間取りをローカルで作図できます。作図用に別途モデルの API キーを設定する必要はありません。
+
+**01　Codex にインストールを依頼する**
+
+```text
+まず $skill-installer を使って https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad から lino-cad をインストールし、独立した Python 環境でこの Skill の requirements.txt に記載された依存パッケージをインストールしてください。同名の Skill がある場合は、作業前に知らせてください。
+```
+
+**02　新しいチャットで間取りを描く**
+
+```text
+$lino-cad を使って、間口 12 m、奥行き 9 m で、寝室 3 室、リビング 1 室、浴室 2 室の間取りを描いてください。
+```
+
+**図面を確認する**　オフラインで開ける HTML プレビューでは、模型を回転して確認できます。レイヤー別の DXF（寸法オブジェクト付き）、SVG と PNG の平面図、Markdown の設計メモも出力されます。
+
+**図面を修正する**　この Skill が生成したプロジェクトの JSON を再度読み込むと、ドアの位置や幅、部屋名を変更できます。画像や PDF から壁線をトレースするには、[Web 版の作業画面](#trace)をお使いください。
+
+[公式サイトの使い方](https://cad.quizwink.com/?lang=ja#skill)　·　[ソースを見る](https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad)　·　[Skill の ZIP を入手](https://cad.quizwink.com/downloads/lino-cad-skill.zip)　·　[3D で見る](https://cad.quizwink.com/downloads/lino-cad-preview.html)
 
 <a name="start"></a>
 
@@ -263,6 +289,8 @@ python -m http.server 8080 --bind 127.0.0.1 --directory dist-pages
 <a name="testing"></a>
 
 ## テストと配布用ファイルの作成
+
+`backend/geometry.py`、`backend/drawing_primitives.py` またはライセンスを変更したら、`python scripts/package_source.py --sync-skill` で Skill に反映してください。ビルド時にファイルの一致を確認し、Skill 単体の ZIP とサンプル間取りの 3D プレビューを作成します。
 
 Windows でローカルサーバーを起動し、uv と Chrome を用意します。テストにはローカルの作図処理と模擬応答を使います。`browser_trace.py` には利用許可のある九樾広場の資料が必要です。プロジェクトのルートに `jiuyue.pdf` として置くか、下のパスを変更してください。
 

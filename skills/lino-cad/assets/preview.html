@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>户型三维预览 · Lino CAD</title>
+<style>
+  * { box-sizing:border-box }
+  body {
+    margin:0; height:100vh; height:100dvh; display:flex; flex-direction:column;
+    color:#123d46; font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif;
+    background:radial-gradient(ellipse at 50% 42%,#fff 5%,#eef6f4 90%);
+    user-select:none;
+  }
+  header,section,nav { display:flex; align-items:center }
+  header { padding:22px 4%; gap:10px; flex-wrap:wrap }
+  strong { font-size:19px; letter-spacing:-.5px }
+  #info { margin-left:auto; color:#496970; font-variant-numeric:tabular-nums }
+  main { flex:1; min-height:0; position:relative }
+  canvas { position:absolute; width:100%; height:100%; display:block; touch-action:none; cursor:grab }
+  canvas:active { cursor:grabbing }
+  footer { padding:12px 0 22px; text-align:center; color:#557278; font-size:12px }
+  nav { margin:0 auto 11px; width:fit-content; padding:5px; gap:2px; border:1px solid #d6e6e3;
+    border-radius:16px; background:white; box-shadow:0 6px 22px #164d5110 }
+  button { background:none; border:0; border-radius:10px; font:500 14px system-ui; color:#153f47;
+    height:40px; min-width:40px; cursor:pointer; padding:0 10px; touch-action:manipulation }
+  button:hover { background:#eff6f6 }
+  button[aria-pressed=true] { background:#dff3ef; color:#006b60 }
+  button:disabled { color:#94acae; cursor:default }
+  button:focus-visible,canvas:focus-visible { outline:2px solid #008478; outline-offset:-2px }
+  #plus,#minus { font:22px system-ui }
+  output { min-width:42px; font-size:13px; font-variant-numeric:tabular-nums }
+  section { margin:0 3px; padding:0 2px; border-inline:1px solid #e6eeed }
+  @media (max-width:530px) {
+    header { padding:18px 5% 0; gap:8px }
+    #info { width:100% }
+    footer { font-size:11px; padding-bottom:16px }
+  }
+  @media (max-height:520px) {
+    header { padding:6px 3%; font-size:12px }
+    footer { padding:0 0 5px }
+    nav { margin-bottom:0; padding:3px }
+    footer span { display:none }
+  }
+</style>
+<header>
+  <svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="8" fill="#103d46"/>
+    <path d="M6 6l6-3 5 3-6 3v10l15 8-5 2L6 21Z" fill="#fff"/>
+    <path d="M11 9l6-3v10l-6 3Z" fill="#41bfad"/>
+    <path d="M11 19l6-3 9 5-5 3Z" fill="#acf3e5"/>
+    <path d="M21 24l5-3v6l-5 2Z" fill="#44c3b1"/>
+  </svg>
+  <strong>Lino CAD</strong>户型三维预览
+  <span id="info"></span>
+</header>
+<main>
+  <canvas tabindex="0" aria-label="户型轴测图。拖动或用方向键旋转，加减键缩放，放大后按住 Shift 拖动平移，按 Home 复位。"></canvas>
+</main>
+<footer>
+  <nav aria-label="视图控制">
+    <button id="labels" aria-pressed="true">房间名</button>
+    <section>
+      <button id="minus" aria-label="缩小">−</button>
+      <output id="scale" aria-label="缩放比例">100%</output>
+      <button id="plus" aria-label="放大">+</button>
+    </section>
+    <button id="reset">复位</button>
+  </nav>
+  <span id="hint">拖动旋转 · 滚轮或双指缩放</span><span>　｜　墙高和家具仅作示意</span>
+</footer>
+<script id="data" type="application/json">__LINO_DATA__</script>
+<script>
+'use strict'
+const byId = id => document.getElementById(id)
+const {plan, drawing} = JSON.parse(byId('data').textContent)
+const {width:W, depth:D, rooms, doors} = plan
+const {walls, windows, furniture} = drawing.scene
+byId('info').textContent = [W/1000 + ' × ' + D/1000 + ' m', plan.bedrooms + ' 室 1 厅 ' +
+  plan.bathrooms + ' 卫' + (plan.study ? ' · 书房' : '')].join('　/　')
+
+// All lengths are mm. CAD sheet coordinates are X and Z, height is Y.
+// The cutaway heights and furniture footprints follow the Lino CAD workspace.
+const boxes = [], chalk = '#fffefa', oak = '#dabd9c', slate = '#435d66', sage = '#85afa4',
+      mist = '#c7dcdb', linen = '#e6dacf'
+function box(x,z,y,w,d,h,color=chalk) {
+  boxes.push({x,z,y,X:x+w,Z:z+d,Y:y+h,color})
+}
+function height({x,z,w,d}) {
+  if (d === 200 && z === 0) return 1560
+  if (d === 200 && z+d === D) return 690
+  return w === 200 && (x === 0 || x+w === W) ? 1010 : 1230
+}
+for (const r of walls) box(r.x,r.z,0,r.w,r.d,height(r))
+for (const r of windows) {
+  const {x,z,w,d} = r, vertical = d > w, span = Math.max(w,d), h = height(r)
+  box(x,z,0,w,d,368)
+  const frame = (u,y,len,size) => vertical
+    ? box(x+75,z+u,y,50,len,size,slate) : box(x+u,z+75,y,len,50,size,slate)
+  for (const y of [368,h-36]) frame(0,y,span,36)
+  for (const u of [0,span/3-19,2*span/3-19,span-38]) frame(u,404,38,h-440)
+}
+for (const door of doors) {
+  const wall = walls.find(r => r.door === door.id)
+  const south = rooms.find(r => r.id === door.roomId).band === 'south'
+  const x = door.x - door.width/2, z = south ? wall.z+wall.d : wall.z-door.width
+  box(x,z,0,38,door.width,height(wall)-18,oak)
+  for (const offset of [0,door.width-28]) box(x+offset,wall.z,0,28,wall.d,height(wall),'#ad8f73')
+}
+
+for (const item of furniture) {
+  const {x,z,scale:s,table:t} = item
+  const part = (u,v,y,w,d,h,color) => box(x+s*u,z+s*v,s*y,s*w,s*d,s*h,color)
+  switch (item.kind) {
+    case 'bedroom':
+      part(0,30,0,2060,1640,290,oak)
+      part(30,45,290,126,1610,620,linen)
+      part(156,42,290,1890,1616,210)
+      for (const v of [120,915]) part(226,v,500,402,668,146)
+      part(710,30,500,1350,1640,108,linen)
+      part(1615,30,608,315,1640,35,item.room === 'R02' ? sage : mist)
+      for (const v of [0,565,1130]) part(2320,v,0,530,559,1110,oak)
+      break
+    case 'study':
+      part(0,0,0,406,1700,1080,oak)
+      part(770,0,0,1860,750,760,linen)
+      part(1400,151,760,575,44,435,slate)
+      part(1390,866,0,565,536,500,sage)
+      part(1390,1320,500,565,82,400,mist)
+      break
+    case 'kitchen':
+      part(0,0,0,1440,488,884)
+      part(92,40,884,745,403,20,mist)
+      part(940,488,0,500,1100,884)
+      part(988,574,884,405,930,20,slate)
+      part(0,974,0,574,614,1188,mist)
+      break
+    case 'bathroom':
+      part(0,0,0,1440,708,105,mist)
+      part(0,675,105,805,33,900,'#add3d3')
+      part(0,820,0,440,770,790)
+      part(55,895,790,330,640,65,mist)
+      part(1260,960,0,180,475,750)
+      part(782,957,0,476,476,455)
+      break
+    case 'living':
+      part(0,275,0,310,1500,398,oak)
+      part(105,500,398,80,1050,626,slate)
+      part(830,125,0,1340,1800,20,linen)
+      part(1140,485,20,595,1090,330,oak)
+      part(2170,0,0,825,2050,310,sage)
+      for (const v of [145,735,1325]) part(2215,v,310,570,570,150,mist)
+      for (const v of [0,1905]) part(2170,v,310,825,145,290,sage)
+      part(2840,145,310,115,1750,450,sage)
+      for (const u of [744,2296]) part(t+u,678,0,80,694,706,oak)
+      part(t+600,575,706,1920,900,64,oak)
+      for (const u of [865,1715]) for (const v of [70,1535]) part(t+u,v,0,510,440,530,sage)
+      for (const u of [100,2580]) part(t+u,760,0,445,530,530,sage)
+  }
+}
+
+// Axis-aligned boxes can be drawn back to front by their separating planes.
+// This order only changes when the view crosses a coordinate axis.
+const orders = new Map()
+function order(right,front) {
+  const key = Number(right) + 2*Number(front)
+  if (orders.has(key)) return orders.get(key)
+  const behind = (a,b) => a.Y <= b.y ||
+    (right ? a.X <= b.x : b.X <= a.x) || (front ? a.Z <= b.z : b.Z <= a.z)
+  const result = [], visited = new Set()
+  function visit(a) {
+    if (visited.has(a)) return
+    visited.add(a)
+    for (const b of boxes) if (!behind(a,b) && behind(b,a)) visit(b)
+    result.push(a)
+  }
+  boxes.forEach(visit)
+  orders.set(key,result)
+  return result
+}
+
+const canvas = document.querySelector('canvas'), ctx = canvas.getContext('2d')
+const clamp = (n,a,b) => Math.max(a,Math.min(b,n))
+let yaw, pitch, zoom, panX, panY, showNames = true, queued = false
+const hint = byId('hint').textContent
+function update() {
+  pitch = clamp(pitch,0.35,Math.PI/2)
+  zoom = clamp(zoom,0.5,3)
+  if (!queued) requestAnimationFrame(draw)
+  queued = true
+}
+function reset() {
+  yaw = -0.42; pitch = 0.96; zoom = 1; panX = panY = 0
+  update()
+}
+function draw() {
+  queued = false
+  const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio,2)
+  if (!w || !h) return
+  const pw = Math.round(w*dpr), ph = Math.round(h*dpr)
+  if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph }
+  ctx.setTransform(dpr,0,0,dpr,0,0)
+  ctx.clearRect(0,0,w,h)
+  const a = Math.cos(yaw), b = Math.sin(yaw), c = Math.cos(pitch), s = Math.sin(pitch)
+  const span = (W+100)*Math.abs(a) + (D+100)*Math.abs(b)
+  const rise = ((W+100)*Math.abs(b) + (D+100)*Math.abs(a))*s + 1820*c
+  const k = zoom*Math.min(w*(w<650 ? 0.91 : 0.84)/span, h*0.9/rise)
+  const limitX = Math.max(0,(span*k-w*0.86)/2), limitY = Math.max(0,(rise*k-h*0.86)/2)
+  panX = zoom > 1 ? clamp(panX,-limitX,limitX) : 0
+  panY = zoom > 1 ? clamp(panY,-limitY,limitY) : 0
+  byId('scale').textContent = Math.round(zoom*100) + '%'
+  byId('minus').disabled = zoom <= 0.5
+  byId('plus').disabled = zoom >= 3
+  byId('hint').textContent = zoom > 1 ? '按住 Shift 拖动或双指平移' : hint
+  const project = (x,z,y) => [
+    w/2 + panX + k*(a*(x-W/2) - b*(z-D/2)),
+    h/2 + panY + k*(s*(b*(x-W/2) + a*(z-D/2)) - c*(y-650))
+  ]
+  const quad = (p,q,r,t,color) => {
+    ctx.beginPath()
+    ctx.moveTo(...p); ctx.lineTo(...q); ctx.lineTo(...r); ctx.lineTo(...t)
+    ctx.closePath()
+    ctx.fillStyle = color
+    ctx.fill()
+  }
+  function solid({x,z,y,X,Z,Y,color}) {
+    if (b < 0) [x,X] = [X,x]
+    if (a < 0) [z,Z] = [Z,z]
+    const u = project(x,z,Y), v = project(X,z,Y), p = project(X,Z,Y), q = project(x,Z,Y)
+    const l = project(x,Z,y), r = project(X,z,y), m = project(X,Z,y)
+    function side(i,j,t,shade) {
+      quad(i,p,m,j,color)
+      // Shade towards the foot of each wall for contact with the slab.
+      const grad = ctx.createLinearGradient(0,Math.min(i[1],p[1]),0,Math.max(j[1],m[1])+0.1)
+      grad.addColorStop(0,'rgba(24,57,65,'+t+')')
+      grad.addColorStop(1,'rgba(24,57,65,'+shade+')')
+      ctx.fillStyle = grad
+      ctx.fill()
+    }
+    side(v,r,0.23,0.42)
+    side(q,l,0.09,0.28)
+    quad(u,v,p,q,color)
+    ctx.strokeStyle = '#294e541f'; ctx.lineWidth = 0.55; ctx.stroke()
+  }
+  function floor(x,z,X,Z,y,fill) {
+    quad(project(x,z,y),project(X,z,y),project(X,Z,y),project(x,Z,y),fill)
+  }
+  ctx.save()
+  ctx.shadowColor = '#153e4652'
+  ctx.shadowBlur = dpr*clamp(490*k,8,38)
+  ctx.shadowOffsetY = dpr*clamp(240*k,4,24)
+  floor(0,0,W,D,-260,'#a6b7b5')
+  ctx.restore()
+  solid({x:-45,z:-45,y:-260,X:W+45,Z:D+45,Y:-180,color:'#7c9ca0'})
+  solid({x:-45,z:-45,y:-180,X:W+45,Z:D+45,Y:0,color:chalk})
+  floor(0,0,W,D,0,'#f6f0e7')
+  for (let z=200; z<D; z+=320) floor(0,z,W,z+7,0,'#decec0')
+  for (const r of rooms) {
+    if (r.kind === 'kitchen' || r.kind === 'bathroom')
+      floor(r.x-r.w/2,r.y-r.h/2,r.x+r.w/2,r.y+r.h/2,0,'#dceae9')
+  }
+  for (const {x,z,X,Z,Y,y} of boxes) if (y === 0) {
+    const over = Math.min(Y*0.13,180)
+    floor(x-over/4,z-over/4,X+over,Z+over,0,'#2d444e19')
+  }
+  for (const part of order(b>=0,a>=0)) solid(part)
+  if (!showNames) return
+  // Keep labels legible on a small screen, even when looking across rooms.
+  const font = clamp(k*245,11,14)
+  ctx.font = '600 '+font+'px system-ui,"Microsoft YaHei",sans-serif'
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+  const used = []
+  for (const r of rooms) {
+    const [x,y] = project(r.x,r.y,380)
+    const width = ctx.measureText(r.name).width+14, height = font+10
+    const dy = [0,-1,1,-2,2].map(i=>i*(height+3)).find(offset =>
+      used.every(t => Math.abs(x-t.x)>(width+t.width)/2+2 || Math.abs(y+offset-t.y)>height+2))
+    if (dy == null) continue
+    used.push({x,y:y+dy,width})
+    ctx.beginPath()
+    if (ctx.roundRect) ctx.roundRect(x-width/2,y+dy-height/2,width,height,6)
+    else ctx.rect(x-width/2,y+dy-height/2,width,height)
+    ctx.fillStyle = '#ffffffed'; ctx.fill()
+    ctx.strokeStyle = '#184a5150'; ctx.lineWidth = 0.8; ctx.stroke()
+    ctx.fillStyle = '#153f47'; ctx.fillText(r.name,x,y+dy)
+  }
+}
+
+const pointers = new Map()
+function zoomAt(factor,x,y) {
+  const target = clamp(zoom*factor,0.5,3), rect = canvas.getBoundingClientRect()
+  panX += (target/zoom-1)*(panX+rect.left+rect.width/2-x)
+  panY += (target/zoom-1)*(panY+rect.top+rect.height/2-y)
+  zoom = target
+}
+function gesture() {
+  const [p,q] = pointers.values()
+  return {distance:Math.hypot(p.clientX-q.clientX,p.clientY-q.clientY),
+    x:(p.clientX+q.clientX)/2,y:(p.clientY+q.clientY)/2}
+}
+canvas.onpointerdown = e => {
+  if (e.button !== 0) return
+  canvas.setPointerCapture(e.pointerId)
+  pointers.set(e.pointerId,e)
+}
+canvas.onpointermove = e => {
+  const prev = pointers.get(e.pointerId)
+  if (!prev) return
+  const pinch = pointers.size === 2 ? gesture() : null
+  pointers.set(e.pointerId,e)
+  if (pinch && pinch.distance > 1) {
+    const next = gesture()
+    zoomAt(next.distance/pinch.distance,pinch.x,pinch.y)
+    panX += next.x-pinch.x
+    panY += next.y-pinch.y
+  } else if (e.shiftKey) {
+    panX += e.clientX-prev.clientX
+    panY += e.clientY-prev.clientY
+  } else if (pointers.size === 1) {
+    yaw -= (e.clientX-prev.clientX)*0.008
+    pitch -= (e.clientY-prev.clientY)*0.006
+  }
+  update()
+}
+canvas.onlostpointercapture = e => pointers.delete(e.pointerId)
+canvas.addEventListener('wheel', e => {
+  if (e.ctrlKey || e.metaKey) return
+  e.preventDefault()
+  zoomAt(Math.exp(-e.deltaY*(e.deltaMode ? 0.04 : 0.0015)),e.clientX,e.clientY)
+  update()
+},{passive:false})
+canvas.onkeydown = e => {
+  switch(e.key) {
+    case 'ArrowLeft': yaw += 0.14; break
+    case 'ArrowRight': yaw -= 0.14; break
+    case 'ArrowUp': pitch += 0.09; break
+    case 'ArrowDown': pitch -= 0.09; break
+    case '+': case '=': zoom *= 1.2; break
+    case '-': zoom /= 1.2; break
+    case 'Home': reset(); break
+    default: return
+  }
+  e.preventDefault()
+  update()
+}
+byId('minus').onclick = () => { zoom /= 1.2; update() }
+byId('plus').onclick = () => { zoom *= 1.2; update() }
+byId('reset').onclick = reset
+byId('labels').onclick = () => {
+  showNames = !showNames
+  byId('labels').setAttribute('aria-pressed',String(showNames))
+  update()
+}
+new ResizeObserver(update).observe(canvas)
+reset()
+</script>
+</html>
