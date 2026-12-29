@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useContext } from 'react'
+import { createElement, useState, useEffect, useRef, useContext } from 'react'
 import {
   ArrowRight,
   ChevronRight,
@@ -355,6 +355,7 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
         </div>
       </section>
       <Sponsors />
+      <div className="wrap">{createElement("author-codes", {lang: locale()})}</div>
       <footer className="wrap">
         <Brand onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
         <div className="footer-links">

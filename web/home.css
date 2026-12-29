@@ -1,3 +1,4 @@
+.home author-codes { --qr-accent: var(--teal); --qr-line: var(--fine); }
 .home .intro {
   background:
     radial-gradient(ellipse at 79% 50%, #cae7e047, transparent 56%),

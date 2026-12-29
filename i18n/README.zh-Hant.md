@@ -291,9 +291,9 @@ uv pip install --python .venv\Scripts\python.exe pytest playwright
     <th align="center" width="256">備用微信</th>
   </tr>
   <tr>
-    <td align="center"><img src="../.github/readme/wechat-official.png" width="192" alt="關注微信公眾號"></td>
-    <td align="center"><img src="../.github/readme/wechat-personal.png" width="192" alt="加入主微信好友"></td>
-    <td align="center"><img src="../.github/readme/wechat-backup.png" width="192" alt="加入備用微信好友"></td>
+    <td align="center" valign="middle"><a href="../public/qrcodes/wechat-official.png"><img src="../public/qrcodes/wechat-official.png" width="172" alt="關注微信公眾號"></a></td>
+    <td align="center" valign="middle"><a href="../public/qrcodes/wechat.jpg"><img src="../public/qrcodes/wechat.jpg" width="214" alt="加入主微信好友"></a></td>
+    <td align="center" valign="middle"><a href="../public/qrcodes/wechat-backup.jpg"><img src="../public/qrcodes/wechat-backup.jpg" width="214" alt="加入備用微信好友"></a></td>
   </tr>
 </table>
 
@@ -309,8 +309,8 @@ uv pip install --python .venv\Scripts\python.exe pytest playwright
     <th align="center" width="384">支付寶打賞</th>
   </tr>
   <tr>
-    <td align="center"><img src="../.github/readme/wechat-pay.png" width="192" alt="微信打賞"></td>
-    <td align="center"><img src="../.github/readme/alipay.png" width="192" alt="支付寶打賞"></td>
+    <td align="center" valign="middle"><a href="../public/qrcodes/wechat-pay.png"><img src="../public/qrcodes/wechat-pay.png" width="286" alt="微信打賞"></a></td>
+    <td align="center" valign="middle"><a href="../public/qrcodes/alipay.jpg"><img src="../public/qrcodes/alipay.jpg" width="262" alt="支付寶打賞"></a></td>
   </tr>
 </table>
 

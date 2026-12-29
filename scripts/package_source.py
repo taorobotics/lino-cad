@@ -7,12 +7,12 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parent.parent
 LOCALES = ("zh", "zh-Hant", "en", "ja")
+AUTHOR_FILES = ("links.js", "wechat-official.png", "wechat.jpg", "wechat-backup.jpg", "wechat-pay.png", "alipay.jpg")
 CODE = (
     *(f"i18n/README.{lang}.md" for lang in LOCALES if lang != "zh"),
     *(f".github/readme/{part}-{lang}.svg" for lang in LOCALES for part in ("open", "studio", "api", "plans")),
     *(f".github/readme/home-{lang}.png" for lang in LOCALES),
-    ".github/readme/wechat-official.png", ".github/readme/wechat-personal.png", ".github/readme/wechat-backup.png",
-    ".github/readme/wechat-pay.png", ".github/readme/alipay.png",
+    *(f"public/qrcodes/{file}" for file in AUTHOR_FILES),
     ".github/readme/house-build.gif",
     *(f".github/readme/studio-{action}-{lang}.gif" for lang in LOCALES for action in ("ai", "drag")),
     "web/i18n.ts", "web/LanguagePicker.tsx", "web/language.css", "web/homeText.ts", "web/home.css",
@@ -54,6 +54,7 @@ EXAMPLES = tuple(f"output/v3/LinoCAD-{name}-R{i}.{ext}"
                  for name in ("Jiuyue-B", "Jiuyue-C", "DXF") for i in (0, 1) for ext in ("json", "dxf"))
 SOURCE = "LinoCAD-source-v0.7.zip"
 COMPILED = (
+    *(f"dist/qrcodes/{file}" for file in AUTHOR_FILES),
     "dist/linoroute/linoroute-gateway.svg", "dist/linoroute/linoroute-membership.svg",
     "dist/index.html", "dist/logo.svg", "dist/house/a01.webp", "dist/assets/*.js", "dist/assets/*.css",
     "dist/THIRD_PARTY_NOTICES.txt", "dist/downloads/" + SOURCE,

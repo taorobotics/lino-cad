@@ -295,9 +295,9 @@ Follow the official account for tutorials and updates. To add me as a friend, tr
     <th align="center" width="256">Backup</th>
   </tr>
   <tr>
-    <td align="center"><img src="../.github/readme/wechat-official.png" width="192" alt="Follow the official WeChat account"></td>
-    <td align="center"><img src="../.github/readme/wechat-personal.png" width="192" alt="Add my main WeChat account"></td>
-    <td align="center"><img src="../.github/readme/wechat-backup.png" width="192" alt="Add my backup WeChat account"></td>
+    <td align="center" valign="middle"><a href="../public/qrcodes/wechat-official.png"><img src="../public/qrcodes/wechat-official.png" width="172" alt="Follow the official WeChat account"></a></td>
+    <td align="center" valign="middle"><a href="../public/qrcodes/wechat.jpg"><img src="../public/qrcodes/wechat.jpg" width="214" alt="Add my main WeChat account"></a></td>
+    <td align="center" valign="middle"><a href="../public/qrcodes/wechat-backup.jpg"><img src="../public/qrcodes/wechat-backup.jpg" width="214" alt="Add my backup WeChat account"></a></td>
   </tr>
 </table>
 
@@ -313,8 +313,8 @@ The two options below are for voluntary tips only. Thank you for supporting Lino
     <th align="center" width="384">Tip via Alipay</th>
   </tr>
   <tr>
-    <td align="center"><img src="../.github/readme/wechat-pay.png" width="192" alt="Tip via WeChat Pay"></td>
-    <td align="center"><img src="../.github/readme/alipay.png" width="192" alt="Tip via Alipay"></td>
+    <td align="center" valign="middle"><a href="../public/qrcodes/wechat-pay.png"><img src="../public/qrcodes/wechat-pay.png" width="286" alt="Tip via WeChat Pay"></a></td>
+    <td align="center" valign="middle"><a href="../public/qrcodes/alipay.jpg"><img src="../public/qrcodes/alipay.jpg" width="262" alt="Tip via Alipay"></a></td>
   </tr>
 </table>
 

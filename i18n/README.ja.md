@@ -291,9 +291,9 @@ uv pip install --python .venv\Scripts\python.exe pytest playwright
     <th align="center" width="256">予備</th>
   </tr>
   <tr>
-    <td align="center"><img src="../.github/readme/wechat-official.png" width="192" alt="WeChat 公式アカウントをフォロー"></td>
-    <td align="center"><img src="../.github/readme/wechat-personal.png" width="192" alt="メインの WeChat アカウントを友だちに追加"></td>
-    <td align="center"><img src="../.github/readme/wechat-backup.png" width="192" alt="予備の WeChat アカウントを友だちに追加"></td>
+    <td align="center" valign="middle"><a href="../public/qrcodes/wechat-official.png"><img src="../public/qrcodes/wechat-official.png" width="172" alt="WeChat 公式アカウントをフォロー"></a></td>
+    <td align="center" valign="middle"><a href="../public/qrcodes/wechat.jpg"><img src="../public/qrcodes/wechat.jpg" width="214" alt="メインの WeChat アカウントを友だちに追加"></a></td>
+    <td align="center" valign="middle"><a href="../public/qrcodes/wechat-backup.jpg"><img src="../public/qrcodes/wechat-backup.jpg" width="214" alt="予備の WeChat アカウントを友だちに追加"></a></td>
   </tr>
 </table>
 
@@ -309,8 +309,8 @@ uv pip install --python .venv\Scripts\python.exe pytest playwright
     <th align="center" width="384">Alipay で投げ銭</th>
   </tr>
   <tr>
-    <td align="center"><img src="../.github/readme/wechat-pay.png" width="192" alt="WeChat Pay で投げ銭"></td>
-    <td align="center"><img src="../.github/readme/alipay.png" width="192" alt="Alipay で投げ銭"></td>
+    <td align="center" valign="middle"><a href="../public/qrcodes/wechat-pay.png"><img src="../public/qrcodes/wechat-pay.png" width="286" alt="WeChat Pay で投げ銭"></a></td>
+    <td align="center" valign="middle"><a href="../public/qrcodes/alipay.jpg"><img src="../public/qrcodes/alipay.jpg" width="262" alt="Alipay で投げ銭"></a></td>
   </tr>
 </table>
 
