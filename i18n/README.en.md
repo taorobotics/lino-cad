@@ -50,68 +50,36 @@
 
 ## Draw a floor plan with Lino CAD Skill
 
-Describe a single-story rectangular floor plan to an AI assistant that can open links, install skills and run Python 3.10 or later. Local drafting needs no extra model API key.
+Your AI assistant needs to open links, install skills and run Python 3.10 or later. Draft single-story rectangular floor plans locally without an extra model API key.
+
+After installation, copy any one drawing prompt into your AI assistant. For a door edit, attach your own Lino CAD parametric project JSON.
 
 **01　Install the skill**
 
 ```text
-Install the lino-cad Skill from the link below using the method supported by this AI assistant. Install any required dependencies in an isolated environment and verify that the skill works. If a skill with the same name exists, let me know before overwriting it.
+Install the lino-cad Skill for this AI assistant.
 https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad
+Use the method that fits this environment and preserve local edits.
+Test it with one example. Report the result or explain what prevented setup.
 ```
 
-**02　Try the skill**
+**02　Draw a three-bedroom home**
 
 ```text
-Use Lino CAD Skill to draw a floor plan 12 m wide and 9 m deep with three bedrooms, a living room and two bathrooms.
+Use Lino CAD Skill to draw a home 12 m wide and 9 m deep with three bedrooms, a living room and two bathrooms. Include a dimensioned DXF, editable project JSON and an offline 3D preview.
 ```
 
-### Manual installation by platform
+**03　Compare two layouts**
 
-If the assistant cannot install the skill, download the [Skill ZIP](https://cad.quizwink.com/downloads/lino-cad-skill.zip) and expand your platform below. When unzipping, keep the entire `lino-cad/` folder containing `SKILL.md`.
+```text
+Use Lino CAD Skill to draw two layouts for an 11.2 m by 8 m home. Use two bedrooms and a separate study in the first plan and three bedrooms in the second. Include one living room and one bathroom in each. Export both plans and compare estimated room areas.
+```
 
-In the Python virtual environment used by the assistant, run `python -m pip install -r requirements.txt` from the installed skill folder. Try the second prompt in a new chat.
+**04　Move the bedroom door**
 
-<details>
-<summary><strong>Codex</strong></summary>
-
-Copy `lino-cad/` into `~/.agents/skills/`. In the Codex CLI or IDE extension, type `$lino-cad` followed by your floor plan request. [Official guide](https://developers.openai.com/codex/skills/)
-
-</details>
-
-<details>
-<summary><strong>ChatGPT</strong></summary>
-
-If your workspace allows uploads, open Skills, select Add, then Upload from your computer and follow the prompts. Your workspace must also support Python and the required packages. [Official guide](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
-
-</details>
-
-<details>
-<summary><strong>Claude Code</strong></summary>
-
-Copy `lino-cad/` into `~/.claude/skills/`. Type `/lino-cad` followed by your floor plan request. [Official guide](https://code.claude.com/docs/en/skills)
-
-</details>
-
-<details>
-<summary><strong>Cursor</strong></summary>
-
-Copy `lino-cad/` into `.cursor/skills/` in your project. Send the sample prompt in an Agent chat for that project. [Official guide](https://cursor.com/docs/context/skills)
-
-</details>
-
-<details>
-<summary><strong>Google Antigravity</strong></summary>
-
-Copy `lino-cad/` into `.agents/skills/` at the workspace root. In that workspace, type `/lino-cad` followed by your floor plan request. [Official guide](https://antigravity.google/docs/skills/)
-
-</details>
-
-<details>
-<summary><strong>Tencent WorkBuddy</strong></summary>
-
-In Skills, select Add skill and then Upload skill. Choose the local skill package and confirm that `lino-cad` is enabled under Installed. [Official guide](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
-
-</details>
+```text
+Use Lino CAD Skill to open my attached parametric project JSON. Move the main bedroom door 20 cm to the right without changing its width. Keep the original and save the updated project and drawings separately.
+```
 
 ### Review and revise the plan
 
@@ -119,7 +87,7 @@ In Skills, select Add skill and then Upload skill. Choose the local skill packag
 
 **Revise the plan.** Ask the Skill to reopen the project JSON it generated to move a doorway, change its width or rename a room. To trace walls from an image or PDF, use the [web studio](#trace).
 
-[Website guide](https://cad.quizwink.com/?lang=en#skill)　·　[View source](https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad)　·　[Download Skill ZIP](https://cad.quizwink.com/downloads/lino-cad-skill.zip)　·　[View 3D result](https://cad.quizwink.com/downloads/lino-cad-preview.html)
+[Website guide](https://cad.quizwink.com/?lang=en#skill)　·　[View source](https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad)　·　[View 3D result](https://cad.quizwink.com/downloads/lino-cad-preview.html)
 
 <a name="start"></a>
 

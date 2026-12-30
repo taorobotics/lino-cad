@@ -69,26 +69,21 @@ def skill(page, code):
     readme = Path(__file__).resolve().parents[1] / ("README.md" if code == "zh" else f"i18n/README.{code}.md")
     section = readme.read_text("utf-8").split('<a name="skill"></a>')[1].split('<a name="start"></a>')[0]
     prompts = re.findall(r"```text\n(.+?)\n```", section, re.S)
-    assert len(prompts) == 2 and prompts[0].endswith("\n" + url) and "Lino CAD Skill" in prompts[1]
-    assert not any("$" in prompt or "Codex" in prompt for prompt in prompts)
+    assert len(prompts) == len(set(prompts)) == 4
+    assert prompts[0].splitlines()[1] == url and all("Lino CAD Skill" in p for p in prompts[1:])
+    assert not any(x in section for x in ("<details>", "$", "Codex", "WorkBuddy", "Cursor", "Claude Code"))
+    expect(page.locator("#skill details, #skill a[download]")).to_have_count(0)
     assert page.locator("#skill .skill-prompts p").all_text_contents() == prompts
-    expect(page.locator("#skill a[download]")).to_have_count(1)
+    for index, title in enumerate(page.locator("#skill .skill-step h3").all_text_contents(), 1):
+        assert f"**{index:02}　{title}**" in section
     links = page.locator("#skill .skill-links a").evaluate_all("nodes => nodes.map(a => a.href)")
-    assert url in links
-    for name in ("lino-cad-skill.zip", "lino-cad-preview.html"):
-        assert any(link.endswith("/downloads/" + name) for link in links)
-    guides = page.locator("#skill details")
-    expect(guides).to_have_count(6)
-    expect(page.locator("#skill details[open]")).to_have_count(0)
-    fits(page, "#skill .skill-links a, #skill button, #skill summary")
-    for guide in guides.all():
-        summary = guide.locator("summary")
-        assert f"<strong>{summary.inner_text()}</strong>" in section
-        summary.click()
-        expect(guide.locator("p")).to_be_visible()
-        assert guide.locator("a").get_attribute("href") in section
-        summary.click()
-        expect(guide.locator("p")).to_be_hidden()
+    assert url in links and any(link.endswith("/downloads/lino-cad-preview.html") for link in links)
+    fits(page, "#skill .skill-links a, #skill button, #skill .skill-prompts p")
+    buttons = page.locator("#skill .skill-prompts button")
+    expect(buttons).to_have_count(4)
+    for button, prompt in zip(buttons.all(), prompts, strict=True):
+        button.click()
+        assert page.evaluate("window.copiedPrompt") == prompt
 
 
 def preview(page, flat):
@@ -132,6 +127,10 @@ def exercise(browser, url, mobile):
         route.continue_()
 
     page.context.route("**/*", boundary)
+    # Verify the actual payload without replacing the developer's clipboard.
+    page.add_init_script("""Object.defineProperty(navigator, "clipboard", {
+        value: {writeText: async text => { window.copiedPrompt = text; }}
+    })""")
     page.goto(url)
     prompt = page.locator(".home-input textarea")
     draft = "Keep this draft · 南側 300 mm"

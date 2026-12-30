@@ -50,68 +50,36 @@
 
 ## 用 Lino CAD Skill 畫格局圖
 
-用文字繪製單層矩形格局。AI 助理需能開啟連結、安裝 Skill 並執行 Python 3.10 或更新版本。繪圖無須另設模型 API 金鑰。
+AI 助理需能開啟連結、安裝 Skill 並執行 Python 3.10 或更新版本。支援單層矩形格局，本機繪圖無須另設模型 API 金鑰。
+
+安裝後任選一則繪圖提示詞，複製給 AI 助理。調整門位時請附上自己的 Lino CAD 參數專案 JSON。
 
 **01　安裝 Skill**
 
 ```text
-請從以下網址安裝 lino-cad Skill。依目前 AI 助理支援的方式安裝，視需要在獨立環境中安裝相依套件，並確認能否使用。若已有同名 Skill，請先告知我，不要覆寫。
+請為目前的 AI 助理安裝 lino-cad Skill。
 https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad
+依照目前的環境選擇安裝方式，保留既有的本機修改。
+安裝後用一個範例驗證，告訴我結果。若無法完成，請說明原因。
 ```
 
-**02　試用 Skill**
+**02　繪製三房格局**
 
 ```text
-請用 Lino CAD Skill 畫一套面寬 12 公尺、進深 9 公尺的三房一廳兩衛格局。
+請用 Lino CAD Skill 畫一套面寬 12 公尺、進深 9 公尺的三房一廳兩衛格局，提供含尺寸標註的 DXF、可編輯的專案 JSON 和離線 3D 預覽。
 ```
 
-### 依平台手動安裝
+**03　比較兩種格局**
 
-若助理無法自動安裝，請下載 [Skill ZIP](https://cad.quizwink.com/downloads/lino-cad-skill.zip)，展開對應平台的步驟。解壓縮後保留含有 `SKILL.md` 的完整 `lino-cad/` 資料夾。
+```text
+請用 Lino CAD Skill 為面寬 11.2 公尺、進深 8 公尺的住宅畫兩套方案。一套兩房加獨立書房，另一套三房，兩套均為一廳一衛。分別匯出平面圖，並比較各房間的估算面積。
+```
 
-在助理使用的 Python 虛擬環境中，進入技能目錄，執行 `python -m pip install -r requirements.txt` 安裝相依套件，再開啟新對話試用。
+**04　移動主臥房門**
 
-<details>
-<summary><strong>Codex</strong></summary>
-
-將 `lino-cad/` 放入 `~/.agents/skills/`。在 Codex CLI 或 IDE 擴充套件輸入 `$lino-cad` 並描述格局。 [官方文件](https://developers.openai.com/codex/skills/)
-
-</details>
-
-<details>
-<summary><strong>ChatGPT</strong></summary>
-
-若工作區允許上傳，在 Skills 中選擇 Add，再選 Upload from your computer，依提示上傳技能包。執行時還需工作區支援 Python 和所需的相依套件。 [官方文件](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
-
-</details>
-
-<details>
-<summary><strong>Claude Code</strong></summary>
-
-將 `lino-cad/` 放入 `~/.claude/skills/`。輸入 `/lino-cad` 並描述格局。 [官方文件](https://code.claude.com/docs/en/skills)
-
-</details>
-
-<details>
-<summary><strong>Cursor</strong></summary>
-
-將 `lino-cad/` 放入專案的 `.cursor/skills/`。在該專案的 Agent 對話傳送試用提示詞。 [官方文件](https://cursor.com/docs/context/skills)
-
-</details>
-
-<details>
-<summary><strong>Google Antigravity</strong></summary>
-
-將 `lino-cad/` 放入工作區根目錄的 `.agents/skills/`。在該工作區輸入 `/lino-cad` 並描述格局。 [官方文件](https://antigravity.google/docs/skills/)
-
-</details>
-
-<details>
-<summary><strong>騰訊 WorkBuddy</strong></summary>
-
-在「技能」中選擇「新增技能」，點選「上傳技能」，依提示選取本機技能包。在「已安裝」中確認 `lino-cad` 已啟用。 [官方文件](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
-
-</details>
+```text
+請用 Lino CAD Skill 開啟我附上的參數專案 JSON，將主臥房門向右移 20 公分，保持門寬不變。保留原檔，另存修改後的專案和圖面。
+```
 
 ### 查看與修改圖面
 
@@ -119,7 +87,7 @@ https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad
 
 **繼續改圖**　請 Skill 重新開啟先前產生的專案 JSON，即可移動門洞、調整門寬或修改房間名稱。若要從圖片或 PDF 擷取牆線，請使用[網頁工作區](#trace)。
 
-[官網說明](https://cad.quizwink.com/?lang=zh-Hant#skill)　·　[查看原始碼](https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad)　·　[下載 Skill ZIP](https://cad.quizwink.com/downloads/lino-cad-skill.zip)　·　[查看 3D 效果](https://cad.quizwink.com/downloads/lino-cad-preview.html)
+[官網說明](https://cad.quizwink.com/?lang=zh-Hant#skill)　·　[查看原始碼](https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad)　·　[查看 3D 效果](https://cad.quizwink.com/downloads/lino-cad-preview.html)
 
 <a name="start"></a>
 

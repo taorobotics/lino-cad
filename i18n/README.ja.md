@@ -50,68 +50,36 @@
 
 ## Lino CAD Skill で間取りを描く
 
-平屋の長方形の間取りを文章から作図できます。リンクを開き、スキルをインストールし、Python 3.10 以降を実行できる AI アシスタントが必要です。作図用の API キーは不要です。
+リンクを開き、スキルをインストールし、Python 3.10 以降を実行できる AI アシスタントが必要です。平屋の長方形の間取りをローカルで作図できます。追加のモデル API キーは不要です。
+
+インストール後、好きな作図プロンプトを 1 つ選んで AI アシスタントに送ります。ドアを移動する場合は、ご自身の Lino CAD パラメトリックプロジェクトの JSON を添付してください。
 
 **01　スキルをインストール**
 
 ```text
-以下のリンクから lino-cad Skill を、この AI アシスタントに対応した方法でインストールしてください。必要な依存パッケージは専用の環境にインストールし、動作を確認してください。同名のスキルがある場合は上書きせず、先に知らせてください。
+この AI アシスタントに lino-cad スキルをインストールしてください。
 https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad
+現在の環境に合う方法を選び、ローカルの変更は残してください。
+例を 1 つ実行して結果を教えてください。できない場合は理由を説明してください。
 ```
 
-**02　スキルを試す**
+**02　寝室 3 室の間取りを描く**
 
 ```text
-Lino CAD Skill を使って、間口 12 m、奥行き 9 m で、寝室 3 室、リビング 1 室、浴室 2 室の間取りを描いてください。
+Lino CAD Skill で間口 12 m、奥行き 9 m、寝室 3 室、リビング 1 室、浴室 2 室の間取りを描いてください。寸法付き DXF、再編集用のプロジェクト JSON、オフラインで見られる 3D プレビューを出力してください。
 ```
 
-### プラットフォーム別の手動インストール
+**03　2 つの間取りを比較する**
 
-自動でインストールできない場合は [Skill ZIP](https://cad.quizwink.com/downloads/lino-cad-skill.zip) をダウンロードし、利用するツールの手順を開いてください。展開時は `SKILL.md` を含む `lino-cad/` フォルダを丸ごと残します。
+```text
+Lino CAD Skill で間口 11.2 m、奥行き 8 m の住宅を 2 案描いてください。1 案は寝室 2 室と独立した書斎、もう 1 案は寝室 3 室にし、どちらにもリビングと浴室を 1 室ずつ設けてください。両方の平面図を出力し、各室の概算面積を比較してください。
+```
 
-アシスタントが使用する Python 仮想環境でスキルのフォルダに移動し、`python -m pip install -r requirements.txt` を実行します。新しいチャットで 2 番目のプロンプトを試してください。
+**04　主寝室のドアを移動する**
 
-<details>
-<summary><strong>Codex</strong></summary>
-
-`lino-cad/` を `~/.agents/skills/` にコピーし、Codex CLI または IDE 拡張機能で `$lino-cad` に続けて間取りの要望を入力します。 [公式ガイド](https://developers.openai.com/codex/skills/)
-
-</details>
-
-<details>
-<summary><strong>ChatGPT</strong></summary>
-
-ワークスペースでアップロードが許可されている場合は、Skills で Add、Upload from your computer の順に選び、案内に従ってパッケージをアップロードします。実行には Python と必要なパッケージが使える環境が必要です。 [公式ガイド](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
-
-</details>
-
-<details>
-<summary><strong>Claude Code</strong></summary>
-
-`lino-cad/` を `~/.claude/skills/` にコピーし、`/lino-cad` に続けて間取りの要望を入力します。 [公式ガイド](https://code.claude.com/docs/en/skills)
-
-</details>
-
-<details>
-<summary><strong>Cursor</strong></summary>
-
-プロジェクトの `.cursor/skills/` に `lino-cad/` をコピーし、そのプロジェクトの Agent チャットで作図のプロンプトを送信します。 [公式ガイド](https://cursor.com/docs/context/skills)
-
-</details>
-
-<details>
-<summary><strong>Google Antigravity</strong></summary>
-
-ワークスペース直下の `.agents/skills/` に `lino-cad/` をコピーし、同じワークスペースで `/lino-cad` に続けて間取りの要望を入力します。 [公式ガイド](https://antigravity.google/docs/skills/)
-
-</details>
-
-<details>
-<summary><strong>Tencent WorkBuddy</strong></summary>
-
-「技能」で「添加技能」を選び、「上传技能」から手元のスキルパッケージを読み込みます。「已安装」で `lino-cad` が有効になっていることを確認します。 [公式ガイド](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
-
-</details>
+```text
+Lino CAD Skill で添付のパラメトリックプロジェクト JSON を開き、主寝室のドア幅を変えずに、位置を右へ 20 cm 移動してください。元のファイルは残し、変更後のプロジェクトと図面を別に保存してください。
+```
 
 ### 図面の確認と編集
 
@@ -119,7 +87,7 @@ Lino CAD Skill を使って、間口 12 m、奥行き 9 m で、寝室 3 室、�
 
 **図面を修正する**　この Skill が生成したプロジェクトの JSON を再度読み込むと、ドアの位置や幅、部屋名を変更できます。画像や PDF から壁線をトレースするには、[Web 版の作業画面](#trace)をお使いください。
 
-[公式サイトの使い方](https://cad.quizwink.com/?lang=ja#skill)　·　[ソースを見る](https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad)　·　[Skill の ZIP を入手](https://cad.quizwink.com/downloads/lino-cad-skill.zip)　·　[3D で見る](https://cad.quizwink.com/downloads/lino-cad-preview.html)
+[公式サイトの使い方](https://cad.quizwink.com/?lang=ja#skill)　·　[ソースを見る](https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad)　·　[3D で見る](https://cad.quizwink.com/downloads/lino-cad-preview.html)
 
 <a name="start"></a>
 
