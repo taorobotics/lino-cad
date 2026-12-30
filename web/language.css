@@ -9,49 +9,38 @@
   height: 36px;
   white-space: nowrap;
   gap: 6px;
-  border-radius: 8px;
+  border-radius: 22px;
+  padding-inline: 11px;
+  background: var(--glass);
+  box-shadow: var(--glass-edge), 0 0 0 1px var(--glass-line), 0 3px 8px #13494006;
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
 }
 .lang-picker .language svg:last-child:not(:first-child) {
   width: 13px;
 }
 .lang-picker.compact .language {
+  padding: 0;
   width: 34px;
   height: 34px;
 }
-.lang-picker .language[aria-expanded=true] {
-  color: var(--teal);
-}
 .lang-picker .language-list {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: -10px;
-  width: 176px;
-  padding: 6px;
-  z-index: 15;
-  background: #fff;
-  border: 1px solid #d0e1e1;
-  box-shadow: 0 12px 32px #1238431c, 0 3px 6px #1238430a;
-  border-radius: 12px;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 180px;
 }
 .lang-picker .language-list button {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  width: 100%;
-  padding: 9px 12px;
-  border-radius: 7px;
-  font-size: 14px;
-  line-height: 1.6;
   white-space: nowrap;
 }
-.language-list button[aria-pressed=true],
-.lang-picker .language-list button:hover,
-.lang-picker.compact .language:hover {
+.lang-picker .language:hover {
   background: #edf7f4;
   color: var(--teal);
 }
 @media (max-width: 1100px) {
   .lang-picker .language {
+    padding: 0;
+    height: 32px;
     width: 32px;
     justify-content: center;
   }
@@ -66,5 +55,5 @@
     top: 56px;
     right: 4vw;
   }
-  .lang-picker.compact .language { width: 28px; }
+  .lang-picker.compact .language { width: 28px; height: 28px; }
 }

@@ -9,6 +9,10 @@
   --muted: #5b727d;
   --num: Bahnschrift, 'Segoe UI', sans-serif;
   --shadow: 0 12px 38px #123e4814;
+  --glass: linear-gradient(145deg, #ffffffa8, #ffffff00 54%, #d5f6ec47), #ffffffc4;
+  --glass-edge: inset 0 1px 1px #fff, inset 0 -1px 1px #ffffff9c;
+  --glass-line: #104e5226;
+  --glass-filter: blur(16px) saturate(150%);
   --motion: cubic-bezier(0.23, 1, 0.32, 1);
   font-family: 'HarmonyOS Sans SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
   font-size: 15px;
@@ -16,6 +20,9 @@
   color: var(--ink);
   font-variant-numeric: tabular-nums;
   scroll-behavior: smooth;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass: #f9fdfc; }
 }
 body,
 h1,
@@ -220,21 +227,33 @@ h1 {
 }
 .home-input,
 .composer {
-  background: white;
-  border: 1px solid #c2d7d9;
-  box-shadow:
-    0 2px 3px #09394504,
-    0 12px 32px #113b4a0b;
-  border-radius: 17px;
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-edge), 0 2px 4px #19453e08, 0 16px 34px -9px #0b49451a;
+  border-radius: 20px;
+  position: relative;
+  isolation: isolate;
   padding: 17px 17px 13px;
   transition:
     border-color 0.17s,
     box-shadow 0.17s;
 }
+/* Put frost behind the controls so a nested menu can blur the drawing itself. */
+:is(.home-input, .composer, .toolgroup)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--glass);
+  border-radius: inherit;
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
 .home-input:focus-within,
 .composer:focus-within {
   border-color: #268b7e;
   box-shadow:
+    var(--glass-edge),
     0 0 0 3px #15857311,
     0 12px 40px #123e480e;
 }
@@ -289,8 +308,22 @@ textarea::placeholder {
 .choose {
   gap: 7px;
   color: #325662;
-  padding: 5px 4px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #eff8f69e;
+  box-shadow: var(--glass-edge), 0 0 0 1px var(--glass-line);
   font-family: var(--num), 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
+}
+.choose:is(:hover, [aria-expanded=true]), .language[aria-expanded=true] {
+  color: var(--teal);
+  background: #dff4eef0;
+  box-shadow: var(--glass-edge), 0 0 0 1px #00816a4a, 0 3px 10px #123e4812;
+}
+:is(.choose, .language, .export > button) .lucide-chevron-down {
+  transition: transform .2s var(--motion);
+}
+button[aria-expanded=true] .lucide-chevron-down {
+  transform: rotate(180deg);
 }
 .choose svg {
   width: 16px;
@@ -301,31 +334,49 @@ textarea::placeholder {
   width: 13px;
   color: #6b8386;
 }
-.floating-menu {
+.glass-menu {
   position: absolute;
-  background: white;
-  z-index: 10;
-  min-width: 200px;
-  border-radius: 12px;
+  z-index: 15;
+  border-radius: 20px;
   padding: 6px;
-  box-shadow:
-    0 14px 38px #0b2c361c,
-    0 3px 5px #0d2e3607;
-  border: 1px solid var(--fine);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-edge), 0 20px 48px #112f391c, 0 3px 10px #0929300d;
+  border: 1px solid var(--glass-line);
   color: var(--ink);
   font-size: 14px;
-  animation: appear 0.18s var(--motion);
+  transform-origin: top right;
+  animation: glass-open .24s var(--motion);
 }
-.floating-menu button {
+.glass-menu[inert] {
+  pointer-events: none;
+  animation: glass-close .18s ease-out forwards;
+}
+.glass-menu button {
   display: flex;
   width: 100%;
-  padding: 11px 12px;
+  min-height: 40px;
+  padding: 9px 12px;
   justify-content: flex-start;
-  border-radius: 7px;
+  border-radius: 14px;
   text-align: left;
 }
-.floating-menu button:hover:not(:disabled) {
-  background: #f1f6f6;
+.glass-menu button:focus-visible {
+  outline-offset: -2px;
+}
+.glass-menu button:hover:not(:disabled) {
+  background: #113e4910;
+}
+.glass-menu:not(.layerlist) button[aria-pressed=true] {
+  background: #c8f0e590;
+  color: var(--teal);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 #ffffffa8;
+}
+.glass-menu button small {
+  font-weight: 400;
+  color: #48616b;
 }
 .floating-menu small,
 .project-list small {
@@ -336,9 +387,11 @@ textarea::placeholder {
   margin-top: 4px;
 }
 .modes {
-  bottom: calc(100% + 8px);
+  bottom: calc(100% + 10px);
   left: -6px;
-  width: 245px;
+  width: min(286px, calc(100vw - 48px));
+  transform-origin: bottom left;
+  --glass-shift: 8px;
 }
 .modes button {
   justify-content: space-between;
@@ -608,13 +661,11 @@ dialog .buttons {
   place-items: center;
   background: #eff4f5;
 }
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+@keyframes glass-open {
+  from { opacity: 0; transform: translateY(var(--glass-shift, -8px)) scale(.94, .88); }
+}
+@keyframes glass-close {
+  to { opacity: 0; transform: translateY(var(--glass-shift, -8px)) scale(.96, .92); }
 }
 @keyframes pop {
   from {

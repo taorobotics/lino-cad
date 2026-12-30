@@ -129,11 +129,13 @@ dialog.trace {
 .tr-opacity {
   gap: 3px;
   padding: 3px;
-  border: 1px solid #dae4e6;
-  box-shadow: 0 2px 4px #13324306;
-  border-radius: 11px;
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-edge), 0 3px 10px #13324309;
+  border-radius: 14px;
   color: var(--ink);
-  background: #fff;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
 }
 .tr-group button {
   min-width: 34px;

@@ -37,9 +37,6 @@
   color: var(--teal);
   font-weight: 600;
 }
-.home-input {
-  box-shadow: 0 2px 4px #19453e08, 0 16px 34px -9px #0b49451a;
-}
 .home:lang(en) h1 {
   font-family: 'Segoe UI', Arial, sans-serif;
   font-size: clamp(42px, 4.25vw, 74px);
@@ -59,17 +56,19 @@
   display: flex;
   padding: 4px;
   gap: 2px;
-  border-radius: 12px;
-  background: #ffffffd9;
-  border: 1px solid #cddfdd;
-  box-shadow: 0 4px 12px #0a333809;
+  border-radius: 15px;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-edge), 0 5px 16px #0a33380c;
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
 }
 .view-tabs button {
   color: #43606a;
   height: 32px;
   padding: 0 13px;
   font: 500 14px var(--num);
-  border-radius: 8px;
+  border-radius: 10px;
   gap: 7px;
   transition: background .18s, color .18s;
 }
@@ -209,15 +208,20 @@
     position: absolute;
     top: calc(100% - 5px);
     right: 0;
-    padding: 8px;
+    padding: 6px;
     min-width: 200px;
     gap: 0;
-    background: #fff;
-    border: 1px solid var(--fine);
-    border-radius: 14px;
-    box-shadow: var(--shadow);
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    border: 1px solid var(--glass-line);
+    border-radius: 20px;
+    box-shadow: var(--glass-edge), 0 20px 48px #112f391c, 0 3px 10px #0929300d;
+    transform-origin: top right;
+    animation: glass-open .24s var(--motion);
   }
-  .home #site-nav a { padding: 12px 16px; }
+  .home #site-nav a { padding: 10px 16px; border-radius: 14px; }
+  .home #site-nav a:hover { background: #113e4910; text-decoration: none; }
   .home .view-tabs { top: 1%; left: 11%; padding: 3px; }
   .home .pin-label { top: 1%; left: 48%; font-size: 11px; padding: 7px; }
   .view-tabs button { height: 27px; padding: 0 9px; font-size: 13px; gap: 4px; }
@@ -241,6 +245,7 @@
   .home-header .primary svg { display: none; }
   .home-header .files svg { display: block; }
   .home-header :is(.files, .home-menu, .language) { width: 27px; justify-content: center; }
+  .home-header .language { height: 27px; }
   .home .strip span { gap: 4px; }
   .home .try { gap: 5px; }
   .home .try button { padding-inline: 8px; }

@@ -19,6 +19,36 @@ export function Brand({ onClick }: { onClick: () => void }) {
   )
 }
 
+type GlassMenuProps = {
+  open: boolean
+  className: string
+  label?: string
+  children: ReactNode
+}
+
+export function GlassMenu({ open, className, label, children }: GlassMenuProps) {
+  const panel = useRef<HTMLDivElement>(null)
+  const [mounted, setMounted] = useState(open)
+  // Keep the panel only for its exit animation. Reduced motion has no animations to wait for.
+  useEffect(() => {
+    if (open) {
+      setMounted(true)
+      return
+    }
+    if (!panel.current) return
+    let cancelled = false
+    const animations = panel.current.getAnimations().map(animation => animation.finished)
+    Promise.allSettled(animations).then(() => { if (!cancelled) setMounted(false) })
+    return () => { cancelled = true }
+  }, [open])
+  if (!open && !mounted) return null
+  return (
+    <div ref={panel} className={'glass-menu ' + className} inert={!open} role="group" aria-label={label}>
+      {children}
+    </div>
+  )
+}
+
 export function ModeChoice({
   model,
   mode,
@@ -48,8 +78,13 @@ export function ModeChoice({
     <div
       ref={ref}
       className="choice"
+      onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) toggle(false) }}
       onKeyDown={(e) => {
-        if (e.key === 'Escape') toggle(false)
+        if (e.key === 'Escape' && open) {
+          e.stopPropagation()
+          toggle(false)
+          ref.current?.querySelector('button')?.focus()
+        }
       }}
     >
       <button className="choose" onClick={() => toggle(!open)} aria-expanded={open}>
@@ -57,8 +92,7 @@ export function ModeChoice({
         <span>{mode === 'ai' ? title : t('规则模式','規則模式','Rules','ルール')}</span>
         <ChevronDown size={14} />
       </button>
-      {open && (
-        <div className="floating-menu modes">
+      <GlassMenu open={open} className="floating-menu modes">
           {model.enabled && (
             <button
               onClick={() => {
@@ -75,6 +109,7 @@ export function ModeChoice({
           {(['ai', 'local'] as Mode[]).map((m) => (
             <button
               key={m}
+              aria-pressed={mode === m}
               onClick={() => {
                 if (m === 'ai' && !model.enabled) configure()
                 else setMode(m)
@@ -96,8 +131,7 @@ export function ModeChoice({
               {mode === m && <Check size={16} />}
             </button>
           ))}
-        </div>
-      )}
+      </GlassMenu>
     </div>
   )
 }

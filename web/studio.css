@@ -121,7 +121,7 @@
 }
 .export-menu {
   right: 0;
-  top: 46px;
+  top: calc(100% + 10px);
   width: min(282px, calc(100vw - 24px));
   white-space: normal;
 }
@@ -247,16 +247,16 @@
   pointer-events: auto;
   gap: 2px;
   padding: 4px;
-  background: white;
-  border: 1px solid #d6e2e4;
-  border-radius: 10px;
-  box-shadow: 0 3px 9px #26435008;
+  isolation: isolate;
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+  box-shadow: var(--glass-edge), 0 4px 14px #2643500e;
   position: relative;
 }
-.toolgroup button {
+.toolgroup > button {
   width: 34px;
   min-height: 32px;
-  border-radius: 6px;
+  border-radius: 9px;
   color: #465f6a;
   font-size: 13px;
 }
@@ -279,8 +279,9 @@
   font-size: 14px;
 }
 .layerlist {
-  top: 47px;
+  top: calc(100% + 10px);
   left: 0;
+  transform-origin: 42% top;
   width: 206px;
   max-height: calc(100cqh - 76px);
   overflow-y: auto;
@@ -457,8 +458,8 @@
 }
 .composer {
   padding: 12px;
-  box-shadow: none;
-  border-radius: 13px;
+  box-shadow: var(--glass-edge), 0 4px 16px #123e4809;
+  border-radius: 16px;
   margin-top: 12px;
 }
 .composer textarea {
@@ -699,6 +700,49 @@
   padding: 0 12px;
   background: white;
 }
+.pair select {
+  border-radius: 12px;
+  background: var(--glass);
+  box-shadow: var(--glass-edge);
+  cursor: pointer;
+}
+/* Keep native selection and keyboard behaviour on older browsers. */
+@supports (appearance: base-select) {
+  .pair select,
+  .pair select::picker(select) {
+    appearance: base-select;
+  }
+  .pair select { align-items: center; }
+  .pair select::picker-icon {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border: solid var(--teal);
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform .2s var(--motion);
+  }
+  .pair select:open::picker-icon { transform: translateY(2px) rotate(225deg); }
+  .pair select::picker(select) {
+    margin-block: 8px;
+    padding: 6px;
+    border-radius: 18px;
+    border: 1px solid var(--glass-line);
+    background: var(--glass);
+    backdrop-filter: var(--glass-filter);
+    box-shadow: var(--glass-edge), 0 16px 40px #112f3920;
+    transform-origin: top left;
+    animation: glass-open .24s var(--motion);
+  }
+  .pair select option {
+    padding-inline: 12px;
+    min-height: 38px;
+    border-radius: 12px;
+  }
+  .pair select option::checkmark { order: 1; margin-left: auto; }
+  .pair select option:hover { background: #113e4910; }
+  .pair select option:checked { background: #c8f0e590; color: var(--teal); font-weight: 600; }
+}
 .checkbox {
   flex-direction: row;
   align-items: center;
@@ -721,15 +765,12 @@
   .studio-header .brand {
     margin-right: 12px;
   }
-  .toolgroup button {
+  .toolgroup > button {
     width: 30px;
   }
   .toolgroup .percent,
   .views button {
     width: 48px;
-  }
-  .layerlist button {
-    width: 100%;
   }
   .canvas-tools {
     left: 10px;
@@ -821,7 +862,7 @@
     padding: 3px;
     border-radius: 8px;
   }
-  .toolgroup button {
+  .toolgroup > button {
     min-height: 27px;
   }
   .toolgroup button svg {
@@ -835,10 +876,8 @@
     width: 47px;
     font-size: 12px;
   }
-  .layerlist {
-    top: 36px;
-  }
   .layerlist button {
+    min-height: 38px;
     padding-block: 5px;
   }
   .board-bottom {

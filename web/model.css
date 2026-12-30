@@ -28,9 +28,10 @@
 .view-picker,
 .views {
   gap: 2px;
-  border-radius: 9px;
+  border-radius: 13px;
   padding: 3px;
-  background: #eaf0f1;
+  background: linear-gradient(148deg, #f6fbfbcc, #e1efedb8);
+  box-shadow: var(--glass-edge), 0 0 0 1px var(--glass-line);
 }
 .view-picker button,
 .views button {
@@ -39,7 +40,7 @@
   font-size: 13px;
   white-space: nowrap;
   gap: 7px;
-  border-radius: 6px;
+  border-radius: 10px;
 }
 .view-picker button {
   padding: 0 15px;

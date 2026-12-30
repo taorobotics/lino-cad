@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown, Globe2 } from 'lucide-react'
 import { languages, setLocale, t, useLocale, type Locale } from './i18n'
+import { GlassMenu } from './shared'
 import './language.css'
 
 const choices = Object.keys(languages) as Locale[]
@@ -50,17 +51,15 @@ export default function LanguagePicker({ compact = false }: { compact?: boolean 
         <Globe2 />
         {!compact && <><span>{languages[selected].name}</span><ChevronDown /></>}
       </button>
-      {open && (
-        <div className="language-list" role="group" aria-label={title}>
-          {choices.map(code => (
-            <button key={code} data-lang={code} lang={languages[code].tag} aria-pressed={selected === code}
-              onClick={() => { setLocale(code); close() }}>
-              {languages[code].name}
-              {selected === code && <Check />}
-            </button>
-          ))}
-        </div>
-      )}
+      <GlassMenu open={open} className="language-list" label={title}>
+        {choices.map(code => (
+          <button key={code} data-lang={code} lang={languages[code].tag} aria-pressed={selected === code}
+            onClick={() => { setLocale(code); close() }}>
+            {languages[code].name}
+            {selected === code && <Check />}
+          </button>
+        ))}
+      </GlassMenu>
     </div>
   )
 }

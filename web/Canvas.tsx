@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Scan, Layers, Minus, Plus, MousePointer2, Ruler, LocateFixed, Check, X } from 'lucide-react'
 import { type Drawing, type Plan, type ViewMode, type FitDrag, type FitMove, layers } from './core'
 import { doorLabel, label, localSvg, locale, t } from './i18n'
+import { GlassMenu } from './shared'
 
 export function diff(a: Drawing, b: Drawing) {
   const parse = (d: Drawing) => {
@@ -325,7 +326,13 @@ export default function Canvas({
         ))}
       </svg>
       <div className="canvas-tools">
-        <div className="toolgroup">
+        <div className="toolgroup" onKeyDown={e => {
+          if (e.key === 'Escape' && menu) {
+            e.stopPropagation()
+            setMenu(false)
+            e.currentTarget.querySelector<HTMLButtonElement>('[aria-expanded]')?.focus()
+          }
+        }}>
           <button
             className={ruler ? '' : 'chosen'}
             onClick={() => {
@@ -341,6 +348,7 @@ export default function Canvas({
             <Ruler />
           </button>
           <button
+            aria-expanded={menu}
             onClick={() => setMenu(!menu)}
             className={menu ? 'chosen' : ''}
             title={t('图层', '圖層', 'Layers', 'レイヤー')}
@@ -348,8 +356,7 @@ export default function Canvas({
           >
             <Layers />
           </button>
-          {menu && (
-            <div className="floating-menu layerlist">
+          <GlassMenu open={menu} className="floating-menu layerlist">
               {Object.entries(plan.kind === 'trace'
                 ? {
                     wall: layers.wall,
@@ -361,15 +368,14 @@ export default function Canvas({
                     text: t('门编号', '門編號', 'Door IDs', 'ドア番号'),
                   }
                 : layers).map(([k, name]) => (
-                <button key={k} onClick={() => toggleLayer(k)}>
+                <button key={k} aria-pressed={!hidden.includes(k)} onClick={() => toggleLayer(k)}>
                   <span className={'check ' + (!hidden.includes(k) ? 'on' : '')}>
                     {!hidden.includes(k) && <Check size={13} />}
                   </span>
                   {label(name)}
                 </button>
               ))}
-            </div>
-          )}
+          </GlassMenu>
         </div>
         <div className="toolgroup zoom-tools">
           <button onClick={() => scale(Math.max(0.5, zoom / 1.25))} aria-label={t('缩小', '縮小', 'Zoom out', '縮小')}>

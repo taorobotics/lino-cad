@@ -40,7 +40,7 @@ import type {
 } from './core'
 import Canvas, { diff } from './Canvas'
 import ModelPanel from './ModelPanel'
-import { Access, Brand, ModeChoice, Dialog } from './shared'
+import { Access, Brand, ModeChoice, Dialog, GlassMenu } from './shared'
 import { Params, Inspector, Review, FurnitureInspector } from './Controls'
 import { t, label, layoutTitle, localPrompt, locale, localMessage } from './i18n'
 import LanguagePicker from './LanguagePicker'
@@ -429,7 +429,13 @@ export default function Studio({
           >
             <History />
           </button>
-          <div className="export" ref={menuRef}>
+          <div className="export" ref={menuRef} onKeyDown={e => {
+            if (e.key === 'Escape' && menu === 'export') {
+              e.stopPropagation()
+              show('')
+              menuRef.current?.querySelector('button')?.focus()
+            }
+          }}>
             <button
               className="primary"
               disabled={!plan || !drawing || busy || exporting || !!draft}
@@ -441,8 +447,7 @@ export default function Studio({
               <span>{exporting ? t('正在导出', '正在匯出', 'Exporting', '書き出し中') : t('导出', '匯出', 'Export', '書き出し')}</span>
               <ChevronDown />
             </button>
-            {menu === 'export' && (
-              <div className="floating-menu export-menu">
+            <GlassMenu open={menu === 'export'} className="floating-menu export-menu">
                 <button onClick={() => exportFile('dxf')}>
                   <FileDown />
                   {t('导出 CAD 图纸 · DXF', '匯出 CAD 圖紙 · DXF', 'Export CAD · DXF', 'CAD 図面を書き出す · DXF')}
@@ -452,8 +457,7 @@ export default function Studio({
                   {t('下载工程 · JSON', '下載專案 · JSON', 'Download project · JSON', 'プロジェクトを保存 · JSON')}
                 </button>
                 <small>{traced ? t('工程 JSON 保存家具位置和朝向。DXF 仅含原图线稿与门洞标注。', '專案 JSON 會儲存家具位置和朝向。DXF 僅含原圖線稿與門洞標註。', 'JSON saves furniture positions and angles. DXF includes only traced lines and door dimensions.', 'JSONには家具の位置と向きを保存します。DXFにはトレースした線と開口寸法のみを含みます。') : t('导出包含全部图层与尺寸标注。', '匯出包含所有圖層與尺寸標註。', 'Includes all layers and dimensions.', 'すべてのレイヤーと寸法を含みます。')}</small>
-              </div>
-            )}
+            </GlassMenu>
           </div>
         </div>
       </header>
