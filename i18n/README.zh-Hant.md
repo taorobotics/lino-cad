@@ -26,7 +26,7 @@
 
 ## 目錄
 
-1. [在 Codex 用 Lino CAD Skill 畫格局圖](#skill)
+1. [用 Lino CAD Skill 畫格局圖](#skill)
 2. [快速上手 · 移動一扇門](#start)
 3. [工作區操作示範](#demos)
    1. [B 戶型 · 用 AI 旋轉沙發](#demo-ai)
@@ -48,21 +48,72 @@
 
 <a name="skill"></a>
 
-## 在 Codex 用 Lino CAD Skill 畫格局圖
+## 用 Lino CAD Skill 畫格局圖
 
-使用 Python 3.10 或更新版本，在本機繪製單層矩形格局，無需另外設定模型 API 金鑰。
+用文字繪製單層矩形格局。AI 助理需能開啟連結、安裝 Skill 並執行 Python 3.10 或更新版本。繪圖無須另設模型 API 金鑰。
 
-**01　將安裝提示詞貼到 Codex**
-
-```text
-請用 $skill-installer 從 https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad 安裝 lino-cad，並在獨立的 Python 環境中安裝該 Skill 的 requirements.txt。若已安裝同名 Skill，請先告知我。
-```
-
-**02　在新對話中畫第一張格局圖**
+**01　安裝 Skill**
 
 ```text
-請用 $lino-cad 畫一套面寬 12 公尺、進深 9 公尺的三房一廳兩衛格局。
+請從以下網址安裝 lino-cad Skill。依目前 AI 助理支援的方式安裝，視需要在獨立環境中安裝相依套件，並確認能否使用。若已有同名 Skill，請先告知我，不要覆寫。
+https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad
 ```
+
+**02　試用 Skill**
+
+```text
+請用 Lino CAD Skill 畫一套面寬 12 公尺、進深 9 公尺的三房一廳兩衛格局。
+```
+
+### 依平台手動安裝
+
+若助理無法自動安裝，請下載 [Skill ZIP](https://cad.quizwink.com/downloads/lino-cad-skill.zip)，展開對應平台的步驟。解壓縮後保留含有 `SKILL.md` 的完整 `lino-cad/` 資料夾。
+
+在助理使用的 Python 虛擬環境中，進入技能目錄，執行 `python -m pip install -r requirements.txt` 安裝相依套件，再開啟新對話試用。
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+將 `lino-cad/` 放入 `~/.agents/skills/`。在 Codex CLI 或 IDE 擴充套件輸入 `$lino-cad` 並描述格局。 [官方文件](https://developers.openai.com/codex/skills/)
+
+</details>
+
+<details>
+<summary><strong>ChatGPT</strong></summary>
+
+若工作區允許上傳，在 Skills 中選擇 Add，再選 Upload from your computer，依提示上傳技能包。執行時還需工作區支援 Python 和所需的相依套件。 [官方文件](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+將 `lino-cad/` 放入 `~/.claude/skills/`。輸入 `/lino-cad` 並描述格局。 [官方文件](https://code.claude.com/docs/en/skills)
+
+</details>
+
+<details>
+<summary><strong>Cursor</strong></summary>
+
+將 `lino-cad/` 放入專案的 `.cursor/skills/`。在該專案的 Agent 對話傳送試用提示詞。 [官方文件](https://cursor.com/docs/context/skills)
+
+</details>
+
+<details>
+<summary><strong>Google Antigravity</strong></summary>
+
+將 `lino-cad/` 放入工作區根目錄的 `.agents/skills/`。在該工作區輸入 `/lino-cad` 並描述格局。 [官方文件](https://antigravity.google/docs/skills/)
+
+</details>
+
+<details>
+<summary><strong>騰訊 WorkBuddy</strong></summary>
+
+在「技能」中選擇「新增技能」，點選「上傳技能」，依提示選取本機技能包。在「已安裝」中確認 `lino-cad` 已啟用。 [官方文件](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
+
+</details>
+
+### 查看與修改圖面
 
 **查看圖面**　開啟離線 HTML 即可旋轉檢視格局。另有附原生尺寸標註的分層 DXF、SVG 和 PNG 平面圖，以及 Markdown 設計說明。
 

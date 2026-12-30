@@ -113,7 +113,7 @@
 .home .skill {
   display: grid;
   grid-template-columns: 1fr 1.65fr;
-  gap: 60px;
+  gap: 36px 60px;
   align-items: center;
   padding-bottom: 0;
 }
@@ -188,6 +188,52 @@
   color: #d4e7e9;
   overflow-wrap: anywhere;
   user-select: all;
+  white-space: pre-line;
+}
+.skill-manual, .skill-guides {
+  align-self: start;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.skill-manual h3 { color: var(--ink); }
+.skill-manual p { margin-top: 8px; }
+.skill code {
+  color: var(--teal);
+  font-size: .93em;
+  background: #edf6f4;
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+.skill-guides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 28px;
+  align-items: start;
+}
+.skill-guides details { border-top: 1px solid var(--fine); }
+.skill-guides summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 15px 0;
+}
+.skill-guides summary::-webkit-details-marker { display: none; }
+.skill-guides summary:hover, .skill-guides summary svg,
+.skill-guides details[open] summary { color: var(--teal); }
+.skill-guides details[open] svg { transform: rotate(45deg); }
+.skill-guides p { padding-bottom: 16px; }
+.skill-guides a {
+  display: inline;
+  color: var(--teal);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 @media (max-width: 1200px) {
   .home-header .files span { display: none; }
@@ -198,6 +244,7 @@
 }
 @media (max-width: 950px) {
   .home .skill { gap: 28px; }
+  .skill-guides { column-gap: 18px; }
   .home-header .home-menu { display: flex; justify-content: center; width: 32px; height: 36px; }
   .home #site-nav { display: none; }
   .home #site-nav[data-open=true] {
@@ -233,6 +280,7 @@
   .home .footer-links { order: 1; width: 100%; font-size: 13px; }
 }
 @media (max-width: 440px) {
+  .skill-guides { grid-template-columns: 1fr; }
   .home-header .group { gap: 6px; }
   .home-header .primary svg { display: none; }
   .home-header .files svg { display: block; }

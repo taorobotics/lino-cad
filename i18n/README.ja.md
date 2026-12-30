@@ -26,7 +26,7 @@
 
 ## 目次
 
-1. [Codex で Lino CAD Skill を使って間取りを描く](#skill)
+1. [Lino CAD Skill で間取りを描く](#skill)
 2. [はじめに · 書斎のドアを動かす](#start)
 3. [作業画面の操作例](#demos)
    1. [B タイプ · AI でソファを回転する](#demo-ai)
@@ -48,21 +48,72 @@
 
 <a name="skill"></a>
 
-## Codex で Lino CAD Skill を使って間取りを描く
+## Lino CAD Skill で間取りを描く
 
-Python 3.10 以降で、外形が長方形の平屋の間取りをローカルで作図できます。作図用に別途モデルの API キーを設定する必要はありません。
+平屋の長方形の間取りを文章から作図できます。リンクを開き、スキルをインストールし、Python 3.10 以降を実行できる AI アシスタントが必要です。作図用の API キーは不要です。
 
-**01　Codex にインストールを依頼する**
-
-```text
-まず $skill-installer を使って https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad から lino-cad をインストールし、独立した Python 環境でこの Skill の requirements.txt に記載された依存パッケージをインストールしてください。同名の Skill がある場合は、作業前に知らせてください。
-```
-
-**02　新しいチャットで間取りを描く**
+**01　スキルをインストール**
 
 ```text
-$lino-cad を使って、間口 12 m、奥行き 9 m で、寝室 3 室、リビング 1 室、浴室 2 室の間取りを描いてください。
+以下のリンクから lino-cad Skill を、この AI アシスタントに対応した方法でインストールしてください。必要な依存パッケージは専用の環境にインストールし、動作を確認してください。同名のスキルがある場合は上書きせず、先に知らせてください。
+https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad
 ```
+
+**02　スキルを試す**
+
+```text
+Lino CAD Skill を使って、間口 12 m、奥行き 9 m で、寝室 3 室、リビング 1 室、浴室 2 室の間取りを描いてください。
+```
+
+### プラットフォーム別の手動インストール
+
+自動でインストールできない場合は [Skill ZIP](https://cad.quizwink.com/downloads/lino-cad-skill.zip) をダウンロードし、利用するツールの手順を開いてください。展開時は `SKILL.md` を含む `lino-cad/` フォルダを丸ごと残します。
+
+アシスタントが使用する Python 仮想環境でスキルのフォルダに移動し、`python -m pip install -r requirements.txt` を実行します。新しいチャットで 2 番目のプロンプトを試してください。
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+`lino-cad/` を `~/.agents/skills/` にコピーし、Codex CLI または IDE 拡張機能で `$lino-cad` に続けて間取りの要望を入力します。 [公式ガイド](https://developers.openai.com/codex/skills/)
+
+</details>
+
+<details>
+<summary><strong>ChatGPT</strong></summary>
+
+ワークスペースでアップロードが許可されている場合は、Skills で Add、Upload from your computer の順に選び、案内に従ってパッケージをアップロードします。実行には Python と必要なパッケージが使える環境が必要です。 [公式ガイド](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+`lino-cad/` を `~/.claude/skills/` にコピーし、`/lino-cad` に続けて間取りの要望を入力します。 [公式ガイド](https://code.claude.com/docs/en/skills)
+
+</details>
+
+<details>
+<summary><strong>Cursor</strong></summary>
+
+プロジェクトの `.cursor/skills/` に `lino-cad/` をコピーし、そのプロジェクトの Agent チャットで作図のプロンプトを送信します。 [公式ガイド](https://cursor.com/docs/context/skills)
+
+</details>
+
+<details>
+<summary><strong>Google Antigravity</strong></summary>
+
+ワークスペース直下の `.agents/skills/` に `lino-cad/` をコピーし、同じワークスペースで `/lino-cad` に続けて間取りの要望を入力します。 [公式ガイド](https://antigravity.google/docs/skills/)
+
+</details>
+
+<details>
+<summary><strong>Tencent WorkBuddy</strong></summary>
+
+「技能」で「添加技能」を選び、「上传技能」から手元のスキルパッケージを読み込みます。「已安装」で `lino-cad` が有効になっていることを確認します。 [公式ガイド](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
+
+</details>
+
+### 図面の確認と編集
 
 **図面を確認する**　オフラインで開ける HTML プレビューでは、模型を回転して確認できます。レイヤー別の DXF（寸法オブジェクト付き）、SVG と PNG の平面図、Markdown の設計メモも出力されます。
 

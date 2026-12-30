@@ -1,5 +1,7 @@
 """Check the localized home and editor on a running server or a Pages build."""
 import argparse
+from pathlib import Path
+import re
 from urllib.parse import urlsplit, urlunsplit
 
 from playwright.sync_api import expect, sync_playwright
@@ -48,17 +50,32 @@ def sponsors(page, code):
         fits(page, selector)
 
 
-def skill(page):
+def skill(page, code):
     url = "https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad"
     expect(page.locator('.home-header a[href="#skill"]')).to_have_count(1)
-    expect(page.locator("#skill .skill-prompts p").first).to_contain_text(url)
-    expect(page.locator("#skill .skill-prompts p").last).to_contain_text("$lino-cad")
+    readme = Path(__file__).resolve().parents[1] / ("README.md" if code == "zh" else f"i18n/README.{code}.md")
+    section = readme.read_text("utf-8").split('<a name="skill"></a>')[1].split('<a name="start"></a>')[0]
+    prompts = re.findall(r"```text\n(.+?)\n```", section, re.S)
+    assert len(prompts) == 2 and prompts[0].endswith("\n" + url) and "Lino CAD Skill" in prompts[1]
+    assert not any("$" in prompt or "Codex" in prompt for prompt in prompts)
+    assert page.locator("#skill .skill-prompts p").all_text_contents() == prompts
     expect(page.locator("#skill a[download]")).to_have_count(1)
-    links = page.locator("#skill a").evaluate_all("nodes => nodes.map(a => a.href)")
+    links = page.locator("#skill .skill-links a").evaluate_all("nodes => nodes.map(a => a.href)")
     assert url in links
     for name in ("lino-cad-skill.zip", "lino-cad-preview.html"):
         assert any(link.endswith("/downloads/" + name) for link in links)
-    fits(page, "#skill a, #skill button")
+    guides = page.locator("#skill details")
+    expect(guides).to_have_count(6)
+    expect(page.locator("#skill details[open]")).to_have_count(0)
+    fits(page, "#skill .skill-links a, #skill button, #skill summary")
+    for guide in guides.all():
+        summary = guide.locator("summary")
+        assert f"<strong>{summary.inner_text()}</strong>" in section
+        summary.click()
+        expect(guide.locator("p")).to_be_visible()
+        assert guide.locator("a").get_attribute("href") in section
+        summary.click()
+        expect(guide.locator("p")).to_be_hidden()
 
 
 def preview(page, flat):
@@ -112,7 +129,7 @@ def exercise(browser, url, mobile):
         expect(prompt).to_have_value(draft)
         fits(page, ".home-header .language, .home-input .send, .home-input .ref-open")
         sponsors(page, code)
-        skill(page)
+        skill(page, code)
 
     # Revisit the bare URL so a query parameter cannot mask a broken preference.
     page.goto(url)

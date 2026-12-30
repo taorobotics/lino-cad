@@ -26,7 +26,7 @@
 
 ## 目录
 
-1. [在 Codex 里用 Lino CAD Skill 画户型图](#skill)
+1. [用 Lino CAD Skill 画户型图](#skill)
 2. [快速上手 · 移动一扇门](#start)
 3. [工作台演示](#demos)
    1. [B 户型 · 用 AI 旋转沙发](#demo-ai)
@@ -48,21 +48,72 @@
 
 <a name="skill"></a>
 
-## 在 Codex 里用 Lino CAD Skill 画户型图
+## 用 Lino CAD Skill 画户型图
 
-用 Python 3.10 或更高版本在本机绘制单层矩形户型，无需另配模型 API 密钥。
+用文字绘制单层矩形户型。AI 助手需能访问链接、安装 Skill 并运行 Python 3.10 或更高版本。绘图无需另配模型 API 密钥。
 
-**01　把安装提示词发给 Codex**
-
-```text
-请用 $skill-installer 从 https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad 安装 lino-cad，并在独立的 Python 环境中安装该 Skill 的 requirements.txt。若已安装同名 Skill，请先告知我。
-```
-
-**02　在新对话里画第一套户型**
+**01　安装 Skill**
 
 ```text
-请用 $lino-cad 画一套开间 12 米、进深 9 米的三室一厅两卫户型。
+请从以下地址安装 lino-cad Skill。按当前 AI 助手支持的方式安装，按需在独立环境中安装依赖，并验证能否使用。若已有同名 Skill，请先告知我，不要覆盖。
+https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad
 ```
+
+**02　试用 Skill**
+
+```text
+请用 Lino CAD Skill 画一套开间 12 米、进深 9 米的三室一厅两卫户型。
+```
+
+### 按平台手动安装
+
+助手无法自动安装时，下载 [Skill ZIP](https://cad.quizwink.com/downloads/lino-cad-skill.zip)，展开对应平台的步骤。解压后保留含 `SKILL.md` 的整个 `lino-cad/` 文件夹。
+
+在助手使用的 Python 虚拟环境中，进入技能目录，运行 `python -m pip install -r requirements.txt` 安装依赖，然后在新对话里试用。
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+将 `lino-cad/` 放进 `~/.agents/skills/`。在 Codex CLI 或 IDE 扩展中输入 `$lino-cad` 并描述户型。 [官方文档](https://developers.openai.com/codex/skills/)
+
+</details>
+
+<details>
+<summary><strong>ChatGPT</strong></summary>
+
+若工作区允许上传，在 Skills 中选择 Add，再选 Upload from your computer，按提示上传技能包。运行时还需工作区支持 Python 和所需依赖。 [官方文档](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+将 `lino-cad/` 放进 `~/.claude/skills/`。输入 `/lino-cad` 并描述户型。 [官方文档](https://code.claude.com/docs/en/skills)
+
+</details>
+
+<details>
+<summary><strong>Cursor</strong></summary>
+
+将 `lino-cad/` 放进项目的 `.cursor/skills/`。在该项目的 Agent 对话里发送试用提示词。 [官方文档](https://cursor.com/docs/context/skills)
+
+</details>
+
+<details>
+<summary><strong>Google Antigravity</strong></summary>
+
+将 `lino-cad/` 放进工作区根目录的 `.agents/skills/`。在该工作区输入 `/lino-cad` 并描述户型。 [官方文档](https://antigravity.google/docs/skills/)
+
+</details>
+
+<details>
+<summary><strong>腾讯 WorkBuddy</strong></summary>
+
+在「技能」中选择「添加技能」，点击「上传技能」，按提示选择本地技能包。在「已安装」中确认 `lino-cad` 已启用。 [官方文档](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
+
+</details>
+
+### 查看和修改图纸
 
 **查看图纸**　打开离线 HTML 即可旋转查看户型。还可获得带原生尺寸标注的分层 DXF、SVG 和 PNG 平面图，以及 Markdown 设计说明。
 

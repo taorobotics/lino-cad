@@ -26,7 +26,7 @@
 
 ## Contents
 
-1. [Draw a floor plan in Codex with the Lino CAD Skill](#skill)
+1. [Draw a floor plan with Lino CAD Skill](#skill)
 2. [Quick start · Move your first door](#start)
 3. [Studio demos](#demos)
    1. [Plan B · Rotate a sofa with AI](#demo-ai)
@@ -48,21 +48,72 @@
 
 <a name="skill"></a>
 
-## Draw a floor plan in Codex with the Lino CAD Skill
+## Draw a floor plan with Lino CAD Skill
 
-Use Python 3.10 or later to draw single-story rectangular layouts locally. No separate model API key is needed.
+Describe a single-story rectangular floor plan to an AI assistant that can open links, install skills and run Python 3.10 or later. Local drafting needs no extra model API key.
 
-**01　Send the installation prompt to Codex**
-
-```text
-Please use $skill-installer to install lino-cad from https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad and install its requirements.txt in an isolated Python environment. If a Skill with the same name is already installed, tell me before proceeding.
-```
-
-**02　Start a new chat and draw your first plan**
+**01　Install the skill**
 
 ```text
-Use $lino-cad to draw a floor plan 12 m wide and 9 m deep with three bedrooms, one living room and two bathrooms.
+Install the lino-cad Skill from the link below using the method supported by this AI assistant. Install any required dependencies in an isolated environment and verify that the skill works. If a skill with the same name exists, let me know before overwriting it.
+https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad
 ```
+
+**02　Try the skill**
+
+```text
+Use Lino CAD Skill to draw a floor plan 12 m wide and 9 m deep with three bedrooms, a living room and two bathrooms.
+```
+
+### Manual installation by platform
+
+If the assistant cannot install the skill, download the [Skill ZIP](https://cad.quizwink.com/downloads/lino-cad-skill.zip) and expand your platform below. When unzipping, keep the entire `lino-cad/` folder containing `SKILL.md`.
+
+In the Python virtual environment used by the assistant, run `python -m pip install -r requirements.txt` from the installed skill folder. Try the second prompt in a new chat.
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+Copy `lino-cad/` into `~/.agents/skills/`. In the Codex CLI or IDE extension, type `$lino-cad` followed by your floor plan request. [Official guide](https://developers.openai.com/codex/skills/)
+
+</details>
+
+<details>
+<summary><strong>ChatGPT</strong></summary>
+
+If your workspace allows uploads, open Skills, select Add, then Upload from your computer and follow the prompts. Your workspace must also support Python and the required packages. [Official guide](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+Copy `lino-cad/` into `~/.claude/skills/`. Type `/lino-cad` followed by your floor plan request. [Official guide](https://code.claude.com/docs/en/skills)
+
+</details>
+
+<details>
+<summary><strong>Cursor</strong></summary>
+
+Copy `lino-cad/` into `.cursor/skills/` in your project. Send the sample prompt in an Agent chat for that project. [Official guide](https://cursor.com/docs/context/skills)
+
+</details>
+
+<details>
+<summary><strong>Google Antigravity</strong></summary>
+
+Copy `lino-cad/` into `.agents/skills/` at the workspace root. In that workspace, type `/lino-cad` followed by your floor plan request. [Official guide](https://antigravity.google/docs/skills/)
+
+</details>
+
+<details>
+<summary><strong>Tencent WorkBuddy</strong></summary>
+
+In Skills, select Add skill and then Upload skill. Choose the local skill package and confirm that `lino-cad` is enabled under Installed. [Official guide](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
+
+</details>
+
+### Review and revise the plan
 
 **Review the plan.** Open the offline HTML preview to rotate the model. You also get a layered DXF with native dimensions, SVG and PNG floor plans, and design notes in Markdown.
 
