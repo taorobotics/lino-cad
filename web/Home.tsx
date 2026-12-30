@@ -112,6 +112,7 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
   const startLabel = t('开始绘图','開始繪圖','Draw plan','作図する')
   const newDrawing = t('新建图纸','新增圖面','New plan','新規作成')
   const repository = 'https://github.com/taorobotics/lino-cad'
+  const githubLabel = t('在 GitHub 查看 Lino CAD 仓库', '在 GitHub 查看 Lino CAD 儲存庫', 'View the Lino CAD repository on GitHub', 'GitHub で Lino CAD のリポジトリを見る')
   const nav = [
     ['features', t('功能','功能','Features','機能')],
     ['examples', t('户型示例','格局範例','Examples','間取り例')],
@@ -139,6 +140,10 @@ export default function Home({ start, openFiles, model, mode, setMode }: HomePro
               <button className="primary" onClick={() => start()}>
                 {t('进入工作台','進入工作區','Open studio','作業画面へ')} <ArrowRight />
               </button>
+              <a className="repo-link" href={repository} target="_blank" rel="noopener noreferrer"
+                title={githubLabel} aria-label={githubLabel}>
+                <img src={import.meta.env.BASE_URL + 'github.svg'} width="21" height="21" alt="" />
+              </a>
               <button className="home-menu" aria-expanded={menu} aria-controls="site-nav"
                 aria-label={t('网站导航','網站導覽','Navigation','ナビゲーション')} onClick={() => setMenu(!menu)}>
                 {menu ? <X /> : <Menu />}

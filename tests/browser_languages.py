@@ -50,6 +50,19 @@ def sponsors(page, code):
         fits(page, selector)
 
 
+def repository_link(page):
+    github = page.locator(".home-header .repo-link")
+    expect(github).to_have_attribute("href", "https://github.com/taorobotics/lino-cad")
+    expect(github).to_have_attribute("target", "_blank")
+    assert {"noopener", "noreferrer"} <= set(github.get_attribute("rel").split())
+    label = github.get_attribute("aria-label")
+    assert "GitHub" in label and label == github.get_attribute("title")
+    assert github.locator("img").evaluate("img => img.complete && img.naturalWidth > 0 && img.width >= 20")
+    expect(page.locator("#site-nav a[download]")).to_have_count(1)
+    fits(page, ".home-header .repo-link")
+    return label
+
+
 def skill(page, code):
     url = "https://github.com/taorobotics/lino-cad/tree/main/skills/lino-cad"
     expect(page.locator('.home-header a[href="#skill"]')).to_have_count(1)
@@ -123,13 +136,16 @@ def exercise(browser, url, mobile):
     prompt = page.locator(".home-input textarea")
     draft = "Keep this draft · 南側 300 mm"
     prompt.fill(draft)
+    labels = set()
     for code, (_, heading, _, _) in COPY.items():
         select_language(page, code)
         expect(page.locator(".home h1")).to_contain_text(heading)
         expect(prompt).to_have_value(draft)
         fits(page, ".home-header .language, .home-input .send, .home-input .ref-open")
+        labels.add(repository_link(page))
         sponsors(page, code)
         skill(page, code)
+    assert len(labels) == len(COPY)
 
     # Revisit the bare URL so a query parameter cannot mask a broken preference.
     page.goto(url)

@@ -20,6 +20,7 @@ web/**
 !public/
 public/**
 !public/logo.svg
+!public/github.svg
 !public/house/
 public/house/**
 !public/house/a01.webp

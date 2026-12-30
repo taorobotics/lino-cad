@@ -52,7 +52,7 @@ CODE = (
     "web/pages.ts", "web/pages.worker.ts", "web/pagesPdf.ts",
     "README.md", "start.cmd", "index.html", ".env.example", ".gitignore", "requirements.txt",
     "package.json", "package-lock.json", "tsconfig.json", "vite.config.ts", "scripts/start.ps1",
-    "scripts/package_source.py", "public/logo.svg", "public/house/a01.webp",
+    "scripts/package_source.py", "public/logo.svg", "public/github.svg", "public/house/a01.webp",
     "LICENSE", "Dockerfile", ".dockerignore", "compose.yaml", "public/THIRD_PARTY_NOTICES.txt",
     "docs/v3/DEPLOY.md", "docs/v3/CASES.md", "docs/v3/home.png", "docs/v3/jiuyue.png",
     "docs/v3/edit.png", "docs/v3/measure.png", "docs/v3/settings.png",
@@ -85,7 +85,7 @@ SOURCE = "LinoCAD-source-v0.7.zip"
 COMPILED = (
     *(f"dist/qrcodes/{file}" for file in AUTHOR_FILES),
     "dist/linoroute/linoroute-gateway.svg", "dist/linoroute/linoroute-membership.svg",
-    "dist/index.html", "dist/logo.svg", "dist/house/a01.webp", "dist/assets/*.js", "dist/assets/*.css",
+    "dist/index.html", "dist/logo.svg", "dist/github.svg", "dist/house/a01.webp", "dist/assets/*.js", "dist/assets/*.css",
     "dist/THIRD_PARTY_NOTICES.txt", "dist/downloads/" + SOURCE, "dist/downloads/" + SKILL_ZIP,
     "dist/downloads/" + SKILL_PREVIEW,
 )
